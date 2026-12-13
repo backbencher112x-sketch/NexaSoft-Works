@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -5,13 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mobile Solutions Hub (Detailed Guides) | NexaSoft Works</title>
 <style>
-:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.28);--ib:rgba(30,41,59,.88);--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.4));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
-html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--bt:#fff;--cb:rgba(255,255,255,.88);--br:rgba(14,165,233,.28);--ib:rgba(241,245,249,.96);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
+:root{--grid:rgba(56,189,248,.05);--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.28);--ib:rgba(30,41,59,.88);--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.4));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--grid:rgba(2,132,199,.06);--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--bt:#fff;--cb:rgba(255,255,255,.88);--br:rgba(14,165,233,.28);--ib:rgba(241,245,249,.96);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{color:var(--t);line-height:1.58;min-height:100vh;overflow-x:hidden;background:var(--bg);top:0!important}
 .goog-te-banner-frame,.skiptranslate,#goog-gt-tt{display:none!important}
 .live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .top{max-width:940px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between}
 .pill{display:inline-flex;align-items:center;padding:.48rem .95rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.88rem;font-weight:600}
@@ -64,6 +66,7 @@ footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.86re
 </head>
 <body>
 <div class="live-bg"></div>
+<div class="tech-grid"></div>
 <canvas id="starfield"></canvas>
 <div id="google_translate_element" style="display:none"></div>
 
@@ -240,12 +243,4 @@ footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.86re
           <ol>
             <li><strong>15% Free Space Rule:</strong> Internal storage hamesha kam se kam <strong>10–15% khali</strong> rakhein, warna Android system hang hone lagta hai.</li>
             <li><strong>Unused Heavy Apps Hatayein:</strong> Battery &amp; RAM khane wale unused games/cleaner apps uninstall karein (RAM booster apps install na karein).</li>
-            <li><strong>0.5x Animation Trick (Pro):</strong> Developer Options &rarr; Window, Transition aur Animator scale ko <code>1x</code> se <code>0.5x</code> karein — phone 2x fast feel hoga.</li>
-            <li><strong>Weekly Restart:</strong> Hafte me 1 baar phone restart zaroor karein taaki stuck background processes clear hon.</li>
-          </ol>
-        </div>
-      </div>
-    </details>
-
-    <details class="gc cat-spd">
-      <summary><div class="sl"><span class="ic">🔋</span><div><span class="st">9. Fast Battery Drain &amp; Overnight Drop Fix</span><span class="ss">5G drain, Al
+            <li><strong>0.5x Animation Trick (Pro):</strong> Developer Options &rarr; Window, Transition aur Animator scale ko <code>1x</code
