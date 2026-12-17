@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Web Development | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--bt:#020617;--cb:rgba(15,23,42,.7);--br:rgba(148,163,184,.28);--ib:rgba(30,41,59,.88);--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.38));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(14,165,233,.28);--ib:rgba(241,245,249,.96);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--t);line-height:1.6;min-height:100vh;overflow-x:hidden;background:var(--bg);top:0!important}
+.goog-te-banner-frame,.skiptranslate,#goog-gt-tt{display:none!important}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1.04) translate(1.5%,1%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:940px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;padding:.48rem .95rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.88rem;font-weight:600}
+header{max-width:940px;margin:0 auto;padding:1.6rem 1.1rem 1rem;text-align:center}
+header h1{font-size:1.95rem;color:var(--a);margin-bottom:.4rem}
+header p{color:var(--m);font-size:.94rem;max-width:580px;margin:0 auto 1.2rem}
+.cta{display:inline-block;padding:.72rem 1.5rem;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);text-decoration:none;font-weight:700;font-size:.92rem}
+section{max-width:940px;margin:0 auto;padding:1.4rem 1.1rem}
+h2{font-size:1.4rem;margin-bottom:1rem;text-align:center;color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.card{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;padding:1.25rem}
+.card h3{color:var(--a);font-size:1.05rem;margin-bottom:.4rem}
+.card p{color:var(--m);font-size:.89rem}
+.tag{display:inline-block;margin-top:.65rem;padding:.2rem .65rem;border-radius:999px;background:var(--ib);border:1px solid var(--br);font-size:.76rem;color:var(--a);font-weight:600;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.85rem}
+.step{background:var(--cb);border:1px solid var(--br);border-radius:14px;padding:1rem;text-align:center}
+.step span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);font-weight:800;font-size:.88rem;margin-bottom:.45rem}
+.step h4{color:var(--a);font-size:.95rem;margin-bottom:.25rem}
+.step p{color:var(--m);font-size:.83rem}
+.form-card{max-width:600px;margin:0 auto;background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:16px;padding:1.35rem}
+.form-card form{display:flex;flex-direction:column;gap:.7rem}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--m);margin-bottom:.25rem}
+input,select,textarea{width:100%;padding:.7rem .85rem;border-radius:10px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.92rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--a)}
+.sub-btn{width:100%;padding:.8rem;border:none;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);font-weight:700;font-size:.95rem;cursor:pointer}
+.status{font-size:.86rem;font-weight:600;min-height:1.1rem;text-align:center}
+footer{text-align:center;padding:1.5rem 1rem 2rem;color:var(--f);font-size:.86rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+<div id="google_translate_element" style="display:none"></div>
+
+<div class="top">
+  <a href="index.html" class="pill">&larr; Home</a>
+  <span style="font-size:.84rem;color:var(--m);font-weight:600">NexaSoft Works</span>
+</div>
+
+<header>
+  <h1>Web Development Services</h1>
+  <p>Fast, mobile-friendly websites, personal portfolios, and interactive browser tools built clean and hosted reliably.</p>
+  <a href="#inquiry" class="cta">Request a Website &rarr;</a>
+</header>
+
+<section>
+  <h2>What We Build</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Business &amp; Shop Websites</h3>
+      <p>Clean multi-page sites for local businesses, coaching centers, shops, and startups with direct WhatsApp &amp; email contact.</p>
+    </div>
+    <div class="card">
+      <h3>Personal Portfolios</h3>
+      <p>Standout resume and portfolio websites for students, developers, freelancers, and creators with custom themes.</p>
+    </div>
+    <div class="card">
+      <h3>Interactive Web Tools</h3>
+      <p>Custom browser-based calculators, QR generators, form compressors, and utility hubs that run fast with zero server cost.</p>
+    </div>
+    <div class="card">
+      <h3>Redesign &amp; Hosting Setup</h3>
+      <p>Modernize old websites with dark/light modes, multi-language support, GitHub Pages deployment, and custom domain setup.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Live Work Showcase</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mobile Solutions Hub</h3>
+      <p>32 deep Android &amp; telecom troubleshooting guides with search, category filters, and zero-JS fallback.</p>
+      <a href="mobile-apps.html" class="tag">Open Live Page &rarr;</a>
+    </div>
+    <div class="card">
+      <h3>Custom Tools Hub</h3>
+      <p>5 interactive privacy-first browser tools: QR Generator, Image KB Compressor, WhatsApp Direct, Password &amp; Text tools.</p>
+      <a href="tools.html" class="tag">Open Live Page &rarr;</a>
+    </div>
+    <div class="card">
+      <h3>IT &amp; PC Support Hub</h3>
+      <p>15 searchable Windows &amp; laptop repair guides covering speed, Wi-Fi, security, and shortcuts.</p>
+      <a href="it-support.html" class="tag">Open Live Page &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How We Work</h2>
+  <div class="steps">
+    <div class="step"><span>1</span><h4>Share Idea</h4><p>Tell us your website goal, pages, and style.</p></div>
+    <div class="step"><span>2</span><h4>Design &amp; Code</h4><p>We build a clean, mobile-first layout.</p></div>
+    <div class="step"><span>3</span><h4>Review</h4><p>Test live on your phone and request edits.</p></div>
+    <div class="step"><span>4</span><h4>Launch Live</h4><p>Published online with full handover.</p></div>
+  </div>
+</section>
+
+<section id="inquiry">
+  <h2>Start Your Website Project</h2>
+  <div class="form-card">
+    <form id="webForm" onsubmit="sendInquiry(event)">
+      <div><label for="wName">Your Name</label><input type="text" id="wName" placeholder="Enter your name" required /></div>
+      <div><label for="wEmail">Your Email or Phone</label><input type="text" id="wEmail" placeholder="Email or WhatsApp number" required /></div>
+      <div>
+        <label for="wType">Website Type</label>
+        <select id="wType">
+          <option value="Business Website">Business / Shop Website</option>
+          <option value="Personal Portfolio">Personal Portfolio / Resume</option>
+          <option value="Custom Web Tool">Custom Web Tool / Utility</option>
+          <option value="Website Redesign">Redesign / Update Existing Site</option>
+        </select>
+      </div>
+      <div><label for="wDetails">Project Details</label><textarea id="wDetails" rows="3" placeholder="Tell us what pages or features you want..." required></textarea></div>
+      <button type="submit" class="sub-btn" id="wBtn">Send Project Inquiry</button>
+      <div class="status" id="wStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>&copy; 2026 NexaSoft Works &bull; Created &amp; Managed by Anant Mishra</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+function sendInquiry(e){
+  e.preventDefault();
+  var btn=document.getElementById("wBtn"),st=document.getElementById("wStatus");
+  var name=document.getElementById("wName").value.trim();
+  var contact=document.getElementById("wEmail").value.trim();
+  var type=document.getElementById("wType").value;
+  var details=document.getElementById("wDetails").value.trim();
+  btn.disabled=true;btn.textContent="Sending...";st.textContent="";
+  fetch("https://formsubmit.co/ajax/backbencher112x@gmail.com",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({name:name,contact:contact,website_type:type,details:details,_subject:"New Website Inquiry ("+type+") - "+name})
+  }).then(function(r){
+    if(!r.ok)throw new Error("err");
+    st.style.color="#22c55e";st.textContent="Inquiry sent! Anant Mishra will contact you soon.";
+    document.getElementById("webForm").reset();
+  }).catch(function(){
+    st.style.color="#f59e0b";st.textContent="Could not send online. Please email backbencher112x@gmail.com directly.";
+  }).finally(function(){btn.disabled=false;btn.textContent="Send Project Inquiry"});
+}
+function googleTranslateElementInit(){try{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi,bn,te,mr,ta,gu,ur,kn,or,ml,pa,as,mai,sa,gom,doi,ne,sd,mni-Mtei,bho",autoDisplay:false},"google_translate_element")}catch(e){}}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<75;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?s.a*.5:s.a)+")";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+  </html>
+  
