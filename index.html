@@ -115,6 +115,18 @@ select:focus,input:focus,textarea:focus{border-color:var(--a)}
 footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86rem;border-top:1px solid var(--br);margin-top:1.5rem}
 @media(max-width:600px){.stats-bar{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
 </style>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2b1d0563-2bfc-4093-80e9-fd2e0c12f348",
+    });
+  });
+</script>
+</head>
+<body>
+  
 </head>
 <body>
 <div class="live-bg"></div>
