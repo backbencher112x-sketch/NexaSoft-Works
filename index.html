@@ -32,7 +32,7 @@ html[data-theme="light"]{
 --op:.42;--glow:rgba(2,132,199,.22);--grid:rgba(2,132,199,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
 body{color:var(--t);line-height:1.6;min-height:100vh;overflow-x:hidden;background:var(--bg);transition:background .35s,color .35s;top:0!important}
 .goog-te-banner-frame,.skiptranslate,#goog-gt-tt{display:none!important}
 .live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
@@ -113,9 +113,18 @@ select:focus,input:focus,textarea:focus{border-color:var(--a)}
 .titem{background:var(--ib);border:1px solid var(--br);border-radius:8px;padding:.5rem .65rem;font-size:.78rem;color:var(--m)}
 .titem b{color:var(--a);display:block}
 footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86rem;border-top:1px solid var(--br);margin-top:1.5rem}
+.nbanner{position:fixed;left:12px;right:12px;bottom:14px;max-width:420px;margin:0 auto;z-index:1200;background:var(--pb);border:1px solid var(--brh);border-radius:16px;padding:.95rem 1.05rem;box-shadow:0 14px 36px rgba(0,0,0,.5);display:none;align-items:center;gap:.8rem;backdrop-filter:blur(14px)}
+.nbanner.show{display:flex;animation:fadeUp .35s ease both}
+.nbanner-txt{flex:1;font-size:.83rem;line-height:1.35}
+.nbanner-txt b{display:block;color:var(--t);font-size:.9rem;margin-bottom:.15rem}
+.nbanner-txt span{color:var(--m)}
+.nbanner-btns{display:flex;flex-direction:column;gap:.35rem;flex-shrink:0}
+.nbtn{padding:.42rem .8rem;border-radius:9px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.nbtn.allow{background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);border-color:transparent}
+.nstatus{font-size:.75rem;color:var(--m);margin-top:.35rem;min-height:.9rem}
 @media(max-width:600px){.stats-bar{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
 </style>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
@@ -124,7 +133,6 @@ footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86
     });
   });
 </script>
-  
 </head>
 <body>
 <div class="live-bg"></div>
@@ -146,6 +154,7 @@ footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86
 <a class="nlink" href="#contact" onclick="playSfx('click')">Contact</a>
 </div>
 <div class="nav-actions">
+<button class="icon-btn" id="bellBtn" title="Notifications" aria-label="Notifications" onclick="triggerBell()">🔔</button>
 <button class="icon-btn" id="soundToggle" title="Toggle UI Sound" aria-label="Toggle Sound" onclick="toggleSound()">🔊</button>
 <button class="icon-btn spin" id="openSettings" title="Settings" aria-label="Settings">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -180,9 +189,17 @@ footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86
 <button type="button" class="tbtn" id="sndOff" onclick="setSound(false)">Sound OFF</button>
 </div>
 </div>
+<div class="blk">
+<span class="lbl" data-i18n="notifLabel">Notifications</span>
+<div class="tgrp2">
+<button type="button" class="tbtn" id="notifOn" onclick="setNotify(true)">Notify ON</button>
+<button type="button" class="tbtn" id="notifOff" onclick="setNotify(false)">Notify OFF</button>
+</div>
+<div class="nstatus" id="notifStatus"></div>
+</div>
 <div class="blk" style="margin-bottom:0">
 <span class="lbl" data-i18n="helpLabel">Help &amp; Complaint Box</span>
-  <a class="qmail" href="mailto:backbencher112x@gmail.com?subject=NexaSoft%20Works%20Support">Direct Email: backbencher112x@gmail.com</a>
+<a class="qmail" href="mailto:backbencher112x@gmail.com?subject=NexaSoft%20Works%20Support">Direct Email: backbencher112x@gmail.com</a>
 <form class="sform" id="supportForm">
 <input type="text" id="supName" placeholder="Your Name" maxlength="80" required />
 <input type="email" id="supEmail" placeholder="Your Email" maxlength="100" required />
@@ -237,208 +254,4 @@ footer{text-align:center;padding:1.8rem 1rem 2.2rem;color:var(--f);font-size:.86
 </section>
 <section class="sec" id="hubs">
 <div class="sec-head">
-<h2>Mobile &amp; PC Solutions Hubs (47 Guides)</h2>
-<div class="sec-line"></div>
-</div>
-<div class="grid">
-<a href="mobile-apps.html" class="card" onclick="playSfx('click')">
-<div><div class="c-top"><span class="c-ico">📱</span><span class="c-tag">32 Guides</span></div>
-<h3>Mobile Solutions Hub</h3>
-<p>Network fix, Storage clean, WhatsApp Low-to-High privacy, Jio/Airtel/Vi/BSNL plans, YouTube quality, Ad block &amp; UPI safety.</p></div>
-<span class="c-go">Open 32 Mobile Guides &rarr;</span>
-</a>
-<a href="it-support.html" class="card" onclick="playSfx('click')">
-<div><div class="c-top"><span class="c-ico">💻</span><span class="c-tag">15 Guides</span></div>
-<h3>IT &amp; PC Support Hub</h3>
-<p>Windows hang fix, Overheating, BSOD repair, Wi-Fi reset, Virus removal, Missing DLL fix, PIN recovery &amp; Top Shortcuts.</p></div>
-<span class="c-go">Open 15 PC Guides &rarr;</span>
-</a>
-</div>
-</section>
-<section class="sec" id="services">
-<div class="sec-head">
-<h2>Custom Software &amp; Web Services</h2>
-<div class="sec-line"></div>
-</div>
-<div class="grid">
-<a href="web-dev.html" class="card" onclick="playSfx('click')">
-<div><div class="c-top"><span class="c-ico">🌐</span><span class="c-tag">Services</span></div>
-<h3>Web Development &amp; Portfolio</h3>
-<p>Fast business websites, personal portfolios, custom interactive tools, GitHub Pages hosting &amp; direct project inquiry.</p></div>
-<span class="c-go">Request a Website &rarr;</span>
-</a>
-</div>
-</section>
-<section class="sec">
-<div class="sec-head">
-<h2>Security &amp; Privacy First</h2>
-<div class="sec-line"></div>
-</div>
-<div class="trust">
-<div class="tbox"><span>🔒</span><div><b>100% Client-Side Tools</b><small>Photos &amp; passwords never leave your device</small></div></div>
-<div class="tbox"><span>🛡️</span><div><b>HTTPS Secured</b><small>Encrypted GitHub Pages delivery</small></div></div>
-<div class="tbox"><span>⚡</span><div><b>Zero Ads &amp; Tracking</b><small>Fast, clean experience on mobile &amp; PC</small></div></div>
-</div>
-</section>
-<section class="sec" id="contact">
-<div class="contact-box">
-<h2 style="font-size:1.5rem;margin-bottom:.4rem" data-i18n="contactTitle">Need Help or Advanced Support?</h2>
-<p style="color:var(--m);font-size:.93rem;max-width:600px;margin:0 auto" data-i18n="contactSub">If your problem isn&#39;t solved on this website, message us on email to talk and get advanced help to fix it &mdash; or our AI assistant can help you.</p>
-<div class="creator-pill"><span data-i18n="creatorLabel">Created By</span> <strong>Anant</strong></div>
-<div><strong>Email:</strong> <a class="email-a" href="mailto:backbencher112x@gmail.com?subject=NexaSoft%20Works%20Support%20%26%20Advanced%20Help">backbencher112x@gmail.com</a></div>
-</div>
-</section>
-<footer>&copy; 2026 NexaSoft Works &bull; Created By Anant<br><small style="color:var(--m)">Problem not solved? Email <a href="mailto:backbencher112x@gmail.com" style="color:var(--a);text-decoration:none;font-weight:600">backbencher112x@gmail.com</a> for advanced help, or ask our AI assistant.</small></footer>
-<script>
-var soundOn = true;
-try { soundOn = localStorage.getItem("nexa_sound") !== "off"; } catch (e) {}
-var audioCtx = null;
-function playSfx(type) {
-if (!soundOn) return;
-try {
-var AC = window.AudioContext || window.webkitAudioContext;
-if (!AC) return;
-if (!audioCtx) audioCtx = new AC();
-if (audioCtx.state === "suspended") audioCtx.resume();
-var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-o.connect(g); g.connect(audioCtx.destination);
-var now = audioCtx.currentTime;
-o.type = type === "ok" ? "triangle" : "sine";
-o.frequency.setValueAtTime(type === "ok" ? 660 : 520, now);
-o.frequency.exponentialRampToValueAtTime(type === "ok" ? 880 : 320, now + 0.08);
-g.gain.setValueAtTime(0.06, now);
-g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-o.start(now); o.stop(now + 0.09);
-} catch (e) {}
-}
-function syncSoundUI() {
-var b = document.getElementById("soundToggle");
-if (b) b.textContent = soundOn ? "🔊" : "🔇";
-var onB = document.getElementById("sndOn"), offB = document.getElementById("sndOff");
-if (onB) onB.classList.toggle("active", soundOn);
-if (offB) offB.classList.toggle("active", !soundOn);
-}
-function setSound(val) {
-soundOn = !!val;
-try { localStorage.setItem("nexa_sound", soundOn ? "on" : "off"); } catch (e) {}
-syncSoundUI();
-if (soundOn) playSfx("ok");
-}
-function toggleSound() { setSound(!soundOn); }
-syncSoundUI();
-var modal = document.getElementById("settingsModal");
-document.getElementById("openSettings").onclick = function () { playSfx("click"); modal.classList.add("open"); };
-document.getElementById("closeSettings").onclick = function () { playSfx("click"); modal.classList.remove("open"); };
-modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
-var themeBtns = document.querySelectorAll("[data-set-theme]");
-var sysMedia = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
-var currentThemeMode = "dark";
-try { currentThemeMode = localStorage.getItem("nexa_theme") || "dark"; } catch (e) {}
-function applyTheme(mode) {
-currentThemeMode = mode;
-try { localStorage.setItem("nexa_theme", mode); } catch (e) {}
-var resolved = mode === "system" ? (sysMedia && sysMedia.matches ? "dark" : "light") : mode;
-document.documentElement.setAttribute("data-theme", resolved);
-for (var i = 0; i < themeBtns.length; i++) themeBtns[i].classList.toggle("active", themeBtns[i].getAttribute("data-set-theme") === mode);
-}
-for (var i = 0; i < themeBtns.length; i++) {
-(function (b) { b.onclick = function () { playSfx("click"); applyTheme(b.getAttribute("data-set-theme")); }; })(themeBtns[i]);
-}
-if (sysMedia && sysMedia.addEventListener) sysMedia.addEventListener("change", function () { if (currentThemeMode === "system") applyTheme("system"); });
-applyTheme(currentThemeMode);
-var i18n = {
-en: { settingsTitle:"Settings & Support", langLabel:"Language (21 Indian Languages)", themeLabel:"Theme Mode", helpLabel:"Help & Complaint Box", heroSub:"All-in-one software platform — 47+ Mobile & PC troubleshooting guides, 14 fast browser tools, and custom web development.", contactTitle:"Need Help or Advanced Support?", contactSub:"If your problem isn't solved on this website, message us on email to talk and get advanced help to fix it — or our AI assistant can help you.", creatorLabel:"Created By", footerCredit:"Created By" },
-hi: { settingsTitle:"सेटिंग्स और सहायता", langLabel:"भाषा (21 भारतीय भाषाएँ)", themeLabel:"थीम मोड", helpLabel:"मदद और शिकायत बॉक्स", heroSub:"ऑल-इन-वन सॉफ्टवेयर प्लेटफॉर्म — 47+ मोबाइल व PC गाइड्स, 14 तेज़ ब्राउज़र टूल्स और कस्टम वेब डेवलपमेंट।", contactTitle:"मदद या एडवांस सहायता चाहिए?", contactSub:"अगर इस वेबसाइट पर आपकी समस्या का समाधान नहीं हो रहा है, तो आप हमें ईमेल पर मैसेज करके बात कर सकते हैं और एडवांस मदद पा सकते हैं — या हमारा AI आपकी मदद करेगा।", creatorLabel:"Created By", footerCredit:"Created By" }
-};
-var langSel = document.getElementById("langSelect"), savedLang = "en";
-try { savedLang = localStorage.getItem("nexa_lang") || "en"; } catch (e) {}
-langSel.value = savedLang;
-function applyLang(l) {
-var d = i18n[l] || i18n.en, els = document.querySelectorAll("[data-i18n]");
-for (var j = 0; j < els.length; j++) { var k = els[j].getAttribute("data-i18n"); if (d[k]) els[j].textContent = d[k]; }
-}
-function setGtCookie(l) {
-var v = l === "en" ? "" : "/en/" + l;
-document.cookie = "googtrans=" + v + ";path=/";
-document.cookie = "googtrans=" + v + ";path=/;domain=" + location.hostname;
-}
-if (savedLang === "en" || savedLang === "hi") applyLang(savedLang);
-langSel.onchange = function () {
-var l = langSel.value; playSfx("click");
-try { localStorage.setItem("nexa_lang", l); } catch (e) {}
-if (l === "en" || l === "hi") { setGtCookie("en"); applyLang(l); if (document.documentElement.className.indexOf("translated-") !== -1) location.reload(); }
-else { applyLang("en"); setGtCookie(l); location.reload(); }
-};
-function googleTranslateElementInit() {
-try { new google.translate.TranslateElement({ pageLanguage:"en", includedLanguages:"en,hi,bn,te,mr,ta,gu,ur,kn,or,ml,pa,as,mai,sa,gom,doi,ne,sd,mni-Mtei,bho", autoDisplay:false }, "google_translate_element"); } catch (e) {}
-}
-function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]; }); }
-function renderTickets() {
-try {
-var ts = JSON.parse(localStorage.getItem("nexa_tickets") || "[]");
-document.getElementById("ticketList").innerHTML = ts.slice(0, 3).map(function (t) {
-return '<div class="titem"><b>' + esc(t.name) + ' (' + esc(t.date) + ')</b>' + esc(t.issue) + '</div>';
-}).join("");
-} catch (e) {}
-}
-renderTickets();
-document.getElementById("supportForm").onsubmit = function (e) {
-e.preventDefault();
-var name = document.getElementById("supName").value.trim(), email = document.getElementById("supEmail").value.trim(), issue = document.getElementById("supIssue").value.trim();
-var btn = document.getElementById("submitBtn"), st = document.getElementById("formStatus");
-btn.disabled = true; btn.textContent = "Sending..."; st.textContent = "";
-try { var ts = JSON.parse(localStorage.getItem("nexa_tickets") || "[]"); ts.unshift({ name:name, email:email, issue:issue, date:new Date().toLocaleDateString() }); localStorage.setItem("nexa_tickets", JSON.stringify(ts)); renderTickets(); } catch (err) {}
-fetch("https://formsubmit.co/ajax/backbencher112x@gmail.com", {
-method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-body:JSON.stringify({ name:name, email:email, message:issue, _subject:"NexaSoft Works Complaint - " + name })
-}).then(function (r) {
-if (!r.ok) throw new Error("fail");
-playSfx("ok"); st.style.color = "#22c55e"; st.textContent = "Sent! We will check & reply soon.";
-document.getElementById("supportForm").reset();
-}).catch(function () {
-st.style.color = "#f59e0b"; st.textContent = "Saved locally. Use Direct Email above if needed.";
-}).finally(function () { btn.disabled = false; btn.textContent = "Submit Complaint"; });
-};
-try {
-var cv = document.getElementById("starfield");
-if (cv && cv.getContext) {
-var cx = cv.getContext("2d"), stars = [], shoots = [];
-function rs() {
-cv.width = window.innerWidth; cv.height = window.innerHeight; stars = [];
-var n = cv.width < 600 ? 55 : 95;
-for (var i = 0; i < n; i++) stars.push({ x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*1.5+.5, vx:(Math.random()-.5)*.22, vy:-(Math.random()*.16+.04), a:Math.random()*.7+.3 });
-}
-function an() {
-cx.clearRect(0, 0, cv.width, cv.height);
-var l = document.documentElement.getAttribute("data-theme") === "light", rgb = l ? "2,132,199" : "186,230,253";
-for (var i = 0; i < stars.length; i++) {
-var s = stars[i]; s.x += s.vx; s.y += s.vy;
-if (s.y < 0) { s.y = cv.height; s.x = Math.random()*cv.width; }
-if (s.x < 0) s.x = cv.width; if (s.x > cv.width) s.x = 0;
-cx.fillStyle = "rgba(" + rgb + "," + (l ? s.a * .55 : s.a) + ")";
-cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
-for (var j = i + 1; j < stars.length; j++) {
-var s2 = stars[j], dx = s.x - s2.x, dy = s.y - s2.y, dist = dx * dx + dy * dy;
-if (dist < 9000) {
-cx.strokeStyle = "rgba(" + rgb + "," + ((1 - dist / 9000) * (l ? 0.14 : 0.18)) + ")";
-cx.lineWidth = 0.7; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s2.x, s2.y); cx.stroke();
-}
-}
-}
-if (Math.random() < 0.008) shoots.push({ x:Math.random()*cv.width, y:Math.random()*cv.height*.4, vx:7+Math.random()*3, vy:3+Math.random()*2, life:1 });
-for (var k = shoots.length - 1; k >= 0; k--) {
-var st = shoots[k];
-cx.strokeStyle = "rgba(" + rgb + "," + (st.life * .8) + ")"; cx.lineWidth = 1.6;
-cx.beginPath(); cx.moveTo(st.x, st.y); cx.lineTo(st.x - st.vx * 5, st.y - st.vy * 5); cx.stroke();
-st.x += st.vx; st.y += st.vy; st.life -= 0.025;
-if (st.life <= 0) shoots.splice(k, 1);
-}
-requestAnimationFrame(an);
-}
-window.addEventListener("resize", rs); rs(); an();
-}
-} catch (e) {}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-</body>
-</html>
+<h2>Mobile, WhatsApp &amp; PC Solutions H
