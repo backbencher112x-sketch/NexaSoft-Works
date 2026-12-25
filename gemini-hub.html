@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — Google Gemini Guide — Part 1 (1–20): Shuruat se samjho Gemini kya hai, kya kar sakta hai, app setup, voice chat, language aur basic smart prompts." />
+<title>Google Gemini Guide — Part 1 | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--a3:#c084fc;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.26);--brh:rgba(192,132,252,.65);--ib:rgba(30,41,59,.9);--sb:rgba(2,6,23,.58);--ov:linear-gradient(180deg,rgba(2,6,23,.45),rgba(7,20,43,.52));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 30%,#07142b 62%,#020617 100%);--fl:none;--op:1;--grid:rgba(56,189,248,.05)}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--a3:#9333ea;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(14,165,233,.25);--brh:rgba(147,51,234,.55);--ib:rgba(241,245,249,.96);--sb:rgba(241,245,249,.92);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.82));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.42;--grid:rgba(2,132,199,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--a3);color:var(--a3)}
+header{max-width:960px;margin:0 auto;padding:1.3rem 1.1rem .8rem;text-align:center}
+.gm-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .88rem;border-radius:999px;background:rgba(192,132,252,.14);border:1px solid rgba(192,132,252,.45);color:var(--a3);font-size:.78rem;font-weight:800;margin-bottom:.7rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:960px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.pnav{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pnav::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto;padding:.46rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;text-decoration:none}
+.pbtn.on{background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));color:#020617;border-color:transparent}
+.srow{display:flex;gap:.5rem;margin-bottom:.6rem}
+.sbox{flex:1;min-width:0;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a3)}
+.stat{font-size:.8rem;color:var(--a3);margin:0 0 .75rem .45rem;font-weight:700;min-height:1rem}
+.list{display:flex;flex-direction:column;gap:.68rem}
+details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc:hover,details.gc[open]{border-color:var(--brh)}
+summary{list-style:none;cursor:pointer;padding:.88rem .95rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.68rem;flex:1;min-width:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.12rem;flex-shrink:0}
+.st{font-size:.95rem;font-weight:800;color:var(--t);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a3);font-size:1.05rem;flex-shrink:0;transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 .95rem .95rem;border-top:1px solid var(--br);font-size:.88rem;color:var(--m)}
+.sb{margin-top:.68rem;background:var(--sb);border:1px solid var(--br);border-radius:11px;padding:.72rem .9rem}
+.sb h3{font-size:.84rem;color:var(--a);margin-bottom:.34rem;font-weight:800}
+.sb ol{padding-left:1.2rem}
+.sb li{margin-bottom:.3rem}
+.pr{margin-top:.62rem;padding:.58rem .8rem;border-left:3px solid var(--a3);background:rgba(192,132,252,.11);border-radius:8px;font-size:.82rem;color:var(--t)}
+.tip{margin-top:.56rem;padding:.54rem .78rem;border-left:3px solid var(--a);background:rgba(56,189,248,.1);border-radius:8px;font-size:.82rem;color:var(--t)}
+.bnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.4rem}
+.nbtn{display:inline-flex;align-items:center;padding:.58rem 1rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);text-decoration:none;font-size:.84rem;font-weight:700}
+.nbtn.go{background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));color:#020617;border-color:transparent}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="gm-badge">&#10024; Page 1 of 4 • Zero to Basics (Topics 1–20)</span>
+  <h1>Google Gemini Guide — Part 1</h1>
+  <p>Shuruat se samjho Gemini kya hai, kya kar sakta hai, app setup, voice chat, language aur basic smart prompts.</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="Gemini guide pages"><a href="gemini-hub.html" class="pbtn on">Part 1 (1–20)</a><a href="gemini-page2.html" class="pbtn">Part 2 (21–40)</a><a href="gemini-page3.html" class="pbtn">Part 3 (41–60)</a><a href="gemini-page4.html" class="pbtn">Part 4 (61–80)</a></nav>
+  <div class="srow"><input id="srch" class="sbox" type="search" placeholder="Search topics on this page..." /></div>
+  <div id="stat" class="stat">Showing 20 topics on this page</div>
+  <div class="list">
+<details class="gc">
+<summary><div class="sl"><span class="ic">✨</span><div><span class="st">1. Google Gemini Kya Hai?</span><span class="ss">AI assistant ka simple introduction</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Gemini Google ka smart AI assistant hai jo text, image, voice, PDF, video aur code samajhkar turant jawab, ideas aur solutions deta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Browser mein gemini.google.com kholein ya Play Store se Google Gemini app install karein.</li><li>Apne Google (Gmail) account se sign in karein.</li><li>Neeche chat box mein koi bhi sawal Hindi, Hinglish ya English mein likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Gemini kya hai aur yeh ek student ya creator ki daily life mein kaise madad kar sakta hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Jitna clear sawal puchoge, utna hi accurate aur kaam ka jawab milega.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📱</span><div><span class="st">2. Android &amp; iPhone App Setup</span><span class="ss">Phone par Gemini install aur default assistant banana</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">App setup karne ke baad aap bina browser khole power button hold karke ya &#x27;Hey Google&#x27; bolkar seedha Gemini use kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Android par Play Store se &#x27;Google Gemini&#x27; download karein.</li><li>App open karke Get Started tap karein aur permission allow karein.</li><li>Settings mein jaakar Gemini ko default digital assistant set karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere Android phone par Gemini ko default assistant set karne ke exact steps batao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Power button hold shortcut se screen par chal rahe app ke baare mein bhi turant puch sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌐</span><div><span class="st">3. Hindi, Hinglish &amp; 40+ Languages</span><span class="ss">Apni pasand ki bhasha mein natural baat karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Gemini sirf English nahi — Hindi, Hinglish, Marathi, Tamil, Bengali aur duniya ki kai bhashaon mein aasan jawab aur translation deta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Sawal seedha apni bhasha mein likhein.</li><li>Agar output English mein aaye, to bas likhein &#x27;Isko simple Hinglish mein samjhao&#x27;.</li><li>App language Google Account &gt; Language se change hoti hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Newton&#x27;s 3rd Law ko simple Hinglish mein daily life example ke sath samjhao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ek hi message mein 2 language mix karke bhi baat kar sakte hain (jaise Hindi + English terms).</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">💬</span><div><span class="st">4. Pehla Perfect Prompt Kaise Likhein?</span><span class="ss">Role + Task + Format formula</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Random ek line ki jagah 3-part formula use karne se AI se 10x better aur direct result milta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Role dein: &#x27;Tum ek experienced teacher ho...&#x27;</li><li>Task batayein: &#x27;Mujhe photosynthesis samjhao...&#x27;</li><li>Format set karein: &#x27;5 bullet points aur 1 short table mein do&#x27;.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Act as a Class 11 Physics teacher. Explain Projectile Motion in 5 bullet points with formulas and 1 solved example.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Prompt ke end mein &#x27;simple language&#x27; ya &#x27;short mein&#x27; likhne se lamba essay nahi aata.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔄</span><div><span class="st">5. Follow-Up Questions &amp; Context</span><span class="ss">Ek hi chat mein baat aage badhayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Gemini pichle messages yaad rakhta hai — har baar naye chat mein poori kahani dohrane ki zaroorat nahi hoti.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Pehla jawab milne ke baad seedha bolein &#x27;Point 3 aur detail mein batao&#x27;.</li><li>Tone badalne ke liye likhein &#x27;Thoda professional karo&#x27; ya &#x27;Bachchon jaisa simple banao&#x27;.</li><li>Naya topic start karne ke liye &#x27;+&#x27; New Chat dabaein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Upar wale answer ko 50% chhota karo aur sirf exam mein aane wale main points rakho.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Alag-alag topics ke liye alag chats rakhein taaki answers mix na hon.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎤</span><div><span class="st">6. Voice Typing &amp; Dictation</span><span class="ss">Bina type kiye bolkar sawal puchhein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Lamba paragraph type karne ke bajaye microphone icon daba kar Hinglish ya Hindi mein bol sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Chat box ke andar Mic icon par tap karein.</li><li>Saaf awaaz mein apna sawal bolein.</li><li>Text ban jaane par check karein aur Send dabayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Kal mujhe school ke liye speech bolni hai topic Digital India, 2 minute ki simple script bana do.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Shant jagah par bolne se voice-to-text accuracy kaafi high milti hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎧</span><div><span class="st">7. Gemini Live (Real-Time Voice Chat)</span><span class="ss">Dost ya tutor ki tarah live baatein karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Gemini Live mein aap hands-free real-time baat kar sakte hain, beech mein tok (interrupt) sakte hain aur interview/English practice kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Chat box ke right side mein sparkle/waveform Live icon par tap karein.</li><li>Pehli baar voice choose karein aur mic permission allow karein.</li><li>Aaram se baat karein — beech mein bolkar topic badal sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Chalo aaj mere saath 5 minute English speaking practice karo. Mere grammar mistakes gently sudharna.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Earphones laga kar chalte-phirte revision ya brainstorming karne ke liye best feature hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📝</span><div><span class="st">8. Text Summary &amp; Short Notes</span><span class="ss">Lambe article ko 30 second mein samjhein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Bada news article, essay ya Wikipedia paragraph paste karke turant summary, bullet points ya key takeaways nikal sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Lamba text copy karke chat mein paste karein.</li><li>Upar likhein &#x27;Summarize in 5 bullets&#x27; ya &#x27;TL;DR do&#x27;.</li><li>Zaroorat ho to &#x27;Important dates aur names alag list mein do&#x27; bol dein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is paragraph ka 4-line summary aur 3 important keywords Hindi mein nikalo: [text paste karein]&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Exams ke dauran revise karne ke liye lambe chapters ko flashcard format mein badal sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌍</span><div><span class="st">9. Smart Translation (Meaning-Wise)</span><span class="ss">Word-to-word nahi, natural translation</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Google Translate ke mukable Gemini slang, formal tone aur Hinglish context ko samajhkar natural translation karta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Text paste karein aur target language + tone batayein.</li><li>Options maangein: Formal, Casual, ya WhatsApp friendly.</li><li>Regional bhasha mein bhi convert kar sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Translate this into polite professional English email tone: &#x27;Sir mujhe kal zaroori kaam hai chhutti chahiye&#x27;&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Literal nahi, natural sound kare&#x27; likhne se translation bilkul human jaisa aata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">✍️</span><div><span class="st">10. Grammar, Spelling &amp; Rewrite</span><span class="ss">Messages aur emails ko polish karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Apni rough line ko bina galti ke clear, confident aur polished English ya Hindi mein rewrite karwa sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Apna rough text paste karein.</li><li>Instruction dein: &#x27;Fix grammar and make it polite&#x27;.</li><li>Agar sirf chhote changes chahiye to likhein &#x27;Meaning mat badalna&#x27;.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Iski grammar theek karo aur concise banao: &#x27;I am sending you file please check it fast and tell me mistake&#x27;&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Explain what you fixed&#x27; bolne se aapki apni English bhi fast improve hogi.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">❓</span><div><span class="st">11. Instant Q&amp;A &amp; Daily Doubts</span><span class="ss">Google search ka fast shortcut</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">10 websites kholne ke bajaye seedha sawal puchkar saaf comparison aur step-by-step jawab paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Sawal seedha likhein — jaise &#x27;Wi-Fi vs Mobile Data battery usage&#x27;.</li><li>Current news ya latest price ke liye &#x27;latest 2026&#x27; likhkar puchhein.</li><li>Facts check karne ke liye niche source links par zaroor click karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Fast charging phone ki battery health par kya asar daalta hai? Myth vs Fact batao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Zaroori medical, legal ya money decisions hamesha official source se verify karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">💡</span><div><span class="st">12. Brainstorming &amp; Creative Ideas</span><span class="ss">Atke hue dimag ke liye instant ideas</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">YouTube video topics, project names, birthday wishes, essay angles ya business ideas 10 second mein generate karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Apna goal aur audience batayein.</li><li>Exact count maangein: &#x27;10 unique ideas do&#x27;.</li><li>Pasand aane wale idea number par &#x27;Expand #4&#x27; bolein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Tech YouTube Shorts ke liye 10 viral ideas do jo students ko mobile tips sikhayein.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Common boring ideas skip karo&#x27; likhne se creative aur fresh angles milte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📋</span><div><span class="st">13. Tables &amp; Comparison Charts</span><span class="ss">Data ko saaf table mein dekhein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Phones, laptops, plans, chapters ya options ko ek side-by-side table mein compare karna behad aasan hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>2 se 5 cheezon ke naam likhein.</li><li>Columns specify karein: Price, Battery, Pros, Cons.</li><li>Output table ko seedha Google Sheets/Docs mein copy kar sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;UPI apps vs Debit Card vs Credit Card ko ek simple 4-column table mein compare karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Aakhir mein &#x27;Best choice kiske liye kaunsi hai&#x27; likhwane se decision lena aasan hota hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🗂️</span><div><span class="st">14. Chat History, Pin &amp; Rename</span><span class="ss">Apni important chats kabhi mat khoyein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Purani chats sidebar mein auto-save hoti hain — unhe pin, rename ya delete karke organize rakh sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Left menu icon (≡) kholein.</li><li>Chat ke paas 3-dot menu tap karein.</li><li>Important chat ko &#x27;Pin&#x27; ya &#x27;Rename&#x27; karein (e.g., &#x27;Class 11 Chemistry&#x27;).</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Meri study chats ko organize karne ka simple naming system suggest karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Rename karne se mahinon baad bhi purana note 2 second mein mil jaata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔒</span><div><span class="st">15. Privacy, Activity &amp; Delete Controls</span><span class="ss">Apna data khud control karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Aap Gemini Apps Activity kabhi bhi on/off, auto-delete ya manual delete kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Profile icon &gt; Gemini Apps Activity kholein.</li><li>Auto-delete timer (3, 18, ya 36 months) set karein ya purani chats delete karein.</li><li>Temporary/sensitive kaam ke liye sensitive passwords kabhi paste na karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;AI chatbot use karte waqt kaunsi 5 personal cheezein kabhi share nahi karni chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> OTP, ATM PIN, Aadhaar number, ya passwords kisi bhi AI chat mein mat daalein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📤</span><div><span class="st">16. Copy, Export &amp; Share Chats</span><span class="ss">Answers ko doston ya Docs mein bhejein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Har reply ke neeche Copy, Share link, Export to Docs aur Draft in Gmail jaise direct buttons milte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Answer ke neeche 3-dot ya Copy/Share icon tap karein.</li><li>&#x27;Export to Docs&#x27; se sidha editable Google Doc ban jaata hai.</li><li>&#x27;Create public link&#x27; se dost ko read-only link bhej sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mujhe ek clean meeting summary format do jise main direct WhatsApp par share kar sakoon.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Share link banane se pehle check karein ki chat mein koi private info na ho.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔊</span><div><span class="st">17. Listen (Read Aloud) Button</span><span class="ss">Aankhon ko aaram dekar jawab sunein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Lambe notes ya essays padhne ke bajaye Speaker icon daba kar audio ki tarah sun sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Kisi bhi Gemini answer ke neeche ya upar Speaker icon tap karein.</li><li>Play/Pause karke apne pace par sunein.</li><li>Revision ke time aankhein band karke concepts dohrane ke liye mast hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mujhe Mughal Empire ka overview aise likhkar do jaise podcast script ho sunne mein aasaan.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Sote waqt ya travel mein revision karne ke liye Read Aloud bahut kaam aata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">👍</span><div><span class="st">18. Feedback &amp; Regenerate Output</span><span class="ss">Jawab pasand na aaye to instantly improve karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Thumbs up/down aur &#x27;Redo&#x27; button se aap answer ka style, length ya clarity turant change karwa sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Jawab ke neeche Refresh/Redo icon tap karein.</li><li>Shorter, Longer, Simpler ya More Professional option chunein.</li><li>Agar galat jawab ho to seedha bolein &#x27;Check again, X fact galat lag raha hai&#x27;.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is explanation ko aur engaging aur beginner-friendly banakar dubara likho.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Feedback dene se nahi balki mistake point out karne se turant correct answer milta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌓</span><div><span class="st">19. Theme &amp; Basic App Settings</span><span class="ss">Dark/Light mode aur comfortable look</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Raat mein padhai karte waqt Dark mode lagane se aankhon par strain kam padta hai aur battery bhi bachti hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Web par Settings (gear icon) &gt; Theme &gt; Dark/Light/System chunein.</li><li>Mobile app phone ki system theme follow karta hai.</li><li>Notification preferences account settings se manage karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Late night study karte waqt phone screen eye-comfort settings kya rakhni chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> OLED screens par Dark mode se aankhon ka thakan aur battery drain dono kam hota hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚡</span><div><span class="st">20. Beginner Prompt Templates</span><span class="ss">Copy-paste karke turant use karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Shuruat mein agar samajh na aaye kya likhna hai, to ye 4 universal starter templates save rakhein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Explain: &#x27;Explain [topic] like I am 12 years old with 1 analogy.&#x27;</li><li>Compare: &#x27;Compare [A] vs [B] in a table and give final recommendation.&#x27;</li><li>Steps: &#x27;Give step-by-step checklist to [goal] for a beginner.&#x27;</li><li>Quiz: &#x27;Ask me 5 MCQ questions on [topic] one by one.&#x27;</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mujhe HTML basics samajhne ke liye 5-step beginner checklist do.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Har template mein sirf [bracket] badalkar aap 100 alag kaam kar sakte hain.</div>
+</div>
+</details>
+  </div>
+  <div class="bnav"><a href="apps-hub.html" class="nbtn">&larr; Apps Hub</a><a href="gemini-page2.html" class="nbtn go">Part 2 (21–40) &rarr;</a></div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var s=document.getElementById("srch"),st=document.getElementById("stat"),cs=document.querySelectorAll("details.gc");if(s){s.addEventListener("input",function(){var q=s.value.trim().toLowerCase(),n=0;for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)>-1;cs[i].style.display=ok?"":"none";if(ok)n++}if(st)st.textContent=q?n+" topic(s) matched":"Showing 20 topics on this page"})}}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<70;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
