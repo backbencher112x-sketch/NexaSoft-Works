@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — ChatGPT Guide — Part 4 (61–80): Custom GPTs, Projects, Canvas, Deep Research, Memory, Reasoning Models, OpenAI API, Prompt Security &amp; Mastery!" />
+<title>ChatGPT Guide — Part 4 | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#10b981;--a3:#34d399;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.26);--brh:rgba(16,185,129,.65);--ib:rgba(30,41,59,.9);--sb:rgba(2,6,23,.58);--ov:linear-gradient(180deg,rgba(2,6,23,.45),rgba(7,20,43,.52));--fb:radial-gradient(circle at 50% 105%,#065f46 0%,#1d4ed8 32%,#07142b 64%,#020617 100%);--fl:none;--op:1;--grid:rgba(16,185,129,.05)}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#059669;--a3:#047857;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(16,185,129,.25);--brh:rgba(5,150,105,.55);--ib:rgba(241,245,249,.96);--sb:rgba(241,245,249,.92);--ov:linear-gradient(160deg,rgba(209,250,229,.78),rgba(224,242,254,.84));--fb:linear-gradient(160deg,#d1fae5 0%,#dbeafe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.42;--grid:rgba(5,150,105,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--a3);color:var(--a3)}
+header{max-width:960px;margin:0 auto;padding:1.3rem 1.1rem .8rem;text-align:center}
+.gp-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .88rem;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:var(--a3);font-size:.78rem;font-weight:800;margin-bottom:.7rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;background:linear-gradient(135deg,var(--a3),var(--a2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:960px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.pnav{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pnav::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto;padding:.46rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;text-decoration:none}
+.pbtn.on{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+.srow{display:flex;gap:.5rem;margin-bottom:.6rem}
+.sbox{flex:1;min-width:0;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a3)}
+.stat{font-size:.8rem;color:var(--a3);margin:0 0 .75rem .45rem;font-weight:700;min-height:1rem}
+.list{display:flex;flex-direction:column;gap:.68rem}
+details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc:hover,details.gc[open]{border-color:var(--brh)}
+summary{list-style:none;cursor:pointer;padding:.88rem .95rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.68rem;flex:1;min-width:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.12rem;flex-shrink:0}
+.st{font-size:.95rem;font-weight:800;color:var(--t);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a3);font-size:1.05rem;flex-shrink:0;transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 .95rem .95rem;border-top:1px solid var(--br);font-size:.88rem;color:var(--m)}
+.sb{margin-top:.68rem;background:var(--sb);border:1px solid var(--br);border-radius:11px;padding:.72rem .9rem}
+.sb h3{font-size:.84rem;color:var(--a);margin-bottom:.34rem;font-weight:800}
+.sb ol{padding-left:1.2rem}
+.sb li{margin-bottom:.3rem}
+.pr{margin-top:.62rem;padding:.58rem .8rem;border-left:3px solid var(--a2);background:rgba(16,185,129,.11);border-radius:8px;font-size:.82rem;color:var(--t)}
+.tip{margin-top:.56rem;padding:.54rem .78rem;border-left:3px solid var(--a);background:rgba(56,189,248,.1);border-radius:8px;font-size:.82rem;color:var(--t)}
+.bnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.4rem}
+.nbtn{display:inline-flex;align-items:center;padding:.58rem 1rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);text-decoration:none;font-size:.84rem;font-weight:700}
+.nbtn.go{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="gp-badge">&#129302; Page 4 of 4 • High Advanced &amp; Mastery (Topics 61–80)</span>
+  <h1>ChatGPT Guide — Part 4</h1>
+  <p>Custom GPTs, Projects, Canvas, Deep Research, Memory, Reasoning Models, OpenAI API, Prompt Security &amp; Mastery!</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="ChatGPT guide pages"><a href="chatgpt-hub.html" class="pbtn">Part 1 (1–20)</a><a href="chatgpt-page2.html" class="pbtn">Part 2 (21–40)</a><a href="chatgpt-page3.html" class="pbtn">Part 3 (41–60)</a><a href="chatgpt-page4.html" class="pbtn on">Part 4 (61–80)</a></nav>
+  <div class="srow"><input id="srch" class="sbox" type="search" placeholder="Search topics on this page..." /></div>
+  <div id="stat" class="stat">Showing 20 topics on this page</div>
+  <div class="list">
+<details class="gc">
+<summary><div class="sl"><span class="ic">🛠️</span><div><span class="st">61. Custom GPTs (Apna Personal Bot)</span><span class="ss">Reusable specialist AI assistant</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Custom GPT mein permanent Instructions, Knowledge PDFs, Web Search/Code capabilities aur conversation starters save kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Explore GPTs &gt; Create par jayein (plan availability ke hisaab se).</li><li>Clear Name, Role, Rules aur Tone instructions likhein.</li><li>Reference PDFs upload karke &#x27;Only use uploaded notes when asked&#x27; set karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Draft system instructions for a Custom GPT named &#x27;NexaSoft HTML Helper&#x27; that outputs mobile-safe dark-neon code.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ek general chat mein sab kuch karne ke bajaye specialist GPTs se output consistent milta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📁</span><div><span class="st">62. Projects (Organized Workspaces)</span><span class="ss">Ek topic ki saari chats + files ek jagah</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Projects feature se related chats, reference files aur custom project instructions ek dedicated folder mein rehti hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Sidebar &gt; Projects &gt; New Project banayein.</li><li>Us project ke rules aur base files attach karein.</li><li>Uske andar ki saari chats same context follow karengi.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;How should I structure a ChatGPT Project for managing my website code, SEO plan, and app guides?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Exams ke time har subject ke liye alag Project folder banana game-changer hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🖥️</span><div><span class="st">63. Canvas (Live Writing &amp; Code Editor)</span><span class="ss">Side-by-side editing + instant preview</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Canvas mein document ya code alag pane mein khulta hai — sirf ek line select karke polish, shorten, bug-fix ya review karwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Tools/Prompt se Canvas mode open karein.</li><li>Target paragraph ya code block highlight karein.</li><li>Adjust length, Reading level, Add comments ya Fix bugs shortcut use karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Open in Canvas: Build a clean single-file EMI calculator app with dark neon theme and live slider.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Whole-file regenerate karne ke bajaye targeted Canvas edit se bacha hua code safe rehta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔬</span><div><span class="st">64. Deep Research Reports</span><span class="ss">Multi-source web investigation with citations</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Complex topics par Deep Research kai webpages padhkar structured, citation-backed long report banata hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Deep Research tool select karein (quota/plan ke hisaab se).</li><li>Clear scope, timeframe aur comparison criteria dein.</li><li>Final report ke har key stat ka source URL check karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Compare free-tier limits of static hosting + serverless AI worker platforms for student projects in 2026.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Publish karne se pehle pricing/quota numbers official docs links par verify karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧠</span><div><span class="st">65. Memory &amp; Custom Instructions</span><span class="ss">Persistent personal context</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Memory aur Custom Instructions mein apni language, skill level aur formatting style ek baar save karein — har chat auto-tailor hogi.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Settings &gt; Personalization &gt; Custom Instructions kholein.</li><li>Response traits set karein: &#x27;Concise Hinglish, direct answers, no filler&#x27;.</li><li>Memory manage/delete kabhi bhi kar sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write 2 crisp boxes for my Custom Instructions: (1) What to know about me, (2) How to respond.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Sensitive financial, medical ya password info Memory mein kabhi save mat karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧩</span><div><span class="st">66. Reasoning Models (o-Series / Thinking)</span><span class="ss">Hard math, logic aur architecture</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Normal fast chat ke mukable Reasoning/Thinking models jawab dene se pehle step-by-step deeply sochte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Simple Q&amp;A/drafts: Fast general model.</li><li>Hard proofs, multi-file debugging &amp; algorithms: Thinking/Reasoning mode.</li><li>Constraint-heavy prompts mein sab rules ek saath clearly list karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;When should I switch from a fast chat model to a reasoning/thinking model while building an app?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Reasoning models mein prompt chhota par crystal-clear rakhna best results deta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚙️</span><div><span class="st">67. System Prompt Engineering</span><span class="ss">Bulletproof AI behavior design</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Developer prompts mein Identity, Allowed Scope, Output Contract, Refusal Rules aur Fallback clearly lock kiye jaate hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Order: Role → Goal → Format/Length → Hard Rules → Fallback.</li><li>Ambiguous words (&#x27;good&#x27;, &#x27;nice&#x27;) ki jagah measurable limits dein (&#x27;max 4 bullets&#x27;).</li><li>Edge cases define karein (empty/off-topic query).</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write a tight 6-line system prompt for a Hinglish website support assistant with a safe email fallback.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Shorter, stricter rules lambe story-style instructions se zyada reliable hote hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔑</span><div><span class="st">68. OpenAI API &amp; Platform Basics</span><span class="ss">Apne apps aur bots mein AI jodein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT subscription aur OpenAI API alag hote hain — API pay-per-token hoti hai aur apps/backends se connect hoti hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>OpenAI Platform dashboard par account aur usage limits check karein.</li><li>Secret API key server-side environment variables mein store karein.</li><li>Model IDs aur token pricing hamesha official pricing page par dekhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Explain the difference between a ChatGPT Plus subscription and the OpenAI API in a simple table.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Budget hard-limit / usage alert set kiye bina API key production mein na daalein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🛡️</span><div><span class="st">69. API Security &amp; Secret Hygiene</span><span class="ss">Key leaks aur unexpected bills se bachein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Frontend HTML ya public GitHub repos mein API key daalne se bots seconds mein uska misuse kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Key ko hamesha `.env` (`.gitignore`d) ya Cloudflare/Vercel Secrets mein rakhein.</li><li>Leak hone par turant revoke/rotate karein.</li><li>Screenshots mein keys blur/hide karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a 5-step emergency checklist if an API key is accidentally committed to a public GitHub repo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Browser frontend sirf aapke apne backend proxy URL se baat karna chahiye.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">☁️</span><div><span class="st">70. Serverless AI Proxy Pattern</span><span class="ss">Static sites ke liye safe architecture</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">GitHub Pages static HTML site ko Cloudflare Worker proxy se connect karke CORS lock, rate limit aur timeout protect karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Worker mein encrypted secret set karein.</li><li>`Access-Control-Allow-Origin` sirf apni domain par restrict karein.</li><li>`AbortController` timeout + clean JSON fallback add karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Show the clean architecture flow: Browser -&gt; Cloudflare Worker Proxy -&gt; AI API -&gt; Safe textContent reply.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Frontend mein AI reply render karte waqt hamesha `textContent` use karein, `innerHTML` nahi (XSS defense).</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎚️</span><div><span class="st">71. Tokens, Context Window &amp; Temp Tuning</span><span class="ss">Cost, speed aur creativity control</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Tokens text ke chhote tukde hote hain — zyada context aur unnecessary output se latency aur cost dono badhte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Factual/code tasks: lower temperature (`0.0–0.3`).</li><li>Creative copy/chat: moderate temperature (`0.6–0.8`).</li><li>Short replies ke liye `max_tokens` cap set karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Explain tokens and context window in simple Hinglish using a notebook-page analogy.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Purani giant chats slow hone lagein to summary lekar fresh chat start karna fastest hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧰</span><div><span class="st">72. Structured Outputs &amp; Function Calling</span><span class="ss">Deterministic JSON for apps</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">APIs mein JSON Schema aur Tool/Function Calling se AI outputs bina broken format ke code/databases mein plug hote hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Exact JSON schema (field names + types) define karein.</li><li>Tool definitions describe karein (e.g., `get_weather(city)`).</li><li>Real side-effect actions se pehle human approval gate rakhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a simple example JSON tool schema for a function named `search_guide(app_name, topic)`.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Strict JSON parsing errors khatam karne ke liye schema validation zaroor lagayein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧩</span><div><span class="st">73. Meta-Prompting (Prompt Optimizer)</span><span class="ss">AI se hi master prompt banwayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Jab tricky task ho to rough idea likhkar ChatGPT ko hi best structured prompt likhne aur clarify karne ko bolein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Likhein: &#x27;Turn this rough goal into a precision prompt&#x27;.</li><li>&#x27;Ask me 3 short questions first if anything is unclear&#x27; add karein.</li><li>Winning prompt ko library mein save kar lein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Create a meta-prompt that converts any rough app feature idea into a complete UI + JS prompt.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Top AI power users prompts ratte nahi — Meta-prompting se on-demand banate hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔍</span><div><span class="st">74. Self-Critique &amp; Verification Loop</span><span class="ss">Hallucinations aur hidden bugs pakdein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Answer milne ke baad model ko hi reviewer banakar math, logic, edge cases aur unsupported claims audit karwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Prompt 1: Generate answer.</li><li>Prompt 2: &#x27;Now review your answer strictly for errors, missing edge cases, and unverified claims.&#x27;</li><li>Prompt 3: Fix flagged issues only.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Review your previous answer as a strict QA tester and list any weak assumptions or potential bugs.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Coding aur technical tutorials mein yeh 2-step loop quality dramatically badha deta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🚨</span><div><span class="st">75. Prompt Injection &amp; Phishing Defense</span><span class="ss">AI apps aur users ko safe rakhein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Untrusted text/emails ke andar chhupe malicious instructions model ko hijack karne ki koshish kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>System rules aur untrusted user/web text alag boundary mein rakhein.</li><li>AI kabhi user credentials, OTP ya payment execute bina consent ke na kare.</li><li>Web links open karne se pehle exact domain check karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Explain prompt injection in 4 simple lines with 1 safe real-world example.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Kisi copied AI-generated script ko run karne se pehle ek baar readable logic zaroor scan karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📱</span><div><span class="st">76. Android-Only Web Dev Mastery</span><span class="ss">Sirf phone se sites manage karne ke pro hacks</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Android Chrome + GitHub web + Termux/AndroidIDE + ChatGPT se bina PC ke full web tools build kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Large HTML pastes ko ≤14 KB safe parts mein split karein (clipboard truncation fix).</li><li>Downloads aur UI real Google Chrome mein test karein.</li><li>Har clean change ke baad descriptive Git commit karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a 6-point checklist for safely editing multi-file HTML websites directly from an Android phone.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Modular pages (jaise WhatsApp/Gemini/ChatGPT separate hubs) edit aur debug karna bohot easy banate hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔎</span><div><span class="st">77. Fact-Checking &amp; Citation Discipline</span><span class="ss">Outdated info se website bachaayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Model confidently purane feature names, deprecated APIs ya wrong pricing bol sakta hai — verify habit zaroori hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Search mode use karke live official docs links check karein.</li><li>Exact year/version specify karein.</li><li>Doubtful claim ko publish karne se pehle 2 trusted sources se confirm karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Build a quick 5-step fact-check routine before publishing any tech guide on my website.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Accurate guides hi visitors ka trust aur Google Search ranking banate hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📈</span><div><span class="st">78. Prompt A/B Testing Scorecard</span><span class="ss">Best template guesswork nahi, data se</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">2 alag prompts ko 3 fixed test cases par run karke clarity, accuracy aur conciseness compare karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Test set: 1 easy, 1 medium, 1 tricky sawal.</li><li>Score each output 1–5 on Accuracy, Format, Speed.</li><li>Winner prompt ko Custom GPT / template mein lock karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a simple 4-column A/B scorecard table to compare two study-tutor prompts.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ek chhota test suite aapko time bachane wale rock-solid templates deta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚡</span><div><span class="st">79. Zero-Cost Creator Tech Stack</span><span class="ss">₹0/month mein smart ecosystem</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">GitHub Pages + Cloudflare Workers + OneSignal Push + FormSubmit + Google Sheets + AI hubs milakar pro-grade platform chalaein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Frontend: GitHub Pages (free HTTPS).</li><li>Dynamic features: Cloudflare Workers free tier + client-side vanilla JS tools.</li><li>Engagement: OneSignal web push + feedback email.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Sketch a simple ₹0/month architecture for a student tools &amp; guides website with AI chat and push alerts.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Rate limits aur privacy rules monitor karke free tier safely scale kar sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🏆</span><div><span class="st">80. 30-Day ChatGPT Zero-to-Pro Roadmap</span><span class="ss">Roz 15 minute mein mastery</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Reading ke saath daily 1 real task solve karke 4 hafton mein beginner se confident AI builder ban jayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Week 1 (1–20): Prompts, Voice Mode, Translation, Tables &amp; Privacy.</li><li>Week 2 (21–40): Emails, Timetables, Content Scripts, Resume &amp; Sheets.</li><li>Week 3 (41–60): Vision, PDFs, Charts, Coding &amp; Debugging.</li><li>Week 4 (61–80): Custom GPTs, Projects, Canvas, API &amp; Security.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Create a printable 30-day 15-min/day ChatGPT mastery challenge checklist from beginner to builder.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Har Sunday 1 mini-project ship karein — jaise apna Custom GPT, tool page ya study tracker!</div>
+</div>
+</details>
+  </div>
+  <div class="bnav"><a href="chatgpt-page3.html" class="nbtn">&larr; Part 3 (41–60)</a><a href="apps-hub.html" class="nbtn go">Back to Apps Hub &rarr;</a></div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var s=document.getElementById("srch"),st=document.getElementById("stat"),cs=document.querySelectorAll("details.gc");if(s){s.addEventListener("input",function(){var q=s.value.trim().toLowerCase(),n=0;for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)>-1;cs[i].style.display=ok?"":"none";if(ok)n++}if(st)st.textContent=q?n+" topic(s) matched":"Showing 20 topics on this page"})}}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<70;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
