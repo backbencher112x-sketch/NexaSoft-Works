@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — ChatGPT Guide — Part 1 (1–20): Zero se samjho ChatGPT kya hai, account setup, voice chat, Hinglish use, smart prompts aur basic daily features." />
+<title>ChatGPT Guide — Part 1 | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#10b981;--a3:#34d399;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.26);--brh:rgba(16,185,129,.65);--ib:rgba(30,41,59,.9);--sb:rgba(2,6,23,.58);--ov:linear-gradient(180deg,rgba(2,6,23,.45),rgba(7,20,43,.52));--fb:radial-gradient(circle at 50% 105%,#065f46 0%,#1d4ed8 32%,#07142b 64%,#020617 100%);--fl:none;--op:1;--grid:rgba(16,185,129,.05)}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#059669;--a3:#047857;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(16,185,129,.25);--brh:rgba(5,150,105,.55);--ib:rgba(241,245,249,.96);--sb:rgba(241,245,249,.92);--ov:linear-gradient(160deg,rgba(209,250,229,.78),rgba(224,242,254,.84));--fb:linear-gradient(160deg,#d1fae5 0%,#dbeafe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.42;--grid:rgba(5,150,105,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--a3);color:var(--a3)}
+header{max-width:960px;margin:0 auto;padding:1.3rem 1.1rem .8rem;text-align:center}
+.gp-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .88rem;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:var(--a3);font-size:.78rem;font-weight:800;margin-bottom:.7rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;background:linear-gradient(135deg,var(--a3),var(--a2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:960px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.pnav{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pnav::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto;padding:.46rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;text-decoration:none}
+.pbtn.on{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+.srow{display:flex;gap:.5rem;margin-bottom:.6rem}
+.sbox{flex:1;min-width:0;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a3)}
+.stat{font-size:.8rem;color:var(--a3);margin:0 0 .75rem .45rem;font-weight:700;min-height:1rem}
+.list{display:flex;flex-direction:column;gap:.68rem}
+details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc:hover,details.gc[open]{border-color:var(--brh)}
+summary{list-style:none;cursor:pointer;padding:.88rem .95rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.68rem;flex:1;min-width:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.12rem;flex-shrink:0}
+.st{font-size:.95rem;font-weight:800;color:var(--t);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a3);font-size:1.05rem;flex-shrink:0;transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 .95rem .95rem;border-top:1px solid var(--br);font-size:.88rem;color:var(--m)}
+.sb{margin-top:.68rem;background:var(--sb);border:1px solid var(--br);border-radius:11px;padding:.72rem .9rem}
+.sb h3{font-size:.84rem;color:var(--a);margin-bottom:.34rem;font-weight:800}
+.sb ol{padding-left:1.2rem}
+.sb li{margin-bottom:.3rem}
+.pr{margin-top:.62rem;padding:.58rem .8rem;border-left:3px solid var(--a2);background:rgba(16,185,129,.11);border-radius:8px;font-size:.82rem;color:var(--t)}
+.tip{margin-top:.56rem;padding:.54rem .78rem;border-left:3px solid var(--a);background:rgba(56,189,248,.1);border-radius:8px;font-size:.82rem;color:var(--t)}
+.bnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.4rem}
+.nbtn{display:inline-flex;align-items:center;padding:.58rem 1rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);text-decoration:none;font-size:.84rem;font-weight:700}
+.nbtn.go{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="gp-badge">&#129302; Page 1 of 4 • Zero to Basics (Topics 1–20)</span>
+  <h1>ChatGPT Guide — Part 1</h1>
+  <p>Zero se samjho ChatGPT kya hai, account setup, voice chat, Hinglish use, smart prompts aur basic daily features.</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="ChatGPT guide pages"><a href="chatgpt-hub.html" class="pbtn on">Part 1 (1–20)</a><a href="chatgpt-page2.html" class="pbtn">Part 2 (21–40)</a><a href="chatgpt-page3.html" class="pbtn">Part 3 (41–60)</a><a href="chatgpt-page4.html" class="pbtn">Part 4 (61–80)</a></nav>
+  <div class="srow"><input id="srch" class="sbox" type="search" placeholder="Search topics on this page..." /></div>
+  <div id="stat" class="stat">Showing 20 topics on this page</div>
+  <div class="list">
+<details class="gc">
+<summary><div class="sl"><span class="ic">🤖</span><div><span class="st">1. ChatGPT Kya Hai?</span><span class="ss">OpenAI ka smart conversational AI</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT OpenAI ka AI assistant hai jo text, image, files, voice aur code samajhkar sawalon ke jawab, drafts, ideas aur solutions deta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Browser mein chatgpt.com kholein ya Play Store/App Store se official ChatGPT app install karein.</li><li>Google, Apple ya email se free account banaein.</li><li>Chat box mein apna sawal Hindi, Hinglish ya English mein likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;ChatGPT kya hai aur ek beginner isse rozana kaunse 5 useful kaam le sakta hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Play Store par sirf official &#x27;OpenAI&#x27; publisher wala app hi download karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📱</span><div><span class="st">2. Mobile App &amp; Desktop Setup</span><span class="ss">Android, iPhone &amp; PC par fast access</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Official app par voice, camera upload, notifications aur synced chat history milti hai — phone aur PC dono par same account chalta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Play Store se &#x27;ChatGPT&#x27; by OpenAI download karein.</li><li>Login karke notification aur mic permission zaroorat ke hisaab se set karein.</li><li>PC par fast use ke liye chatgpt.com bookmark ya web app shortcut bana lein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Android phone par ChatGPT ko home screen shortcut ya widget ke through fast kaise kholein?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Phone aur laptop dono par same email login rakhne se chats turant sync rehti hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌐</span><div><span class="st">3. Hindi, Hinglish &amp; Multi-Language</span><span class="ss">Apni natural bhasha mein baat karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT English ke saath Hindi, Hinglish, Urdu, Marathi, Bengali aur 50+ languages samajhta aur naturally likhta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Seedha Hinglish ya Hindi mein sawal likhein.</li><li>Agar jawab English mein aaye to bolein &#x27;Simple Hinglish mein samjhao&#x27;.</li><li>Pure Devanagari Hindi ke liye &#x27;Hindi lipi mein likho&#x27; mention karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Photosynthesis ko simple Hinglish mein 5 short points aur daily example ke saath samjhao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Language fix karni ho to Custom Instructions mein &#x27;Always reply in Hinglish&#x27; save kar sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">💬</span><div><span class="st">4. Perfect Prompt Formula (C-R-T-F)</span><span class="ss">Context + Role + Task + Format</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Vague sawal ki jagah 4 chhote parts batane se ChatGPT ka jawab seedha kaam ka aur crisp aata hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Context: Apni situation batayein (e.g., Class 11 student).</li><li>Role: &#x27;Act as a Physics teacher&#x27;.</li><li>Task: &#x27;Explain Ohm&#x27;s Law&#x27;.</li><li>Format: &#x27;5 bullets + 1 formula table&#x27;.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;I am a Class 11 student. Act as a Physics teacher. Explain Ohm&#x27;s Law in 5 bullet points with 1 solved numerical.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Word limit (e.g., &#x27;under 100 words&#x27;) likhne se faltu lamba text nahi aata.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔄</span><div><span class="st">5. Follow-Up &amp; Editing Same Chat</span><span class="ss">Context yaad rakhne ki power</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT pichhle messages yaad rakhta hai — har baar naye chat mein poori story dubara batani nahi padti.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Pehla reply milne ke baad bolein &#x27;Point 2 expand karo&#x27; ya &#x27;Short banao&#x27;.</li><li>Tone switch: &#x27;More polite&#x27;, &#x27;Funny&#x27;, ya &#x27;Simple Hindi&#x27;.</li><li>Alag naye topic ke liye New Chat button dabayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Upar wale answer ko sirf 3 crisp exam revision bullets mein convert karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Naya topic purani chat mein mix karne se answers confuse ho sakte hain — alag chat rakhein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎤</span><div><span class="st">6. Voice Input &amp; Whisper Dictation</span><span class="ss">Accurate bolkar type karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT ka speech-to-text (Whisper engine) accent aur background noise ke beech bhi Hinglish/Hindi kaafi accurately likhta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Message bar ke Mic icon par tap karein.</li><li>Saaf awaaz mein apna sawal bolein.</li><li>Stop dabate hi text box mein draft aa jaata hai — edit karke Send karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mujhe ek 2-minute motivational morning assembly script chahiye simple Hinglish mein.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Long prompts type karne se 3x fast voice dictation se likhe jaate hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎧</span><div><span class="st">7. Voice Mode (Live Baatcheet)</span><span class="ss">Hands-free real-time AI conversation</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Advanced/Standard Voice Mode mein aap ChatGPT se phone call ki tarah live baat kar sakte hain aur English speaking practice kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Chat bar ke right side waveform icon tap karein.</li><li>Apni pasand ki voice select karein.</li><li>Naturally bolein — beech mein interrupt karke naya sawal puchh sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere saath 5 minute English speaking practice karo. Mere har sentence ke baad 1 small improvement batana.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Earphones ke sath walk karte waqt revision ya interview practice ke liye best hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📝</span><div><span class="st">8. Text Summarizer (TL;DR)</span><span class="ss">Lambe paragraphs ka instant nichod</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">News, notes, essays ya PDFs paste karke 10 second mein bullet summary aur key facts nikal sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Bada text copy-paste karein.</li><li>Prompt dein: &#x27;Give 5 bullet summary + 3 key takeaways&#x27;.</li><li>Dates/names alag se maangne ke liye specify karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is article ka 4-bullet summary aur main conclusion simple Hinglish mein do: [text paste]&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Koi important number miss mat karna&#x27; add karne se summary sharp rehti hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌍</span><div><span class="st">9. Natural Translation &amp; Tone Shift</span><span class="ss">Human-sounding translation</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Sirf word-by-word nahi — context, emotion, formal email ya casual WhatsApp tone ke hisaab se translate karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Text paste karke language + tone batayein.</li><li>Compare karne ke liye &#x27;Formal vs Casual 2 versions do&#x27; bolein.</li><li>Regional phrasing ke liye &#x27;Indian English&#x27; likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Translate naturally into polite English: &#x27;Bhai kal ka kaam pending hai, shaam tak bhej dena please.&#x27;&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Make it sound natural, not robotic&#x27; likhna magic jaisa kaam karta hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">✍️</span><div><span class="st">10. Grammar Fix &amp; Polishing</span><span class="ss">Rough English ko crisp aur confident banaein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Spelling, grammar, punctuation aur sentence flow fix karne ke sath yeh bhi seekhein ki galti kahan thi.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Rough sentence paste karein.</li><li>Instruction dein: &#x27;Fix grammar without changing my meaning&#x27;.</li><li>&#x27;List the corrections&#x27; se apni English sudharein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Fix grammar and list what you changed: &#x27;He don&#x27;t know about this file which I send yesterday.&#x27;&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Emails ya assignments submit karne se pehle 10-second grammar check habit bana lein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌐</span><div><span class="st">11. Web Search (Latest Live Info)</span><span class="ss">Up-to-date news, prices aur sources</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Purane training data ke bajaye Web Search icon on karke current news, latest specs aur clickable source links paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Chat bar mein Search (globe) icon tap karein.</li><li>Current saal/date mention karein (e.g., &#x27;2026&#x27;).</li><li>Reply ke source pills tap karke official site par verify karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Search web: India mein 2026 ke top budget 5G phones under ₹15,000 compare karo with source links.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> News, laws, exam dates aur pricing hamesha Search mode mein hi check karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">💡</span><div><span class="st">12. Idea Brainstorming Engine</span><span class="ss">Kabhi creative block nahi aayega</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Project titles, startup names, essay hooks, Reels topics aur gift ideas 15 second mein generate karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Audience aur vibe batayein.</li><li>Exact count maangein (e.g., &#x27;12 unique ideas&#x27;).</li><li>Pasand wale idea number par &#x27;Deep dive into #5&#x27; bolein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Students ke liye 10 free web tool website ideas do jo mobile par fast chalein.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> &#x27;Avoid cliché/common ideas&#x27; likhne se genuinely unique suggestions milte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📋</span><div><span class="st">13. Clean Comparison Tables</span><span class="ss">Confusion ko 1 table mein khatam karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Phones, streams, apps, tariffs ya chapters ko side-by-side columns mein compare karna aasan banayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Items aur exact columns list karein (Price, Speed, Pros, Cons).</li><li>Markdown table format maangein.</li><li>Aakhir mein &#x27;Final verdict by use-case&#x27; lein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;ChatGPT vs Google Gemini vs Claude ko 4 columns (Best For, Free Tier, Strength, Weakness) mein compare karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Same table copy karke Google Docs, Notion ya Sheets mein seedha paste ho jaata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🗂️</span><div><span class="st">14. Sidebar, Search &amp; Archive Chats</span><span class="ss">Purani important chats seconds mein dhoondhein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Har chat sidebar mein save rehti hai — rename, archive, search aur delete karke workspace saaf rakh sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Left sidebar open karein aur Search box mein keyword likhein.</li><li>3-dot menu se chat Rename ya Archive karein.</li><li>Archive karne se chat delete nahi hoti — settings se wapas mil jaati hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Apni study aur coding chats ke liye clean folder/naming convention suggest karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Badi ongoing chats ko top par easy name dein jaise &#x27;Web Dev Master Chat&#x27;.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🕵️</span><div><span class="st">15. Temporary Chat (Incognito Mode)</span><span class="ss">History mein save na hone wali private chat</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Quick one-time sawal ke liye Temporary Chat use karein — yeh history ya Memory mein save nahi hoti.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Top bar mein model name / &#x27;Temporary Chat&#x27; toggle tap karein.</li><li>One-off question puchhein.</li><li>Chat close karte hi aapki regular history clean rehti hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Temporary chat aur regular chat mein privacy aur memory ka kya difference hota hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Phir bhi OTP, passwords, bank PIN ya Aadhaar kisi AI chat mein mat daalein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔒</span><div><span class="st">16. Privacy &amp; Data Controls</span><span class="ss">Training opt-out aur chat deletion</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Settings &gt; Data Controls se aap control kar sakte hain ki aapki chats model improvement ke liye use hon ya nahi.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Profile icon &gt; Settings &gt; Data Controls kholein.</li><li>&#x27;Improve the model for everyone&#x27; toggle apni preference ke hisaab se set karein.</li><li>Shared links list aur Export Data bhi yahin manage hota hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;AI apps use karte waqt kaunsi 5 privacy settings turant check karni chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Shared chat link banane se pehle confirm karein ki usme personal contact info na ho.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📤</span><div><span class="st">17. Share Links &amp; Copy Formats</span><span class="ss">Cleanly doston ya team ke sath share karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Copy button, Markdown formatting aur read-only Share Link se answers turant WhatsApp/Docs/Email par bhej sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Answer ke neeche Copy icon tap karein.</li><li>Top-right Share icon se public read-only link generate karein.</li><li>Kaam khatam hone par Settings &gt; Shared Links se link delete bhi kar sakte hain.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is guide ko clean WhatsApp broadcast format mein short emojis ke saath convert karo.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Code blocks ke andar alag &#x27;Copy code&#x27; button hota hai — wahi use karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔊</span><div><span class="st">18. Read Aloud (Suno Padhai)</span><span class="ss">Notes aur answers audio mein suniye</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Speaker icon daba kar lambe answers natural awaaz mein sun sakte hain — revision aur multitasking ke liye awesome.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Reply ke neeche 3-dot / Speaker icon (Read Aloud) tap karein.</li><li>Play/Pause control karein.</li><li>English pronunciation sunne ke liye bahut useful hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is history topic ko storytelling style mein likho taaki Read Aloud par podcast jaisa lage.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Raat mein aankhein thakne par Read Aloud se chapter revise karna kaafi comfortable hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔁</span><div><span class="st">19. Regenerate &amp; Edit Your Prompt</span><span class="ss">Pehle sawal ko refine karke better answer paayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT mein apne purane message ke Edit (pencil) icon se prompt tweak karke bina chat ganda kiye fresh reply le sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Apne sent message par long-press (mobile) ya hover (PC) karein.</li><li>&#x27;Edit&#x27; tap karke missing detail add karein.</li><li>Ya reply ke neeche &#x27;Try again&#x27; / Regenerate tap karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Is jawab ko zyada practical aur examples ke saath dubara likho.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Edit karne se pichhla version arrow (`&lt; 1/2 &gt;`) mein safe rehta hai — dono compare kar sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚡</span><div><span class="st">20. 5 Universal Starter Prompts</span><span class="ss">Aaj hi save karke use karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Ye 5 ready-to-use templates aapke daily 80% kaam turant fast kar denge.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Explain: &#x27;Explain [topic] in simple Hinglish with 1 analogy.&#x27;</li><li>Summarize: &#x27;Summarize in 5 bullets + 1 action item: [text]&#x27;</li><li>Compare: &#x27;Compare [A] vs [B] in a concise table.&#x27;</li><li>Improve: &#x27;Rewrite politely and fix grammar: [text]&#x27;</li><li>Quiz: &#x27;Ask me 5 MCQs on [topic], wait for my reply.&#x27;</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mujhe Python basics seekhne ke liye 5-step beginner checklist banao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> In templates ko phone ke Notes/Keep mein pin karke rakhein.</div>
+</div>
+</details>
+  </div>
+  <div class="bnav"><a href="apps-hub.html" class="nbtn">&larr; Apps Hub</a><a href="chatgpt-page2.html" class="nbtn go">Part 2 (21–40) &rarr;</a></div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var s=document.getElementById("srch"),st=document.getElementById("stat"),cs=document.querySelectorAll("details.gc");if(s){s.addEventListener("input",function(){var q=s.value.trim().toLowerCase(),n=0;for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)>-1;cs[i].style.display=ok?"":"none";if(ok)n++}if(st)st.textContent=q?n+" topic(s) matched":"Showing 20 topics on this page"})}}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<70;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
