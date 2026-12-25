@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apps Solutions Hub | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.28);--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.38));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--bt:#fff;--cb:rgba(255,255,255,.88);--br:rgba(14,165,233,.28);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.55;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1.04) translate(1.5%,1%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:1040px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;padding:.48rem .95rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.88rem;font-weight:600}
+header{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 1rem;text-align:center}
+header h1{font-size:1.95rem;color:var(--a);margin-bottom:.35rem}
+header p{color:var(--m);font-size:.93rem;max-width:600px;margin:0 auto}
+.wrap{max-width:1040px;margin:0 auto;padding:.4rem 1.1rem 2.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;justify-content:space-between;background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:18px;padding:1.35rem 1.2rem;color:var(--t);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--a)}
+.c-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.c-ico{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,41,59,.85);border:1px solid var(--br);font-size:1.3rem}
+.c-tag{font-size:.73rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .68rem;border-radius:999px;border:1px solid rgba(56,189,248,.4);color:var(--a);background:rgba(15,23,42,.55)}
+.card h2{font-size:1.18rem;margin-bottom:.42rem}
+.card p{font-size:.89rem;color:var(--m);margin-bottom:1rem}
+.c-go{font-size:.88rem;font-weight:700;color:var(--a)}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.86rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="index.html" class="pill">&larr; Home</a>
+  <span style="font-size:.84rem;color:var(--m);font-weight:600">NexaSoft Works</span>
+</div>
+
+<header>
+  <h1>Apps Solutions Hub</h1>
+  <p>Dedicated troubleshooting guides, privacy settings, and pro tips for WhatsApp and other popular apps.</p>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- WHATSAPP HUB -->
+    <a href="whatsapp-hub.html" class="card">
+      <div>
+        <div class="c-top">
+          <span class="c-ico" style="color:#22c55e">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.66-.62-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+          </span>
+          <span class="c-tag" style="color:#22c55e;border-color:rgba(34,197,94,.4)">18 Guides</span>
+        </div>
+        <h2>WhatsApp Solutions Hub</h2>
+        <p>Setup, Chat themes, Privacy shield, Chat lock, 2FA, HD sharing, Channels, Meta AI, Hack/Ban recovery &amp; FAQs.</p>
+      </div>
+      <span class="c-go" style="color:#22c55e">Open WhatsApp Guides &rarr;</span>
+    </a>
+
+    <!-- MORE APPS COMING SOON -->
+    <a href="mailto:backbencher112x@gmail.com?subject=Suggest%20an%20App%20for%20NexaSoft%20Works" class="card" style="border-style:dashed">
+      <div>
+        <div class="c-top">
+          <span class="c-ico">✨</span>
+          <span class="c-tag">Coming Soon</span>
+        </div>
+        <h2>More Apps Hub</h2>
+        <p>New dedicated app guides (Instagram, Telegram, YouTube &amp; more) are being added soon. Suggest an app on email!</p>
+      </div>
+      <span class="c-go">Suggest an App &rarr;</span>
+    </a>
+  </div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<75;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?s.a*.5:s.a)+")";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
