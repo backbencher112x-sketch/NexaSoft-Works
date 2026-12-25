@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — ChatGPT Guide — Part 2 (21–40): Emails, captions, study timetable, budgeting, recipes, travel, resume, interviews aur Sheets formulas!" />
+<title>ChatGPT Guide — Part 2 | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#10b981;--a3:#34d399;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.26);--brh:rgba(16,185,129,.65);--ib:rgba(30,41,59,.9);--sb:rgba(2,6,23,.58);--ov:linear-gradient(180deg,rgba(2,6,23,.45),rgba(7,20,43,.52));--fb:radial-gradient(circle at 50% 105%,#065f46 0%,#1d4ed8 32%,#07142b 64%,#020617 100%);--fl:none;--op:1;--grid:rgba(16,185,129,.05)}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#059669;--a3:#047857;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(16,185,129,.25);--brh:rgba(5,150,105,.55);--ib:rgba(241,245,249,.96);--sb:rgba(241,245,249,.92);--ov:linear-gradient(160deg,rgba(209,250,229,.78),rgba(224,242,254,.84));--fb:linear-gradient(160deg,#d1fae5 0%,#dbeafe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.42;--grid:rgba(5,150,105,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--a3);color:var(--a3)}
+header{max-width:960px;margin:0 auto;padding:1.3rem 1.1rem .8rem;text-align:center}
+.gp-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .88rem;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:var(--a3);font-size:.78rem;font-weight:800;margin-bottom:.7rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;background:linear-gradient(135deg,var(--a3),var(--a2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:960px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.pnav{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pnav::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto;padding:.46rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;text-decoration:none}
+.pbtn.on{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+.srow{display:flex;gap:.5rem;margin-bottom:.6rem}
+.sbox{flex:1;min-width:0;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a3)}
+.stat{font-size:.8rem;color:var(--a3);margin:0 0 .75rem .45rem;font-weight:700;min-height:1rem}
+.list{display:flex;flex-direction:column;gap:.68rem}
+details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc:hover,details.gc[open]{border-color:var(--brh)}
+summary{list-style:none;cursor:pointer;padding:.88rem .95rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.68rem;flex:1;min-width:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.12rem;flex-shrink:0}
+.st{font-size:.95rem;font-weight:800;color:var(--t);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a3);font-size:1.05rem;flex-shrink:0;transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 .95rem .95rem;border-top:1px solid var(--br);font-size:.88rem;color:var(--m)}
+.sb{margin-top:.68rem;background:var(--sb);border:1px solid var(--br);border-radius:11px;padding:.72rem .9rem}
+.sb h3{font-size:.84rem;color:var(--a);margin-bottom:.34rem;font-weight:800}
+.sb ol{padding-left:1.2rem}
+.sb li{margin-bottom:.3rem}
+.pr{margin-top:.62rem;padding:.58rem .8rem;border-left:3px solid var(--a2);background:rgba(16,185,129,.11);border-radius:8px;font-size:.82rem;color:var(--t)}
+.tip{margin-top:.56rem;padding:.54rem .78rem;border-left:3px solid var(--a);background:rgba(56,189,248,.1);border-radius:8px;font-size:.82rem;color:var(--t)}
+.bnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.4rem}
+.nbtn{display:inline-flex;align-items:center;padding:.58rem 1rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);text-decoration:none;font-size:.84rem;font-weight:700}
+.nbtn.go{background:linear-gradient(135deg,var(--a2),var(--a));color:#020617;border-color:transparent}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="gp-badge">&#129302; Page 2 of 4 • Daily Productivity &amp; Intermediate (Topics 21–40)</span>
+  <h1>ChatGPT Guide — Part 2</h1>
+  <p>Emails, captions, study timetable, budgeting, recipes, travel, resume, interviews aur Sheets formulas!</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="ChatGPT guide pages"><a href="chatgpt-hub.html" class="pbtn">Part 1 (1–20)</a><a href="chatgpt-page2.html" class="pbtn on">Part 2 (21–40)</a><a href="chatgpt-page3.html" class="pbtn">Part 3 (41–60)</a><a href="chatgpt-page4.html" class="pbtn">Part 4 (61–80)</a></nav>
+  <div class="srow"><input id="srch" class="sbox" type="search" placeholder="Search topics on this page..." /></div>
+  <div id="stat" class="stat">Showing 20 topics on this page</div>
+  <div class="list">
+<details class="gc">
+<summary><div class="sl"><span class="ic">📧</span><div><span class="st">21. Smart Email Drafting</span><span class="ss">Formal, polite aur crisp emails</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Leave request, internship pitch, customer support mail ya follow-up emails subject line ke sath seconds mein likhein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Receiver, reason, date aur desired action likhein.</li><li>Tone specify karein (Formal/Polite/Short).</li><li>Max word limit (e.g., 90 words) set karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write a formal 2-day leave email to my principal due to fever, include subject line, keep under 80 words.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Bhejne se pehle [Date] aur [Name] placeholders check karna mat bhoolein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📱</span><div><span class="st">22. Instagram, YouTube &amp; WhatsApp Copy</span><span class="ss">Hooks, bios aur witty replies</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Scroll-stopping Reel hooks, clean bios, birthday messages aur polite WhatsApp replies fast generate karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Platform aur target audience batayein.</li><li>Character limit ya emoji style define karein.</li><li>3–5 variations maangein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write 5 short Instagram bios for a student web developer sharing free tools (no cringe, under 140 chars).&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Jo line pasand aaye uske aas-paas &#x27;Give 3 more like #2&#x27; likh dein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📅</span><div><span class="st">23. Realistic Study &amp; Daily Timetable</span><span class="ss">Energy-matched routine jo tootega nahi</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">School, coaching, sleep aur breaks ko balance karke practical weekly schedule banwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Fixed hours aur weak subjects likhein.</li><li>&#x27;Use Pomodoro (50/10) and include Sunday revision&#x27; bolein.</li><li>Har hafte progress dekhkar update karwayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Create a realistic 5 PM to 10:30 PM Class 11 PCM study timetable with breaks and formula revision.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> 100% packed timetable kabhi nahi chalta — 15% buffer time zaroor rakhwayein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">✅</span><div><span class="st">24. Project Checklist &amp; Task Breakdown</span><span class="ss">Overwhelm ko chhote steps mein todein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Exam preparation, event management ya website launch ko numbered milestones mein badlein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Goal, deadline aur daily free time batayein.</li><li>Phase 1, 2, 3 checklist table maangein.</li><li>Dependencies aur common mistakes add karwayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Break down launching a 5-page portfolio website in 7 days into daily 1-hour tasks.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Sirf &#x27;Aaj kya karna hai?&#x27; puchhne se action lena aasaan ho jaata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">💰</span><div><span class="st">25. Monthly Budget &amp; Saving Plan</span><span class="ss">Expenses track aur saving goals</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Apni income aur kharche kategorize karke smart saving percentage plan aur sheet template banayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Rough numbers dein (koi bank/card number kabhi nahi).</li><li>Needs vs Wants vs Savings buckets set karein.</li><li>Target item price aur months batayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;I get ₹4000 monthly allowance. Make a student budget table to save ₹1200 every month.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Totals aur calculations hamesha calculator ya Sheet formula se verify karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🍳</span><div><span class="st">26. Quick Recipes from Home Ingredients</span><span class="ss">Zero waste tasty snacks &amp; meals</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Kitchen mein jo cheezein padi hain unka naam likhkar 15-min easy recipes banwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Available ingredients, spice level aur equipment (gas/kettle) batayein.</li><li>Serving count (e.g., 2 people) likhein.</li><li>Step-by-step timing maangein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;I have bread, onion, tomato, curd, and basic Indian spices. Suggest 2 tasty 10-minute breakfast recipes.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Substitution tip maangne se missing ingredient ka smart alternate mil jaata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧳</span><div><span class="st">27. Budget Travel Itinerary</span><span class="ss">Day-by-day route aur packing checklist</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Days, budget aur interests bata kar balanced travel schedule, food ideas aur weather-based packing list paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>City, days, season aur travel mode mention karein.</li><li>&#x27;Nearby places ko ek hi din group karo&#x27; bolein.</li><li>Essential packing checklist add karwayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Plan a budget 2-day Prayagraj / Lucknow weekend itinerary with morning-to-evening flow and packing list.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ticket rates, timings aur closures official websites/Maps se live check karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🛒</span><div><span class="st">28. Product Buying Guide &amp; Spec Check</span><span class="ss">Marketing gimmicks se bachein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Smartphone, earbuds, laptop ya mouse lene se pehle unbiased pros/cons aur must-have specs compare karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Budget + main use-case (study/gaming/coding) dein.</li><li>Search mode on karke latest models compare karein.</li><li>&#x27;Who should NOT buy this&#x27; maangein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Under ₹25,000 laptop/tablet buying checklist for a student — which specs matter most and which are hype?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Final price aur warranty terms hamesha official store page par confirm karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚖️</span><div><span class="st">29. Decision Matrix &amp; Devil&#x27;s Advocate</span><span class="ss">Smart, unbiased choices</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">2 streams, courses ya tools mein se choose karne ke liye weighted scorecard banwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Options aur apni priorities (learning, budget, time) likhein.</li><li>1–10 scoring table maangein.</li><li>&#x27;Argue against my favorite option&#x27; likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Act as a neutral mentor. Compare Python vs JavaScript as a first programming language for students in a table.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Devil&#x27;s advocate mode blind spots dikha kar galat decision se bachata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🏃</span><div><span class="st">30. Desk Posture &amp; Beginner Fitness</span><span class="ss">Zero-equipment daily movement plan</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Long study hours ke baad neck/back stretch aur simple stamina routine banwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Daily time (10–15 min) aur space/equipment batayein.</li><li>Warm-up aur cool-down add karwayein.</li><li>Koi pain/medical condition ho to doctor se check karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a 10-minute safe stretching routine for students who sit and study for 5+ hours daily.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Har exercise ke common posture mistakes zaroor poochhein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📚</span><div><span class="st">31. Book Summaries &amp; Action Plans</span><span class="ss">Core lessons in 5 minutes</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Self-help, productivity aur biography books ke main ideas aur real-life 7-day implementation challenges paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Book name + &#x27;Top 7 practical takeaways&#x27; likhein.</li><li>&#x27;Student life example ke saath&#x27; bolein.</li><li>Ek weekly habit checklist banwayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Summarize &#x27;Deep Work&#x27; into 5 practical rules a Class 11 student can apply while studying with a phone nearby.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Jo book genuinely click kare, uski full copy zaroor padhein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎙️</span><div><span class="st">32. Speech, Debate &amp; Presentation Scripts</span><span class="ss">Confident stage delivery</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">School assembly, debate (for/against) aur PowerPoint speaker notes time-limit ke saath prepare karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Duration (seconds/minutes) aur audience batayein.</li><li>Strong opening hook + memorable closing line maangein.</li><li>Slide-wise bullet points alag rakhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write a 2-minute debate speech AGAINST &#x27;Social media does more harm than good for teenagers&#x27;, crisp and impactful.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Read Aloud se sunne par pata chalta hai kahan sentences chhote karne chahiye.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📄</span><div><span class="st">33. Resume, CV &amp; Cover Letter</span><span class="ss">Strong action verbs &amp; clean format</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Projects aur internships ko professional, ATS-friendly impact bullets mein convert karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Personal phone/address hata kar apna draft paste karein.</li><li>Target role mention karein.</li><li>&#x27;Replace weak phrases with action verbs&#x27; likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Improve this project bullet for a resume: &#x27;I created a website using HTML and GitHub for tech guides.&#x27;&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Sirf wahi skills likhein jin par aap real questions ka jawab de sakein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎯</span><div><span class="st">34. Mock Interview &amp; Feedback Coach</span><span class="ss">Har jawab par instant score</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">ChatGPT ko interviewer banakar realistic Q&amp;A rehearsal karein — har answer par score + better version paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Job/viva/college interview topic batayein.</li><li>&#x27;Ask 1 question at a time, wait for my answer, then rate /10&#x27; bolein.</li><li>Voice mode mein live bolkar try karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Act as a viva examiner for Class 11 Physics (Laws of Motion). Ask Question 1 only and wait for my reply.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> End mein &#x27;Top 3 weak areas I need to revise&#x27; summary zaroor maangein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎬</span><div><span class="st">35. YouTube &amp; Shorts Script Factory</span><span class="ss">Hook → Value → CTA formula</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">3-second hook, tight body script, visual B-roll ideas, SEO titles aur description ek hi workflow mein banwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Topic, channel niche aur video length (30s/60s/8m) batayein.</li><li>&#x27;3 scroll-stopping hooks&#x27; maangein.</li><li>On-screen text captions alag column mein dein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write a 45-second Hinglish YouTube Short script on &#x27;3 Hidden Android Chrome Tips&#x27; with hook, steps, and CTA.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Apni natural voice aur examples add karne se script authentic lagti hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🎨</span><div><span class="st">36. Thumbnail Text &amp; Color Palette ideas</span><span class="ss">Higher CTR visual planning</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Canva ya editor mein design banane se pehle punchy 2–4 word thumbnail headlines aur neon/clean HEX color palettes lein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Video title aur mood batayein.</li><li>&#x27;Max 4 words, bold curiosity gap&#x27; bolein.</li><li>3 HEX codes (bg, primary, accent) maangein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give 5 thumbnail text ideas (max 3 words) and a dark-blue neon HEX color palette for a ChatGPT mastery video.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Mobile par chhote thumbnail size mein bold high-contrast text sabse best padha jaata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📊</span><div><span class="st">37. Excel &amp; Google Sheets Formula Helper</span><span class="ss">XLOOKUP, IF, SUMIFS bina ratta</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Condition Hinglish mein likhein aur exact working formula + explanation turant copy karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Sheet type (Excel/Google Sheets) aur exact cell range batayein.</li><li>IFERROR handling add karwayein.</li><li>1 sample row par formula test walkthrough maangein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Give a Google Sheets formula to count how many cells in C2:C50 contain &#x27;Present&#x27;.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Complex formulas ko chhote helper columns mein todna debug karna aasaan banata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔧</span><div><span class="st">38. Step-by-Step Tech Troubleshooting</span><span class="ss">PC, Android &amp; Wi-Fi error guide</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Exact error message paste karke safe, non-destructive troubleshooting sequence paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>OS version, device aur error text exact likhein.</li><li>&#x27;Safe checks first, reset last&#x27; mention karein.</li><li>Har step ka result wapas share karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Android Chrome mein downloaded PNG image Gallery mein nahi dikh rahi. 5 safe checks step-by-step batao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Unknown APKs ya suspicious command-line scripts bina verify kiye kabhi run na karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🤝</span><div><span class="st">39. Polite &#x27;No&#x27; &amp; Difficult Conversations</span><span class="ss">Clear boundaries, zero drama</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Awkward requests, late payments ya disagreements ka calm, respectful aur firm reply draft karwayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Situation aur apna boundary goal batayein.</li><li>&#x27;Polite, short, non-defensive&#x27; tone choose karein.</li><li>2 options lein: Soft vs Firm.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Write a polite 2-line WhatsApp message to decline lending my notes before tomorrow&#x27;s test without sounding rude.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Direct aur short replies lambe excuses se zyada respectful lagte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⛓️</span><div><span class="st">40. Prompt Chaining Method</span><span class="ss">Pro results 3 chhote steps mein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Ek giant prompt ke bajaye Outline → Draft → Refine chain karne se quality aur accuracy kaafi badh jaati hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Step 1: &#x27;Sirf outline banao&#x27;.</li><li>Step 2: Approve karke &#x27;Section 1–3 likho&#x27;.</li><li>Step 3: &#x27;Edit for clarity, cut fluff, check facts&#x27;.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Step 1 only: Give a 5-section outline for &#x27;Complete Guide to Mobile Web Development&#x27;. Wait for my approval.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Bade essays, websites aur videos mein hamesha chain method hi use karein.</div>
+</div>
+</details>
+  </div>
+  <div class="bnav"><a href="chatgpt-hub.html" class="nbtn">&larr; Part 1 (1–20)</a><a href="chatgpt-page3.html" class="nbtn go">Part 3 (41–60) &rarr;</a></div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var s=document.getElementById("srch"),st=document.getElementById("stat"),cs=document.querySelectorAll("details.gc");if(s){s.addEventListener("input",function(){var q=s.value.trim().toLowerCase(),n=0;for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)>-1;cs[i].style.display=ok?"":"none";if(ok)n++}if(st)st.textContent=q?n+" topic(s) matched":"Showing 20 topics on this page"})}}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<70;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
