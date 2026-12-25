@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — Google Gemini Guide — Part 4 (61–80): Gems, Canvas, Deep Research, Gemini API, Cloudflare Workers, Prompt Engineering Pro &amp; AI Security!" />
+<title>Google Gemini Guide — Part 4 | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--a3:#c084fc;--bt:#020617;--cb:rgba(15,23,42,.72);--br:rgba(148,163,184,.26);--brh:rgba(192,132,252,.65);--ib:rgba(30,41,59,.9);--sb:rgba(2,6,23,.58);--ov:linear-gradient(180deg,rgba(2,6,23,.45),rgba(7,20,43,.52));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 30%,#07142b 62%,#020617 100%);--fl:none;--op:1;--grid:rgba(56,189,248,.05)}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--a3:#9333ea;--bt:#fff;--cb:rgba(255,255,255,.86);--br:rgba(14,165,233,.25);--brh:rgba(147,51,234,.55);--ib:rgba(241,245,249,.96);--sb:rgba(241,245,249,.92);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.82));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.42;--grid:rgba(2,132,199,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--a3);color:var(--a3)}
+header{max-width:960px;margin:0 auto;padding:1.3rem 1.1rem .8rem;text-align:center}
+.gm-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .88rem;border-radius:999px;background:rgba(192,132,252,.14);border:1px solid rgba(192,132,252,.45);color:var(--a3);font-size:.78rem;font-weight:800;margin-bottom:.7rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:960px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.pnav{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pnav::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto;padding:.46rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;text-decoration:none}
+.pbtn.on{background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));color:#020617;border-color:transparent}
+.srow{display:flex;gap:.5rem;margin-bottom:.6rem}
+.sbox{flex:1;min-width:0;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a3)}
+.stat{font-size:.8rem;color:var(--a3);margin:0 0 .75rem .45rem;font-weight:700;min-height:1rem}
+.list{display:flex;flex-direction:column;gap:.68rem}
+details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc:hover,details.gc[open]{border-color:var(--brh)}
+summary{list-style:none;cursor:pointer;padding:.88rem .95rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.68rem;flex:1;min-width:0}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.12rem;flex-shrink:0}
+.st{font-size:.95rem;font-weight:800;color:var(--t);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a3);font-size:1.05rem;flex-shrink:0;transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 .95rem .95rem;border-top:1px solid var(--br);font-size:.88rem;color:var(--m)}
+.sb{margin-top:.68rem;background:var(--sb);border:1px solid var(--br);border-radius:11px;padding:.72rem .9rem}
+.sb h3{font-size:.84rem;color:var(--a);margin-bottom:.34rem;font-weight:800}
+.sb ol{padding-left:1.2rem}
+.sb li{margin-bottom:.3rem}
+.pr{margin-top:.62rem;padding:.58rem .8rem;border-left:3px solid var(--a3);background:rgba(192,132,252,.11);border-radius:8px;font-size:.82rem;color:var(--t)}
+.tip{margin-top:.56rem;padding:.54rem .78rem;border-left:3px solid var(--a);background:rgba(56,189,248,.1);border-radius:8px;font-size:.82rem;color:var(--t)}
+.bnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.4rem}
+.nbtn{display:inline-flex;align-items:center;padding:.58rem 1rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);text-decoration:none;font-size:.84rem;font-weight:700}
+.nbtn.go{background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));color:#020617;border-color:transparent}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="gm-badge">&#10024; Page 4 of 4 • High Advanced &amp; Mastery (Topics 61–80)</span>
+  <h1>Google Gemini Guide — Part 4</h1>
+  <p>Gems, Canvas, Deep Research, Gemini API, Cloudflare Workers, Prompt Engineering Pro &amp; AI Security!</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="Gemini guide pages"><a href="gemini-hub.html" class="pbtn">Part 1 (1–20)</a><a href="gemini-page2.html" class="pbtn">Part 2 (21–40)</a><a href="gemini-page3.html" class="pbtn">Part 3 (41–60)</a><a href="gemini-page4.html" class="pbtn on">Part 4 (61–80)</a></nav>
+  <div class="srow"><input id="srch" class="sbox" type="search" placeholder="Search topics on this page..." /></div>
+  <div id="stat" class="stat">Showing 20 topics on this page</div>
+  <div class="list">
+<details class="gc">
+<summary><div class="sl"><span class="ic">💎</span><div><span class="st">61. Custom Gems (Apna Personal AI Banaein)</span><span class="ss">Baar-baar instructions likhne se chutkara</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Gems reusable mini-assistants hote hain jisme aap permanent instructions, tone aur reference files save kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Left sidebar &gt; Gem Manager &gt; New Gem par click karein.</li><li>Naam dein (e.g., &#x27;Physics Tutor&#x27; ya &#x27;NexaSoft Coder&#x27;).</li><li>Permanent rules aur output style save karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere liye &#x27;Class 11 PCM Tutor Gem&#x27; ke permanent system instructions likho (Hinglish, step-by-step, exam focus).&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Alag kaam ke liye alag Gem rakhein: ek Coder, ek Study Coach, ek English Editor.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🖥️</span><div><span class="st">62. Canvas Mode (Live Doc &amp; App Workspace)</span><span class="ss">Side-by-side writing, editing &amp; live code preview</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Canvas mein chat aur live editable document/code ek saath khulte hain — bina bar-bar copy-paste kiye live preview dekhein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Chat bar mein &#x27;Canvas&#x27; button select karein.</li><li>Essay, report ya HTML/JS web app prompt dein.</li><li>Kisi bhi paragraph/code line ko highlight karke sirf wahi edit karwayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Canvas mein ek interactive Pomodoro Study Timer web app banao dark neon theme aur sound alert ke saath.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> HTML/React mini-apps ko directly browser preview mein test karke export kar sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔬</span><div><span class="st">63. Deep Research (Multi-Source Reports)</span><span class="ss">Minutes mein structured research report</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Complex topics par Deep Research web ke kai sources browse karke cited, multi-section report banata hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Model/Tool menu mein &#x27;Deep Research&#x27; chunein.</li><li>Clear research topic aur questions dein.</li><li>Plan review karke &#x27;Start Research&#x27; dabayein aur citations check karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;2026 mein students ke liye best free AI productivity tools aur unki limits par detailed comparison report banao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Important stats aur claims ke saath linked source URLs zaroor open karke verify karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⚙️</span><div><span class="st">64. Saved Info / Custom Memory</span><span class="ss">Gemini ko apni preferences hamesha yaad karwayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Ek baar apna language preference, class/role ya style bata dein — har naye chat mein auto-apply hoga.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Settings &gt; Saved Info (Instructions for Gemini) kholein.</li><li>Simple rules add karein: &#x27;Always reply in concise Hinglish&#x27;.</li><li>Private passwords ya sensitive IDs kabhi Saved Info mein na daalein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere liye 4 smart Saved Info lines draft karo (student, prefers Hinglish, bullet points, mobile-first coding).&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Kabhi alag style chahiye to usi prompt mein temporary override likh sakte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔄</span><div><span class="st">65. Multi-Model Selection Strategy</span><span class="ss">Fast Flash vs Smart Pro vs Thinking kab use karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Har sawal ke liye ek hi model zaroori nahi — speed, coding depth aur reasoning ke hisaab se model switch karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Daily Q&amp;A &amp; quick edits: Fast / Flash-Lite model.</li><li>Coding, long reports &amp; PDFs: Pro / standard Flash model.</li><li>Hard math, debugging &amp; logic proofs: Thinking / Deep reasoning mode.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Simple greeting, bug debugging, aur complex math proof ke liye kaunsa model tier use karna best hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Fast model se quick drafts aur Pro/Thinking se final complex verification karne se time aur quota dono bachte hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧪</span><div><span class="st">66. System Instructions Architecture</span><span class="ss">AI behavior ko rock-solid control karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">API ya Gems mein System Prompt use karke role, allowed topics, fallback behavior aur refusal rules fix kiye jaate hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Structure: Identity → Scope → Tone/Language → Output Format → Safety Rules.</li><li>Negative rules clearly likhein: &#x27;Do not guess prices&#x27;.</li><li>Max length rule add karein (e.g., &#x27;Under 120 words&#x27;).</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Meri tech website AI chatbot ke liye ek compact system instruction likho (Hinglish, max 4 lines, safe fallback).&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Short, specific rules lambe vague paragraphs se zyada reliably follow hote hain.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔑</span><div><span class="st">67. Google AI Studio &amp; Free Gemini API</span><span class="ss">Apni website ya app mein live AI lagaein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Google AI Studio (`aistudio.google.com`) se free-tier API key lekar aap apne bots, tools aur websites mein Gemini power jod sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Google AI Studio kholein aur &#x27;Get API key&#x27; select karein.</li><li>Naye ya default project mein key generate karein.</li><li>Free-tier rate limits (RPM/RPD) aur active model IDs docs mein check karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Google AI Studio API key aur consumer Gemini App subscription mein main difference kya hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> API key ko KABHI public GitHub HTML file mein direct paste na karein — hamesha backend proxy/secret use karein!</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🛡️</span><div><span class="st">68. API Key Security &amp; Key Rotation</span><span class="ss">Free key leak hone se kaise bachaein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Exposed API keys bots seconds mein scan karke misuse kar sakte hain — rotation aur server-side secrets zaroori hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Key screenshots ya public repos mein kabhi share na karein.</li><li>Leak ho jaaye to turant AI Studio mein old key delete karke new key banayein.</li><li>Cloudflare Workers Secrets ya `.env` (`.gitignore`) use karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Agar galti se meri Gemini API key public GitHub par upload ho jaye to turant kya 4 steps lene chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Git history se sirf file delete karna kaafi nahi — key revoke/rotate karna sabse zaroori hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">☁️</span><div><span class="st">69. Cloudflare Workers AI Proxy</span><span class="ss">GitHub Pages par 100% free live AI chatbot</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Static websites (jaise NexaSoft Works) secure backend ke liye Cloudflare Workers proxy use karke API key hidden rakh sakti hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Cloudflare Worker banakar `GEMINI_API_KEY` ko encrypted **Secret** mein save karein.</li><li>CORS header ko apni website origin par lock karein.</li><li>Timeout (`AbortController`) + fallback model + clean JSON error return karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Cloudflare Worker se Gemini API call karte waqt CORS header aur 10-second AbortController timeout kaise lagate hain?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Frontend HTML mein sirf Worker URL rahega — real API key kabhi browser ko nahi dikhegi.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">⏱️</span><div><span class="st">70. Temperature, Max Tokens &amp; Latency Tuning</span><span class="ss">Speed aur creativity balance karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">API parameters tune karke chatbot ko fast, focused aur bill/quota-friendly banaya ja sakta hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Factual/coding answers: `temperature: 0.2 – 0.4`.</li><li>Creative/chat replies: `temperature: 0.7`.</li><li>Short mobile chat ke liye `maxOutputTokens: 300–500` rakhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Customer support chatbot aur story writer ke liye recommended temperature aur maxOutputTokens kya hone chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Chhota `maxOutputTokens` + primary fast model lagane se slow loading problem solve hoti hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧰</span><div><span class="st">71. Function Calling &amp; Tool Use</span><span class="ss">AI ko real actions aur live data se jodein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Advanced Gemini apps sirf text nahi detin — weather API, database search ya calculator functions ko structured JSON ke zariye trigger karti hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Available functions (name, description, parameters schema) define karein.</li><li>Model user intent samajhkar function call JSON return karta hai.</li><li>Aapka code woh function run karke result model ko wapas bhejta hai.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Ek simple example se samjhao ki Gemini function calling weather check karne ke liye kaise kaam karti hai.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Sensitive actions (send email, delete data, payment) se pehle hamesha user confirmation step rakhein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📚</span><div><span class="st">72. NotebookLM + Gemini Study Combo</span><span class="ss">Zero-hallucination personal research brain</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Apni PDFs, YouTube links aur notes NotebookLM mein daalkar grounded Q&amp;A, study guides aur audio overviews paayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>NotebookLM mein naya notebook banakar apne exact sources upload karein.</li><li>Citations click karke exact source line check karein.</li><li>Gemini chat ke sath milakar quizzes aur presentations banayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;NotebookLM aur normal Gemini chat mein exam preparation ke liye kaunsa kab use karna chahiye?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Jab sirf apni textbook/PDF se exact cited answers chahiye, NotebookLM gold standard hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧩</span><div><span class="st">73. Meta-Prompting (AI se Prompt Likhwana)</span><span class="ss">Apne rough idea ko pro prompt banwayein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Best prompts yaad karne ki zaroorat nahi — Gemini ko hi bolo ki aapke goal ke liye best structured prompt likhkar de.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Likhein: &#x27;Mujhe [goal] ke liye ek high-precision prompt bana kar do&#x27;.</li><li>&#x27;Agar koi detail missing ho to pehle 2 sawal puchho&#x27; add karein.</li><li>Generated prompt ko Gem ya template mein save kar lein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Ek Meta-Prompt likho jo mere kisi bhi rough YouTube idea ko full viral script prompt mein badal de.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Meta-prompting ek skill hai jo har naye AI model ke sath aapko ahead rakhti hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧠</span><div><span class="st">74. Chain-of-Thought &amp; Self-Verification</span><span class="ss">Galat guesses (hallucinations) 80% kam karein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Model ko final answer se pehle reasoning steps aur khud ke mistakes check karne ko bolne se accuracy skyrockets!</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Add line: &#x27;Think step by step before giving the final answer&#x27;.</li><li>Double-check: &#x27;Now act as a reviewer and check if any calculation/fact is wrong&#x27;.</li><li>Missing data par &#x27;I don&#x27;t know&#x27; bolne ki permission dein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Verify your own answer step-by-step for math errors, missing edge cases, and unclear assumptions.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ye rule coding, math, aur legal/policy comparisons mein sabse zyada effective hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔄</span><div><span class="st">75. Prompt Injection &amp; AI Safety Awareness</span><span class="ss">Smart aur safe AI builder banein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Untrusted web pages ya emails ke andar chhupe fake instructions AI ko confuse kar sakte hain — developers ko defense samajhna chahiye.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>User input aur system rules ko hamesha separate roles mein rakhein.</li><li>AI output ko HTML mein direct `innerHTML` se inject na karein — `textContent` use karein (XSS safety!).</li><li>Personal credentials/tokens kabhi chat context mein na bhejein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Apni website chatbot mein `innerHTML` ke bajaye `textContent` use karna security ke liye kyon zaroori hai?&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> NexaSoft AI widget mein humne isi wajah se safe `textContent` rendering use ki hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">📱</span><div><span class="st">76. Mobile-First AI Dev Workflow</span><span class="ss">Sirf Android phone se websites &amp; apps banaein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Bina laptop ke Android Chrome + GitHub web + AndroidIDE + Gemini se full static websites aur apps build/debug kar sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Badi HTML files ko 12–14 KB safe parts mein update karein (mobile clipboard truncation fix!).</li><li>Code updates test karne ke liye real Google Chrome use karein (in-app WebView nahi).</li><li>Har working version ke baad commit message clear likhein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Sirf Android phone se GitHub Pages website manage karte waqt code corruption se bachne ke 5 pro tips do.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Backup + small modular files = zero headache on mobile!</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🔎</span><div><span class="st">77. Fact-Checking &amp; Source Verification</span><span class="ss">Confident-sounding galti kaise pakdein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">AI kabhi purana model name, outdated price ya dead link confidently bol sakta hai — verify habit aapko 100% reliable banati hai.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Dates, laws, pricing, health info aur latest tech versions hamesha live check karein.</li><li>&#x27;Give exact official URL source&#x27; maangein aur link open karke confirm karein.</li><li>2 independent official sources match hone par hi publish karein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;AI answer mein fake ya outdated facts pakadne ki 5-point quick checklist banao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Trust but verify — especially jab aap kisi website ya report mein content publish kar rahe hon.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🧪</span><div><span class="st">78. Prompt A/B Testing &amp; Evaluation</span><span class="ss">Best workflow scientific tarike se chunein</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Alag prompt structures ko same input par test karke accuracy, length aur speed compare karein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>3 fixed test questions banayein (easy, medium, tricky).</li><li>Prompt A aur Prompt B ke outputs table mein compare karein.</li><li>Jo consistent aur concise winner ho usko final template banayein.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere website chatbot ke 2 prompts ko accuracy aur clarity par compare karne ka simple scorecard table do.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Ek chhota test suite aapko blind guessing se bachata hai.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🌐</span><div><span class="st">79. Free-Tier Automation &amp; Multi-App Flows</span><span class="ss">Zero budget mein smart digital systems</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Static GitHub Pages + OneSignal Push + FormSubmit Email + Cloudflare Worker AI + Google Sheets milakar powerful free ecosystem banayein.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Frontend hosting: GitHub Pages (free HTTPS).</li><li>AI Backend: Cloudflare Workers (100k free req/day) + Gemini API free tier.</li><li>Alerts &amp; forms: OneSignal Web Push + FormSubmit.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Ek student creator ke liye ₹0/month budget mein full website + push notifications + AI chat architecture diagram text mein banao.&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Limits monitor karein aur unnecessary loops/retries avoid karein.</div>
+</div>
+</details>
+<details class="gc">
+<summary><div class="sl"><span class="ic">🏆</span><div><span class="st">80. 30-Day Zero-to-Mastery Roadmap</span><span class="ss">Aaj se daily 15 minute practice plan</span></div></div><span class="ar">&#9662;</span></summary>
+<div class="gb">
+<p style="margin-top:.65rem;color:var(--t)">Sirf padhne se mastery nahi aati — roz 1 real task Gemini se solve karke 30 din mein beginner se pro builder ban sakte hain.</p>
+<div class="sb"><h3>Kaise Use Karein</h3><ol><li>Week 1 (Topics 1–20): Voice, Live mode, translations, tables &amp; prompts.</li><li>Week 2 (Topics 21–40): Emails, timetables, content scripts &amp; Excel formulas.</li><li>Week 3 (Topics 41–60): Photos, PDFs, Workspace, coding &amp; debugging.</li><li>Week 4 (Topics 61–80): Gems, Canvas, Deep Research, API &amp; security.</li></ol></div>
+<div class="pr"><strong>Example Prompt:</strong> &ldquo;Mere liye 30-day Gemini mastery daily 15-minute practical challenge checklist banao (Zero to Advanced).&rdquo;</div>
+<div class="tip"><strong>Pro Tip:</strong> Har week 1 real mini-project finish karein — jaise apna portfolio, study Gem, ya custom tool!</div>
+</div>
+</details>
+  </div>
+  <div class="bnav"><a href="gemini-page3.html" class="nbtn">&larr; Part 3 (41–60)</a><a href="apps-hub.html" class="nbtn go">Back to Apps Hub &rarr;</a></div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{var s=document.getElementById("srch"),st=document.getElementById("stat"),cs=document.querySelectorAll("details.gc");if(s){s.addEventListener("input",function(){var q=s.value.trim().toLowerCase(),n=0;for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)>-1;cs[i].style.display=ok?"":"none";if(ok)n++}if(st)st.textContent=q?n+" topic(s) matched":"Showing 20 topics on this page"})}}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<70;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}window.addEventListener("resize",rs);rs();an()}}catch(e){}
+</script>
+</body>
+</html>
