@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NexaSoft Works — Complete directory of 24 essential Google LLC apps on Play Store with Hinglish guides, pro tips, and official Play Store links." />
+<title>Google Apps Directory &amp; Guides | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--a3:#c084fc;--cb:rgba(15,23,42,.74);--ib:rgba(30,41,59,.92);--br:rgba(148,163,184,.26);--brh:rgba(56,189,248,.62);--ov:linear-gradient(180deg,rgba(2,6,23,.48),rgba(7,20,43,.56));--fb:radial-gradient(circle at 50% 105%,#1e3a8a 0%,#0f172a 48%,#020617 100%);--grid:rgba(56,189,248,.05)}
+html[data-theme="light"] .ac{background:rgba(255,255,255,.94)}html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#4f46e5;--a3:#7c3aed;--cb:rgba(255,255,255,.88);--ib:rgba(241,245,249,.96);--br:rgba(56,189,248,.25);--brh:rgba(2,132,199,.5);--ov:linear-gradient(160deg,rgba(224,242,254,.82),rgba(238,242,255,.88));--fb:linear-gradient(160deg,#dbeafe 0%,#e0e7ff 52%,#f8fafc 100%);--grid:rgba(2,132,199,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{color:var(--t);line-height:1.55;min-height:100vh;background:var(--bg)}
+.live-bg{position:fixed;inset:-5%;z-index:-3;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;animation:drift 26s ease-in-out infinite alternate}
+.tech-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
+.top{max-width:1020px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .92rem;border-radius:999px;background:rgba(15,23,42,.88);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700}
+.pill:hover{border-color:var(--a);color:var(--a)}
+header{max-width:1020px;margin:0 auto;padding:1.35rem 1.1rem .8rem;text-align:center}
+.badge{display:inline-block;padding:.3rem .88rem;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.42);color:var(--a);font-size:.76rem;font-weight:800;margin-bottom:.65rem}
+header h1{font-size:clamp(1.65rem,4.5vw,2.3rem);font-weight:900;background:linear-gradient(135deg,var(--a),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.38rem}
+header p{color:var(--m);font-size:.92rem;max-width:650px;margin:0 auto}
+.wrap{max-width:1020px;margin:0 auto;padding:.45rem 1.1rem 2.6rem}
+.sbox{width:100%;padding:.72rem 1rem;border-radius:999px;border:1px solid var(--br);background:var(--ib);color:var(--t);font-size:.9rem;outline:none;margin-bottom:.75rem}
+.sbox:focus{border-color:var(--a)}
+.tabs{display:flex;gap:.45rem;overflow-x:auto;padding-bottom:.85rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:.44rem .88rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.8rem;font-weight:700;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#020617;border-color:transparent}
+.stat{font-size:.8rem;color:var(--a);margin:0 0 .8rem .35rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:.85rem}
+.ac{display:flex;flex-direction:column;gap:.55rem;background:rgba(15,23,42,.88);border:1px solid var(--br);border-radius:15px;padding:1rem;content-visibility:auto;contain-intrinsic-size:215px;contain:layout paint;transition:border-color .18s}
+.ac:hover{border-color:var(--brh);transform:translateY(-2px)}
+.atop{display:flex;align-items:center;gap:.68rem}
+.ico{width:42px;height:42px;border-radius:11px;background:var(--ib);border:1px solid var(--br);display:grid;place-items:center;font-size:1.25rem;flex-shrink:0}
+.ameta h3{font-size:.96rem;font-weight:800;color:var(--t);line-height:1.25}
+.cat{display:inline-block;margin-top:.15rem;font-size:.69rem;font-weight:800;color:var(--a);text-transform:uppercase;letter-spacing:.04em}
+.adesc{font-size:.85rem;color:var(--m);flex:1}
+.atip{font-size:.79rem;color:var(--t);padding:.48rem .68rem;border-left:3px solid var(--a);background:rgba(56,189,248,.09);border-radius:7px}
+.pbtn-dl{display:inline-flex;align-items:center;justify-content:center;padding:.52rem .9rem;border-radius:999px;background:var(--ib);border:1px solid var(--brh);color:var(--a);text-decoration:none;font-size:.82rem;font-weight:700;margin-top:.15rem}
+.pbtn-dl:hover{background:linear-gradient(135deg,var(--a),var(--a2));color:#020617;border-color:transparent}
+.note{margin-top:1.25rem;background:var(--cb);border:1px solid var(--br);border-radius:14px;padding:.85rem 1rem;font-size:.8rem;color:var(--f);text-align:center}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.84rem;border-top:1px solid var(--br);margin-top:1.5rem}
+@media(max-width:768px){.live-bg{animation:none;transform:none;inset:0}.tech-grid{mask-image:none;-webkit-mask-image:none;opacity:.4}.ac:hover{transform:none}#starfield{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}#starfield{display:none}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<div class="tech-grid"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <span class="badge">&#128242; 24 Essential Official Google LLC Apps</span>
+  <h1>Google Apps Directory &amp; Guides</h1>
+  <p>Har popular Google app ka simple Hinglish use-case, ek pro tip, aur direct official Google Play Store link — bina kisi fake APK ke.</p>
+</header>
+
+<main class="wrap">
+  <input id="srch" class="sbox" type="search" placeholder="Search app name, feature ya category (e.g. PDF, UPI, AI)..." />
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab on" data-cat="all">All (24)</button>
+    <button type="button" class="tab" data-cat="ai">AI &amp; Search</button>
+    <button type="button" class="tab" data-cat="comm">Communication</button>
+    <button type="button" class="tab" data-cat="prod">Productivity</button>
+    <button type="button" class="tab" data-cat="media">Media &amp; Creators</button>
+    <button type="button" class="tab" data-cat="sec">Finance &amp; Security</button>
+    <button type="button" class="tab" data-cat="tools">Tools &amp; Travel</button>
+  </div>
+  <div id="stat" class="stat">Showing 24 Google apps</div>
+  <section class="grid" id="grid">
+<article class="ac" data-cat="ai">
+  <div class="atop">
+    <span class="ico">✨</span>
+    <div class="ameta"><h3>1. Google Gemini</h3><span class="cat">AI &amp; Search</span></div>
+  </div>
+  <p class="adesc">Google ka smart AI assistant — sawal, coding, study notes, photos analysis aur voice chat ek hi app mein.</p>
+  <p class="atip">Pro Tip: &#x27;Settings → Usage Limits&#x27; se apna 5-hour refresh aur weekly quota check kar sakte hain.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="ai">
+  <div class="atop">
+    <span class="ico">🔍</span>
+    <div class="ameta"><h3>2. Google (Search &amp; Lens)</h3><span class="cat">AI &amp; Search</span></div>
+  </div>
+  <p class="adesc">AI Mode search, Google Lens camera scanner, homework solver, news feed aur instant voice search.</p>
+  <p class="atip">Pro Tip: Kisi bhi road sign ya textbook page par Lens camera lagakar live translate/solve karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="ai">
+  <div class="atop">
+    <span class="ico">🌐</span>
+    <div class="ameta"><h3>3. Google Chrome</h3><span class="cat">AI &amp; Search</span></div>
+  </div>
+  <p class="adesc">Fast &amp; secure mobile browser — synced bookmarks, saved passwords, tab groups aur dark mode.</p>
+  <p class="atip">Pro Tip: Settings → Safety Check se leak hue passwords aur harmful sites turant check karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="ai">
+  <div class="atop">
+    <span class="ico">🌍</span>
+    <div class="ameta"><h3>4. Google Translate</h3><span class="cat">AI &amp; Search</span></div>
+  </div>
+  <p class="adesc">100+ languages ka text, voice conversation aur camera live translation offline pack ke saath.</p>
+  <p class="atip">Pro Tip: Bina internet use karne ke liye Settings → Offline translation se Hindi/English pack download karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.translate" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="comm">
+  <div class="atop">
+    <span class="ico">📧</span>
+    <div class="ameta"><h3>5. Gmail</h3><span class="cat">Communication</span></div>
+  </div>
+  <p class="adesc">Free secure email app — smart spam filter, labels, scheduled send aur 15 GB shared Google storage.</p>
+  <p class="atip">Pro Tip: Important alerts miss na hon isliye &#x27;Primary&#x27; notifications ON rakhein aur Promotions OFF.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.gm" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="comm">
+  <div class="atop">
+    <span class="ico">📹</span>
+    <div class="ameta"><h3>6. Google Meet</h3><span class="cat">Communication</span></div>
+  </div>
+  <p class="adesc">HD video calls, online classes, screen sharing aur group meetings mobile/PC dono par.</p>
+  <p class="atip">Pro Tip: Slow network par video band karke sirf Audio mode chalane se call crystal-clear rehti hai.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.meetings" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="comm">
+  <div class="atop">
+    <span class="ico">⌨️</span>
+    <div class="ameta"><h3>7. Gboard (Google Keyboard)</h3><span class="cat">Communication</span></div>
+  </div>
+  <p class="adesc">Fast typing keyboard — Hinglish/Hindi voice typing, built-in clipboard history aur translate bar.</p>
+  <p class="atip">Pro Tip: Clipboard pin option se apna email ya frequent text ek tap mein paste kar sakte hain.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="comm">
+  <div class="atop">
+    <span class="ico">📞</span>
+    <div class="ameta"><h3>8. Phone by Google</h3><span class="cat">Communication</span></div>
+  </div>
+  <p class="adesc">Built-in spam caller alert, clean dialer, call screening aur smart contact search.</p>
+  <p class="atip">Pro Tip: Settings → Caller ID &amp; spam mein &#x27;Filter spam calls&#x27; ON karne se fake calls block rehti hain.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.dialer" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="comm">
+  <div class="atop">
+    <span class="ico">💬</span>
+    <div class="ameta"><h3>9. Google Messages</h3><span class="cat">Communication</span></div>
+  </div>
+  <p class="adesc">SMS &amp; RCS rich chat app — HD photo sharing, read receipts, OTP auto-delete aur spam protection.</p>
+  <p class="atip">Pro Tip: Settings → Message organization se OTP messages 24 ghante baad auto-clean set karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.messaging" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">☁️</span>
+    <div class="ameta"><h3>10. Google Drive</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Cloud storage (15 GB free) — PDFs, backups, assignments aur photos kahin se bhi access aur share karein.</p>
+  <p class="atip">Pro Tip: Files par &#x27;Make available offline&#x27; ON karke bina net ke exam notes khol sakte hain.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">📝</span>
+    <div class="ameta"><h3>11. Google Docs</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Free Word-style document editor — auto-save, live collaboration, resume templates aur PDF export.</p>
+  <p class="atip">Pro Tip: Share → Manage access mein sirf &#x27;Viewer&#x27; ya &#x27;Editor&#x27; right dhyan se chunein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.docs" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">📊</span>
+    <div class="ameta"><h3>12. Google Sheets</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Online Excel-style spreadsheet — budgets, marksheets, attendance trackers aur smart formulas.</p>
+  <p class="atip">Pro Tip: Expense tracker aur monthly study plan banane ke liye built-in Templates use karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.sheets" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">📽️</span>
+    <div class="ameta"><h3>13. Google Slides</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Mobile aur PC par clean school/office presentations banayein aur seedhe PDF/PPTX export karein.</p>
+  <p class="atip">Pro Tip: Ek slide par sirf 3–4 short bullets rakhein taaki presentation professional lage.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.slides" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">🗒️</span>
+    <div class="ameta"><h3>14. Google Keep</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Fast notes, checklists, voice memos, color tags aur location/time reminders.</p>
+  <p class="atip">Pro Tip: Shopping/exam checklist bana kar pin kar dein aur widget home screen par laga lein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.keep" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">📅</span>
+    <div class="ameta"><h3>15. Google Calendar</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Classes, exams, bills, birthdays aur daily routines ka sync schedule reminder alerts ke saath.</p>
+  <p class="atip">Pro Tip: Har subject ya goal ke liye alag calendar color set karne se schedule turant samajh aata hai.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.calendar" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="prod">
+  <div class="atop">
+    <span class="ico">💎</span>
+    <div class="ameta"><h3>16. Google One</h3><span class="cat">Productivity</span></div>
+  </div>
+  <p class="adesc">Cloud storage manager, extra Drive/Photos space plans aur phone data backup control.</p>
+  <p class="atip">Pro Tip: &#x27;Storage Manager&#x27; se blurry screenshots aur bade videos clean karke 15 GB free space bachayein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="media">
+  <div class="atop">
+    <span class="ico">▶️</span>
+    <div class="ameta"><h3>17. YouTube</h3><span class="cat">Media &amp; Creators</span></div>
+  </div>
+  <p class="adesc">Duniya ka sabse bada video aur learning platform — lectures, Shorts, music aur tutorials.</p>
+  <p class="atip">Pro Tip: Study ke waqt &#x27;Playback Speed 1.25x–1.5x&#x27; aur Timestamps se time bachayein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.youtube" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="media">
+  <div class="atop">
+    <span class="ico">🎬</span>
+    <div class="ameta"><h3>18. YouTube Studio</h3><span class="cat">Media &amp; Creators</span></div>
+  </div>
+  <p class="adesc">Creators ke liye dashboard — views, watch time, revenue, comments, thumbnails aur Shorts analytics.</p>
+  <p class="atip">Pro Tip: &#x27;Audience → When your viewers are on YouTube&#x27; dekhkar upload time fix karein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.creator" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="media">
+  <div class="atop">
+    <span class="ico">📸</span>
+    <div class="ameta"><h3>19. Google Photos</h3><span class="cat">Media &amp; Creators</span></div>
+  </div>
+  <p class="adesc">Smart photo gallery, cloud backup, Locked Folder aur fast AI search (e.g., &#x27;ID card&#x27;, &#x27;notes&#x27;).</p>
+  <p class="atip">Pro Tip: &#x27;Free up space&#x27; tap karne se pehle check karein ki Backup &#x27;Complete&#x27; dikh raha ho.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.photos" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="media">
+  <div class="atop">
+    <span class="ico">📰</span>
+    <div class="ameta"><h3>20. Google News</h3><span class="cat">Media &amp; Creators</span></div>
+  </div>
+  <p class="adesc">Verified local, national aur tech headlines alag-alag trusted sources se ek jagah.</p>
+  <p class="atip">Pro Tip: Apne pasandida topics follow karein taaki sirf kaam ki khabar dikhe.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.magazines" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="sec">
+  <div class="atop">
+    <span class="ico">💳</span>
+    <div class="ameta"><h3>21. Google Pay (GPay)</h3><span class="cat">Finance &amp; Security</span></div>
+  </div>
+  <p class="adesc">Instant UPI payments, mobile recharge, electricity bill pay, bank balance check aur rewards.</p>
+  <p class="atip">Pro Tip: UPI PIN sirf paise BHEJNE ke liye dalta hai — paise receive karne ke liye kabhi PIN na daalein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="sec">
+  <div class="atop">
+    <span class="ico">🔐</span>
+    <div class="ameta"><h3>22. Google Authenticator</h3><span class="cat">Finance &amp; Security</span></div>
+  </div>
+  <p class="adesc">2-Step Verification (2FA) ke 6-digit OTP codes generate karke accounts ko hackers se bachata hai.</p>
+  <p class="atip">Pro Tip: Account sync ON rakhein ya backup QR code safe jagah likh kar rakhein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="tools">
+  <div class="atop">
+    <span class="ico">🗺️</span>
+    <div class="ameta"><h3>23. Google Maps</h3><span class="cat">Tools &amp; Travel</span></div>
+  </div>
+  <p class="adesc">Live GPS navigation, traffic alerts, bus/train timings, offline maps aur nearby places search.</p>
+  <p class="atip">Pro Tip: Travel se pehle &#x27;Offline Maps&#x27; mein apna city download kar lein — zero network mein bhi chalega.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.maps" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+<article class="ac" data-cat="tools">
+  <div class="atop">
+    <span class="ico">📁</span>
+    <div class="ameta"><h3>24. Files by Google</h3><span class="cat">Tools &amp; Travel</span></div>
+  </div>
+  <p class="adesc">Clean file manager — junk cleaner, duplicate file remover, Safe Folder lock aur offline Nearby Share.</p>
+  <p class="atip">Pro Tip: &#x27;Clean&#x27; tab har hafte run karke WhatsApp meme/junk files safe tarike se hataein.</p>
+  <a class="pbtn-dl" href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files" target="_blank" rel="noopener">Open on Google Play &rarr;</a>
+</article>
+  </section>
+  <p class="note">Sabhi links direct <strong>Google Play Store</strong> (official Google LLC developer) par khulte hain. NexaSoft Works koi APK host nahi karta aur Google LLC se affiliated nahi hai.</p>
+</main>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+try{
+  var active="all",s=document.getElementById("srch"),st=document.getElementById("stat"),cards=document.querySelectorAll(".ac"),tabs=document.querySelectorAll(".tab");
+  function filter(){
+    var q=(s?s.value.trim().toLowerCase():""),n=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i],okCat=(active==="all"||c.getAttribute("data-cat")===active),okQ=!q||c.textContent.toLowerCase().indexOf(q)>-1;
+      var show=okCat&&okQ;
+      c.style.display=show?"flex":"none";
+      if(show)n++;
+    }
+    if(st)st.textContent=n+" Google app(s) shown";
+  }
+  var timer;if(s)s.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(filter,120)});
+  for(var j=0;j<tabs.length;j++){
+    (function(t){
+      t.addEventListener("click",function(){
+        active=t.getAttribute("data-cat");
+        for(var k=0;k<tabs.length;k++)tabs[k].classList.remove("on");
+        t.classList.add("on");
+        filter();
+      });
+    })(tabs[j]);
+  }
+}catch(e){}
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){var cx=cv.getContext("2d"),ss=[],last=0,mob=window.innerWidth<768;function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;mob=cv.width<768;ss=[];var cnt=mob?26:60;for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random()*.7+.3,vy:Math.random()*.08+.02})}function an(ts){if(document.hidden){requestAnimationFrame(an);return}if(ts-last<(mob?34:16)){requestAnimationFrame(an);return}last=ts;cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";cx.fillStyle="rgba("+rgb+",0.65)";for(var i=0;i<ss.length;i++){var p=ss[i];p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}requestAnimationFrame(an)}var rto;window.addEventListener("resize",function(){clearTimeout(rto);rto=setTimeout(rs,180)});rs();requestAnimationFrame(an)}}catch(e){}
+</script>
+</body>
+</html>
