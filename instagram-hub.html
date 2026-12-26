@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instagram Solutions Hub | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#ec4899;--a2:#f472b6;--cy:#38bdf8;--cb:rgba(15,23,42,.9);--cb2:rgba(30,41,59,.92);--br:rgba(148,163,184,.26);--ov:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(4,18,42,.42));--fb:radial-gradient(circle at 50% 105%,#831843 0%,#312e81 38%,#07142b 65%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#f8fafc;--t:#0f172a;--m:#334155;--f:#475569;--a:#ec4899;--a2:#ec4899;--cy:#0284c7;--cb:rgba(255,255,255,.95);--cb2:rgba(241,245,249,.96);--br:rgba(100,116,139,.25);--ov:linear-gradient(160deg,rgba(253,242,248,.86),rgba(238,242,255,.82));--fb:linear-gradient(160deg,#fce7f3 0%,#e0e7ff 55%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.1) brightness(1.1);--op:.35}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.2%,-.8%)}100%{transform:scale(1.03) translate(1.2%,.8%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:920px;margin:0 auto;padding:.95rem 1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.86rem;font-weight:600}
+header{max-width:920px;margin:0 auto;padding:1.25rem 1rem .9rem;text-align:center}
+header h1{font-size:1.85rem;color:var(--a2);margin-bottom:.32rem}
+header p{color:var(--m);font-size:.92rem;max-width:600px;margin:0 auto}
+.controls{max-width:920px;margin:0 auto;padding:.2rem 1rem .9rem}
+.search{width:100%;padding:.78rem 1rem;border-radius:14px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.94rem;outline:none}
+.search:focus{border-color:var(--a)}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.72rem}
+.tab{padding:.42rem .82rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--m);font-size:.82rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--a);border-color:var(--a);color:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:.2rem 1rem 2.6rem}
+.cnt{font-size:.82rem;color:var(--f);margin:.25rem 0 .65rem}
+.list{display:flex;flex-direction:column;gap:.72rem}
+details.g{background:var(--cb);border:1px solid var(--br);border-radius:15px;contain:layout paint;overflow:hidden}
+details.g[open]{border-color:var(--a)}
+details.g summary{list-style:none;cursor:pointer;padding:1rem 1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-weight:700;font-size:.96rem;color:var(--t)}
+details.g summary::-webkit-details-marker{display:none}
+.chev{flex-shrink:0;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--cb2);color:var(--a2);font-size:1.1rem;font-weight:700;line-height:1}
+details.g[open] .chev{transform:rotate(45deg);background:var(--a);color:#fff}
+.gb{padding:0 1.05rem 1.05rem;border-top:1px solid var(--br)}
+.gd{font-size:.9rem;color:var(--m);margin:.78rem 0 .62rem}
+.gs{padding-left:1.25rem;display:flex;flex-direction:column;gap:.38rem;font-size:.9rem;color:var(--t)}
+.gs code{background:var(--cb2);padding:.08rem .35rem;border-radius:6px;font-size:.84rem;color:var(--cy)}
+.tip{margin-top:.82rem;padding:.65rem .82rem;border-radius:10px;background:var(--cb2);border-left:3px solid var(--a);font-size:.86rem;color:var(--m)}
+.tip strong{color:var(--a2)}
+.empty{display:none;text-align:center;padding:1.8rem 1rem;background:var(--cb);border:1px dashed var(--br);border-radius:14px;color:var(--m);font-size:.92rem}
+footer{text-align:center;padding:1.4rem 1rem 2.2rem;color:var(--f);font-size:.85rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.chev{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <h1>&#128248; Instagram Solutions Hub</h1>
+  <p>15 detailed step-by-step Hinglish guides: privacy shield, hack recovery, 2FA, HD Reels upload, cache/data fix, errors aur FAQs.</p>
+</header>
+
+<div class="controls">
+  <input id="q" class="search" type="search" placeholder="Search Instagram guide... (e.g. hack, private, HD, OTP)" aria-label="Search guides" />
+  <div class="tabs" id="tabs"><button type="button" class="tab active" data-filter="all">All (15)</button><button type="button" class="tab" data-filter="privacy">Privacy & Safety</button><button type="button" class="tab" data-filter="account">Account & Security</button><button type="button" class="tab" data-filter="reels">Reels & Quality</button><button type="button" class="tab" data-filter="fixes">Fixes & Errors</button><button type="button" class="tab" data-filter="tips">Growth & Control</button></div>
+</div>
+
+<div class="wrap">
+  <div id="cnt" class="cnt">Showing 15 of 15 guides</div>
+  <div class="list" id="list">
+    <details class="g" data-cat="privacy">
+      <summary><span>Account Private Karein & Story Hide / Close Friends Set Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Apni posts aur stories sirf trusted logon tak rakhne ke liye privacy controls set karo.</p>
+        <ol class="gs"><li>Profile &rarr; <b>&#9776; Menu</b> &rarr; <b>Account privacy</b> &rarr; <b>Private account</b> ON karo.</li><li>Story chhupane ke liye Menu &rarr; <b>Hide story and live</b> &rarr; jin logon se hide karna hai unhe tick karo.</li><li>Special logon ke liye <b>Close Friends</b> list bana kar sirf green-ring story share karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Private account karne se pehle ke followers automatically remove nahi hote — unwanted logon ko manually remove karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Activity Status (Online Dot) & Read Receipts (Seen) Off Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Kisi ko yeh na dikhe ki aap online ho ya aapne DM padh liya hai.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Messages and story replies</b> &rarr; <b>Show activity status</b> OFF kar do.</li><li>Kisi specific chat ka <b>Seen</b> band karne ke liye DM kholo &rarr; naam par tap &rarr; <b>Privacy and safety</b> &rarr; <b>Read receipts</b> OFF karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Activity status OFF karne par aapko bhi doosron ka online status nahi dikhega.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Unknown DMs, Spam Tags & Comments Block Kaise Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Random accounts ke message requests, fake crypto tags aur abusive comments roko.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Tags and mentions</b> mein <b>People you follow</b> select karo.</li><li><b>Messages and story replies</b> &rarr; <b>Message controls</b> mein unknown requests ko <b>Don't receive requests</b> par set karo.</li><li><b>Hidden words</b> ON karke offensive words &amp; spam phrases auto-hide karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> <b>Limit interactions</b> feature harassment ke waqt ek tap mein naye followers ke comments mute kar deta hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="account">
+      <summary><span>Instagram Hack Se Bachne Ke Liye 2FA & Login Alerts ON Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Sirf password kaafi nahi — Two-Factor Authentication aapke account ka asli lock hai.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Accounts Centre</b> &rarr; <b>Password and security</b> kholo.</li><li><b>Two-factor authentication</b> &rarr; <b>Authentication app</b> (Google Authenticator) choose karo (SMS se zyada safe).</li><li><b>Where you're logged in</b> check karo aur kisi unknown phone ko turant <b>Log out</b> karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> <b>Backup codes</b> screenshot ki jagah kisi safe notebook ya password manager mein likh kar rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="account">
+      <summary><span>Hacked Ya Disabled Instagram Account Recover Kaise Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar login nahi ho raha ya hacker ne email/password badal diya hai toh yeh steps follow karo.</p>
+        <ol class="gs"><li>Login screen par <b>Get help logging in</b> &rarr; apna username/email/phone dalo.</li><li>Instagram ki official mail (<code>security@mail.instagram.com</code>) se password reset karo.</li><li>Agar email bhi change ho gaya ho toh <b>Can't reset your password?</b> &rarr; <b>My account was hacked</b> &rarr; <b>Video Selfie Verification</b> complete karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Kisi bhi Telegram/DM recovery agent ko paise mat do — sirf official Instagram app se recovery hoti hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="account">
+      <summary><span>Password Bhool Gaye Ya Account Temporarily Deactivate Karna</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Exam ya break lene ke liye account delete kiye bina hide kar sakte ho.</p>
+        <ol class="gs"><li>Deactivate ke liye Menu &rarr; <b>Accounts Centre</b> &rarr; <b>Personal details</b> &rarr; <b>Account ownership and control</b> kholo.</li><li><b>Deactivation or deletion</b> &rarr; <b>Deactivate account</b> chuno (data safe rehta hai, wapas login se chalu ho jata hai).</li><li>Password reset ke liye Login screen par <b>Forgot password</b> dabao.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Permanent delete select karne par 30 din ka grace period milta hai — uske baad sab data hat jata hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="reels">
+      <summary><span>Reels & Photos Highest Quality (HD) Mein Upload Kaise Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Upload ke baad photo ya reel blur ho jaati hai toh yeh hidden toggle ON karo.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Media quality</b> (ya Data usage and media quality) kholo.</li><li><b>Upload at highest quality</b> toggle ko <b>ON</b> kar do.</li><li>Upload karte waqt strong Wi-Fi ya 5G use karo aur reel <b>1080&times;1920, 30/60fps</b> mein export karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> <b>Data Saver</b> ON rakhoge toh reels loading aur upload quality dono kam ho sakti hain.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="reels">
+      <summary><span>Instagram Data & Storage Kam Kaise Karein (Cache Clear)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Instagram phone mein GBs ki storage aur fast mobile data khaa jata hai.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Media quality</b> &rarr; <b>Use less mobile data</b> ON karo.</li><li>Phone Settings &rarr; Apps &rarr; <b>Instagram</b> &rarr; Storage &rarr; <b>Clear Cache</b> karo (login safe rehta hai).</li><li>Agar cache 1 GB+ ho toh har mahine ek baar clear karna phone fast rakhta hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> <b>Clear Data</b> mat dabana warna dubara login karna padega.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="reels">
+      <summary><span>Reels Addiction Control & Daily Time Limit Lagayein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Scroll karte-karte 2 ghante kab nikal jaate hain pata nahi chalta — built-in timer lagao.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Time management</b> (ya Time spent) kholo.</li><li><b>Daily limit</b> set karo (jaise 30 min ya 45 min).</li><li><b>Sleep mode</b> ON karke raat 10 PM se subah 7 AM tak notifications mute kar do.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Reels feed reset karne ke liye 3-dots &rarr; <b>Not interested</b> use karo aur Search mein kaam ke topics dekho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>Instagram Feed Refresh Nahi Ho Raha / 'Couldn't Refresh Feed'</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Network glitch, outdated app ya server issue ki wajah se yeh error aata hai.</p>
+        <ol class="gs"><li>Airplane Mode 10 sec ON/OFF karo ya Wi-Fi se Mobile Data switch karo.</li><li>Play Store se Instagram update karo.</li><li>Apps &rarr; Instagram &rarr; <b>Force Stop</b> &rarr; <b>Clear Cache</b> karo.</li><li>Agar kisi account restriction ka doubt ho toh browser mein <b>instagram.com</b> par login karke popup check karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> VPN ya Private DNS ON hone par Instagram login/feed kabhi-kabhi block ho jaata hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>App Crash, Black Screen Ya Reels Lag / Audio Out of Sync</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Purane cache ya low free storage se Reels freeze hoti hain.</p>
+        <ol class="gs"><li>Phone mein kam se kam <b>2 GB free storage</b> rakho.</li><li>Apps &rarr; Instagram &rarr; <b>Clear Cache</b> karke phone restart karo.</li><li><b>Battery Saver</b> OFF rakh kar check karo (woh frame rate limit karta hai).</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Heavy updates ke baad agar bug na jaaye toh Instagram Beta se exit karke stable version install karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>OTP / Confirmation Code Nahi Aa Raha (Login Fix)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">SMS delay ya blocked short-code ki wajah se OTP ruk jata hai.</p>
+        <ol class="gs"><li>Phone Settings &rarr; Date &amp; Time &rarr; <b>Automatic</b> ON karo.</li><li>SMS app mein <b>Spam &amp; blocked</b> folder check karo.</li><li>Email ya Authenticator App backup option se login try karo.</li><li>10 minute mein 3 se zyada baar Resend mat dabao warna temporary cooldown lag jata hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Jio/Airtel SIM par network full na ho toh airplane toggle karke OTP request karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="tips">
+      <summary><span>Professional / Creator Account Banane Ke Fayde & Risk</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Insights aur reach dekhna hai toh Creator account switch kar sakte ho.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Account type and tools</b> &rarr; <b>Switch to professional account</b>.</li><li>Category select karke <b>Creator</b> choose karo (students/personal creators ke liye best).</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Dhyan rakho: Professional account <b>Private nahi</b> ho sakta — privacy chahiye toh Personal account hi rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="tips">
+      <summary><span>Download Your Information (Full Backup) Kaise Lein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Apni sari photos, reels, messages aur followers list ka backup ZIP file mein save karo.</p>
+        <ol class="gs"><li>Menu &rarr; <b>Accounts Centre</b> &rarr; <b>Your information and permissions</b>.</li><li><b>Download your information</b> &rarr; apna account aur date range select karo.</li><li>Format <b>HTML</b> (dekhne ke liye easy) choose karke request bhejo — email par link aayega.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Link sirf kuch din valid rehta hai aur download ke baad file safe folder mein rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="tips">
+      <summary><span>FAQ: Followers Check, Profile Views & Fake Alerts</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Instagram se jude 3 sabse zyada puche jaane wale sawalon ka sach.</p>
+        <ol class="gs"><li><b>Profile kisne dekhi?</b> Instagram officially yeh feature nahi deta — jo bhi app iska daawa kare woh account hack/ban karwa sakta hai.</li><li><b>Screenshot notification?</b> Normal post, reel ya story ke screenshot par notification <b>nahi</b> jata; sirf Disappearing Photo/Video (DM) mein jata hai.</li><li><b>Shadowban fix:</b> Menu &rarr; <b>Account Status</b> check karo ki koi post flagged ya guidelines violation toh nahi hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Unfollow tracker apps mein kabhi apna Instagram password mat dalo.</div>
+      </div>
+    </details>
+  </div>
+  <div id="empty" class="empty">Koi matching guide nahi mila. Alag keyword try karo (jaise <b>privacy</b>, <b>reel</b>, ya <b>2FA</b>).</div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+(function(){
+  var q=document.getElementById("q"),tabs=document.getElementById("tabs"),items=Array.prototype.slice.call(document.querySelectorAll("details.g")),cnt=document.getElementById("cnt"),empty=document.getElementById("empty"),cur="all",tm=0;
+  function run(){
+    var s=(q.value||"").trim().toLowerCase(),v=0;
+    for(var i=0;i<items.length;i++){
+      var el=items[i],ok=(cur==="all"||el.getAttribute("data-cat")===cur)&&(!s||el.textContent.toLowerCase().indexOf(s)!==-1);
+      el.style.display=ok?"":"none";
+      if(ok)v++;
+    }
+    cnt.textContent="Showing "+v+" of "+items.length+" guides";
+    empty.style.display=v?"none":"block";
+  }
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest(".tab");if(!b)return;
+    var all=tabs.querySelectorAll(".tab");
+    for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+    b.classList.add("active");cur=b.getAttribute("data-filter");run();
+  });
+  q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(run,120)});
+})();
+try{
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv=document.getElementById("starfield");
+  if(cv&&cv.getContext&&!rm){
+    var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,cnt=isMob?24:54,last=0,raf=0;
+    function rs(){
+      isMob=window.innerWidth<=768;cnt=isMob?24:54;
+      cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];
+      for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.09+.03});
+    }
+    function an(t){
+      if(document.hidden){raf=0;return}
+      raf=requestAnimationFrame(an);
+      if(isMob&&t-last<33)return;
+      last=t;
+      cx.clearRect(0,0,cv.width,cv.height);
+      var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"219,39,119":"255,255,255";
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;
+        s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}
+        cx.fillStyle="rgba("+rgb+","+(l?s.a*.38:s.a)+")";
+        cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+      }
+    }
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});
+    window.addEventListener("resize",rs,{passive:true});
+    rs();raf=requestAnimationFrame(an);
+  }
+}catch(e){}
+</script>
+</body>
+</html>
