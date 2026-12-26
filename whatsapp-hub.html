@@ -45,10 +45,10 @@ body{color:var(--t);line-height:1.58;min-height:100vh;width:100%;max-width:100vw
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.5%,-1%)}100%{transform:scale(1.03) translate(1.5%,1%)}}
 .top{max-width:960px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;backdrop-filter:blur(10px);transition:border-color .2s,color .2s}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.46rem .92rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.84rem;font-weight:700;transition:border-color .2s,color .2s}
 .pill:hover{border-color:var(--a);color:var(--a)}
 .top-r{display:flex;align-items:center;gap:.5rem}
-.bell-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .88rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);font-size:.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);transition:border-color .2s,transform .2s}
+.bell-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.46rem .88rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--a);font-size:.82rem;font-weight:700;cursor:pointer;transition:border-color .2s,transform .2s}
 .bell-btn:hover{border-color:var(--a);transform:scale(1.03)}
 header{max-width:960px;margin:0 auto;padding:1.35rem 1.1rem .9rem;text-align:center}
 .wa-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .9rem;border-radius:999px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);color:#4ade80;font-size:.78rem;font-weight:800;margin-bottom:.75rem}
@@ -89,7 +89,7 @@ header p{color:var(--m);font-size:.93rem;max-width:650px;margin:0 auto}
 .sec-h h2{font-size:1.08rem;font-weight:800;color:var(--a);white-space:nowrap}
 .sec-l{flex:1;height:1px;background:linear-gradient(90deg,var(--brh),transparent)}
 .list{display:flex;flex-direction:column;gap:.72rem}
-details.gc{background:var(--cb);backdrop-filter:blur(12px);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
+details.gc{contain:layout paint;background:var(--cb);border:1px solid var(--br);border-radius:15px;overflow:hidden;transition:border-color .2s}
 details.gc:hover,details.gc[open]{border-color:var(--brh)}
 summary{list-style:none;cursor:pointer;padding:.92rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.65rem}
 summary::-webkit-details-marker{display:none}
@@ -123,6 +123,7 @@ footer{text-align:center;padding:1.6rem 1rem 2.2rem;color:var(--f);font-size:.84
 @media(max-width:520px){
   .sec-h h2{font-size:.98rem;white-space:normal}
 }
+@media(max-width:768px){.live-bg{animation:none;inset:0}}@media(prefers-reduced-motion:reduce){.live-bg{animation:none}}
 </style>
 </head>
 <body>
@@ -295,4 +296,364 @@ footer{text-align:center;padding:1.6rem 1rem 2.2rem;color:var(--f);font-size:.84
       <summary><div class="sl"><span class="ic">🔔</span><div><span class="st">6. Custom Notification Tones &amp; Chat Mute Controls</span><span class="ss">Alag contact ke liye alag ringtone aur silent groups</span></div></div><span class="ar">&#9662;</span></summary>
       <div class="gb">
         <div class="sb">
-          <h3>Khaas Contact Ka 
+          <h3>Khaas Contact Ka Alag Sound Lagayein</h3>
+          <ol>
+            <li>Us contact/group ki chat kholein aur <strong>Name par tap</strong> karein.</li>
+            <li><strong>Notifications &rarr; Custom notifications</strong> kholein.</li>
+            <li>Apni pasand ka <strong>Notification tone</strong>, <strong>Vibrate</strong>, ya <strong>Call ringtone</strong> set karein.</li>
+          </ol>
+        </div>
+        <div class="sb">
+          <h3>Noisy Groups Mute Karein</h3>
+          <ul>
+            <li>Group par long-press karein &rarr; upar <strong>Mute (Speaker off icon)</strong> dabao &rarr; <strong>Always</strong> select karo.</li>
+            <li>Notification preview chhupane ke liye: Settings &rarr; Notifications &rarr; <strong>Use high priority notifications</strong> OFF karein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 3. PRIVACY & SECURITY SHIELD ===== -->
+    <div class="sec-h h-priv"><h2>Privacy &amp; Security Shield (Low-to-High)</h2><div class="sec-l"></div></div>
+
+    <details class="gc cat-priv">
+      <summary><div class="sl"><span class="ic">👁️</span><div><span class="st">7. Last Seen, Online, DP, About &amp; Read Receipts</span><span class="ss">Kaun kya dekh sake — full visibility control</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Recommended Safe Settings</h3>
+          <ul>
+            <li><strong>Settings &rarr; Privacy &rarr; Last seen and online:</strong> <em>My contacts</em> ya <em>Nobody</em>, aur Online status ko <em>Same as last seen</em> rakhein.</li>
+            <li><strong>Profile photo &amp; About:</strong> <em>My contacts</em> (ya <em>My contacts except...</em> se kisi ko hide karein).</li>
+            <li><strong>Status privacy:</strong> <em>My contacts</em> ya <em>Only share with...</em> set karein.</li>
+            <li><strong>Read receipts (Blue Tick):</strong> OFF karne par kisi ko blue tick nahi dikhega (lekin aap bhi doosron ke blue tick nahi dekh paoge; groups mein blue tick hamesha dikhta hai).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-priv">
+      <summary><div class="sl"><span class="ic">🔒</span><div><span class="st">8. Chat Lock, Secret Code &amp; App Fingerprint Lock</span><span class="ss">Personal chats ko search bar mein chhupa kar lock karein</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Chat Lock + Secret Code (Super Hidden)</h3>
+          <ol>
+            <li>Jis chat ko chhupana hai uske <strong>Name par tap</strong> karein &rarr; <strong>Chat lock</strong> ON karein.</li>
+            <li>Ab home screen par upar <strong>Locked chats</strong> folder ban jayega.</li>
+            <li><strong>Secret Code Lagayein:</strong> Locked chats folder kholein &rarr; <strong>3 Dots &rarr; Chat lock settings &rarr; Secret code</strong> (jaise koi word/emoji) set karein &rarr; <strong>Hide locked chats</strong> ON karein.</li>
+            <li>Ab wo folder gayab ho jayega! Sirf WhatsApp Search bar mein apna secret code type karne par hi chats dikhengi.</li>
+          </ol>
+        </div>
+        <div class="sb">
+          <h3>Poora WhatsApp Lock Karein</h3>
+          <ul>
+            <li>Settings &rarr; Privacy &rarr; <strong>App lock</strong> &rarr; <strong>Unlock with biometric</strong> ON karein &rarr; <em>Immediately</em> select karein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-priv">
+      <summary><div class="sl"><span class="ic">🛡️</span><div><span class="st">9. Two-Step Verification (2FA) &amp; Passkey Login</span><span class="ss">OTP leak hone ke baad bhi account hack hone se bachayein</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Two-Step Verification (Zaroor ON Karein!)</h3>
+          <ol>
+            <li>Settings &rarr; <strong>Account &rarr; Two-step verification &rarr; Turn on</strong>.</li>
+            <li>Ek strong <strong>6-digit PIN</strong> set karein jo aapko yaad rahe (DOB/123456 mat rakhna).</li>
+            <li>Apna sahi <strong>Email address</strong> zaroor link karein taaki PIN bhoolne par reset kar sakein.</li>
+          </ol>
+        </div>
+        <div class="sb">
+          <h3>Passkey (Fastest &amp; Safest Login)</h3>
+          <ol>
+            <li>Settings &rarr; <strong>Account &rarr; Passkeys &rarr; Create passkey</strong>.</li>
+            <li>Fingerprint/Face lock confirm karein — ab naye login mein SMS OTP hack ka darr khatam!</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-priv">
+      <summary><div class="sl"><span class="ic">📵</span><div><span class="st">10. Silence Unknown Callers, Protect IP &amp; Anti-Spam</span><span class="ss">Scam calls, location tracking &amp; random group adds rokein</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>High-Security Settings ON Karein</h3>
+          <ul>
+            <li><strong>Silence unknown callers:</strong> Settings &rarr; Privacy &rarr; Calls &rarr; <strong>Silence unknown callers</strong> ON (spam calls ki ring nahi bajegi, sirf call log mein dikhegi).</li>
+            <li><strong>Protect IP address in calls:</strong> Settings &rarr; Privacy &rarr; Advanced &rarr; <strong>Protect IP address in calls</strong> ON (caller aapki rough location trace nahi kar payega).</li>
+            <li><strong>Disable link previews:</strong> Privacy &rarr; Advanced mein ON karne se suspicious links aapka IP leak nahi karte.</li>
+            <li><strong>Group spam rokein:</strong> Settings &rarr; Privacy &rarr; Groups &rarr; <strong>My contacts</strong> (koi anjaan banda group mein add nahi kar payega).</li>
+            <li><strong>Unknown account block:</strong> Privacy &rarr; Advanced &rarr; <strong>Block unknown account messages</strong> ON karein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 4. NEW UPDATES & PRO FEATURES ===== -->
+    <div class="sec-h h-pro"><h2>New Updates &amp; Pro Features</h2><div class="sec-l"></div></div>
+
+    <details class="gc cat-pro">
+      <summary><div class="sl"><span class="ic">🖼️</span><div><span class="st">11. HD Photo &amp; Video Sharing (Zero Blur Quality)</span><span class="ss">Hamesha sharp HD media bhejne ki permanent setting</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Permanent HD Quality Set Karein</h3>
+          <ol>
+            <li>WhatsApp <strong>Settings &rarr; Storage and data &rarr; Media upload quality</strong> kholein.</li>
+            <li><strong>Standard quality</strong> se badal kar <strong>HD quality</strong> par tick karke <strong>Save</strong> dabao.</li>
+            <li>Ab aapki bheji hui har photo aur video bina blur ke HD mein jayegi.</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>100% Original Size (Uncompressed):</strong> Paper, ID, ya editing photo bhejte waqt Gallery ki jagah <strong>Attach (📎) &rarr; Document</strong> se bhejein — zero compression!</div>
+      </div>
+    </details>
+
+    <details class="gc cat-pro">
+      <summary><div class="sl"><span class="ic">📢</span><div><span class="st">12. Channels, Communities, Polls &amp; Voice/Video Notes</span><span class="ss">Broadcast updates, polls voting &amp; instant video circles</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Channels &amp; Communities</h3>
+          <ul>
+            <li><strong>Channels (Updates tab):</strong> One-way broadcast jisme followers aapka phone number nahi dekh sakte — apni website/study notes share karne ke liye best!</li>
+            <li><strong>Communities:</strong> Ek jagah par kai groups (jaise Class 10, Notices, Doubts) ko organize karne ke liye.</li>
+          </ul>
+        </div>
+        <div class="sb">
+          <h3>Polls &amp; Instant Video Messages</h3>
+          <ul>
+            <li><strong>Poll:</strong> Chat mein <strong>Attach (📎) &rarr; Poll</strong> dabao, question aur options likhkar voting karwao.</li>
+            <li><strong>Video Circle Note:</strong> Mic icon par <strong>1 baar tap</strong> karo (camera icon banega), phir hold karke 60 sec ka round video message record karo.</li>
+            <li><strong>Voice Message Preview:</strong> Mic ko upar swipe karke lock karo, stop dabao, suno aur phir send karo!</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-pro">
+      <summary><div class="sl"><span class="ic">✨</span><div><span class="st">13. Edit/Delete Sent Messages, Meta AI &amp; Search Filters</span><span class="ss">15-minute edit window, AI helper &amp; Unread/Favourites tabs</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Edit &amp; Delete Trick</h3>
+          <ul>
+            <li><strong>Message Edit:</strong> Galat message bhej diya? <strong>15 minute ke andar</strong> us par long-press &rarr; <strong>3 Dots &rarr; Edit</strong> karke spelling theek karein.</li>
+            <li><strong>Delete for everyone:</strong> Approx 2 din ke andar delete karne par saamne wale ke phone se bhi hat jata hai.</li>
+          </ul>
+        </div>
+        <div class="sb">
+          <h3>Chat Filters &amp; Meta AI</h3>
+          <ul>
+            <li><strong>Filters (All / Unread / Favourites / Groups):</strong> Chat list ko upar se swipe karke instant unread ya favourite contacts filter karein.</li>
+            <li><strong>Pin Messages:</strong> Important message (date, link, address) par long-press &rarr; <strong>Pin</strong> (24h, 7 days, ya 30 days tak upar dikhega).</li>
+            <li><strong>Meta AI:</strong> Blue ring icon par tap karke Hindi/English mein questions poochh sakte hain ya summary nikalwa sakte hain.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 5. STORAGE, FIXES & RECOVERY ===== -->
+    <div class="sec-h h-fix"><h2>Storage, Fixes &amp; Recovery</h2><div class="sec-l"></div></div>
+
+    <details class="gc cat-fix">
+      <summary><div class="sl"><span class="ic">🧹</span><div><span class="st">14. Storage Full Fix &amp; Auto-Download Control</span><span class="ss">Bina zaroori chats delete kiye GBs space khali karein</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Auto-Download Band Karein (Junk Rokhein)</h3>
+          <ol>
+            <li>Settings &rarr; <strong>Storage and data</strong> kholein.</li>
+            <li><em>When using mobile data</em> aur <em>When connected on Wi-Fi</em> mein <strong>Photos, Audio, Videos, Documents</strong> sab uncheck kar dein.</li>
+            <li><strong>Gallery Junk Band:</strong> Settings &rarr; Chats &rarr; <strong>Media visibility OFF</strong> karne se WhatsApp ke Good Morning photos Phone Gallery mein nahi dikhenge.</li>
+          </ol>
+        </div>
+        <div class="sb">
+          <h3>GBs Space 1 Minute Mein Khali Karein</h3>
+          <ol>
+            <li>Settings &rarr; <strong>Storage and data &rarr; Manage storage</strong>.</li>
+            <li><strong>Larger than 5 MB</strong> aur <strong>Forwarded many times</strong> videos select karke delete karein.</li>
+            <li><strong>Keep in mind:</strong> File Manager mein <em>Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Sent</em> folder mein duplicate bheji gayi videos bhari rehti hain — wahan se bhi clean kar sakte hain.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-fix">
+      <summary><div class="sl"><span class="ic">🚨</span><div><span class="st">15. Hacked WhatsApp Account Recovery (Turant Steps)</span><span class="ss">Agar OTP share ho gaya ya account logout ho gaya</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Turant Ye 4 Steps Karein</h3>
+          <ol>
+            <li>Apne phone par WhatsApp dubara khol kar <strong>apna mobile number daalein</strong> aur naye <strong>6-digit SMS OTP</strong> se verify karein — isse hacker apne phone se <strong>turant logout</strong> ho jayega!</li>
+            <li>Agar 2-Step PIN manga jaye jo hacker ne lagaya hai, to <strong>7 din wait</strong> karna padta hai (bina PIN login karne ke liye), lekin is beech hacker aapke account ka misuse nahi kar payega.</li>
+            <li>Login hote hi <strong>Settings &rarr; Linked devices</strong> check karke sabhi anjaan PC/phones <strong>Log out</strong> karein.</li>
+            <li>Turant apna <strong>Two-step verification PIN</strong> aur <strong>Passkey</strong> ON karein, aur doston ko inform karein ki koi paisa maange to na bhejein.</li>
+          </ol>
+        </div>
+        <div class="warn"><strong>Official Support:</strong> Agar serious issue ho to <a class="lnk" href="https://www.whatsapp.com/contact/" target="_blank" rel="noopener">whatsapp.com/contact</a> par jakar apna number report karein.</div>
+      </div>
+    </details>
+
+    <details class="gc cat-fix">
+      <summary><div class="sl"><span class="ic">⛔</span><div><span class="st">16. Banned Account Appeal &amp; Unban Guide</span><span class="ss">"This account is not allowed to use WhatsApp" fix</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Unban Appeal Kaise Karein</h3>
+          <ol>
+            <li>Ban screen par dikhne wale <strong>Request a review</strong> button par tap karein.</li>
+            <li>Chhota aur polite message likhein: <em>"Hello WhatsApp team, my account seems to be banned by mistake. I follow all terms and use the official app. Please review and restore my account."</em></li>
+            <li>Zyadatar genuine accounts <strong>24 ghante ke andar</strong> review hokar unban ho jate hain.</li>
+          </ol>
+        </div>
+        <div class="sb">
+          <h3>Future Ban Se Kaise Bachein</h3>
+          <ul>
+            <li>Kabhi bhi <strong>GBWhatsApp / FMWhatsApp / YoWhatsApp</strong> use na karein.</li>
+            <li>Anjaan logon ko ek saath bulk forward / spam messages na bhejein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== 6. IMPORTANT EXTRAS & FAQS ===== -->
+    <div class="sec-h h-faq"><h2>Important Extras &amp; FAQs</h2><div class="sec-l"></div></div>
+
+    <details class="gc cat-faq">
+      <summary><div class="sl"><span class="ic">💡</span><div><span class="st">17. Extra Pro Privacy &amp; Safety Tips (Must Know)</span><span class="ss">View Once, Disappearing Messages, Scam Links &amp; APK Traps</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Hidden Safety Tips</h3>
+          <ul>
+            <li><strong>View Once (1) Icon:</strong> Sensitive ID/photo bhejte waqt caption box ke side mein <strong>(1)</strong> tap karein — dekhne ke baad photo gayab ho jati hai (screenshot block hota hai).</li>
+            <li><strong>Disappearing Messages:</strong> Chat Info &rarr; Disappearing messages (24h/7d/90d) set karne par purane messages auto-delete ho jate hain.</li>
+            <li><strong>Fake APK / Wedding Card Scam:</strong> Kisi anjaan number se aaye <em>"Shaadi Card.apk"</em> ya <em>"Challan.apk"</em> ko kabhi install na karein — ye banking/OTP chori karte hain!</li>
+            <li><strong>Verify Security Code:</strong> High-privacy chats mein <em>Encryption</em> tap karke QR match kar sakte hain ki koi beech mein message nahi padh raha.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-faq">
+      <summary><div class="sl"><span class="ic">❓</span><div><span class="st">18. Common Questions &amp; Doubts (FAQs)</span><span class="ss">Deleted messages, Blue tick, Online status &amp; Ban time</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Users Ke Sabse Common Sawal</h3>
+          <ul>
+            <li><strong>Q: Kya main WhatsApp par deleted message bina app ke dekh sakta hoon?</strong><br>Android par <em>Phone Settings &rarr; Notifications &rarr; Notification history</em> ON rakho — agar message notification mein aaya tha to delete hone ke baad bhi wahan dikh jata hai.</li>
+            <li><strong>Q: Kya kisi ko mera Status dekhne par pata chalega agar Read Receipts OFF ho?</strong><br>Nahi — agar Read Receipts OFF hai to aapka naam unki Status Viewer list mein nahi jayega (aur aapko bhi apne status ke viewers nahi dikhenge).</li>
+            <li><strong>Q: Kya ek hi WhatsApp 2 phones mein chal sakta hai?</strong><br>Haan! <em>Linked devices &rarr; Link as companion device</em> se total 4 devices (phone/PC) par chal sakta hai.</li>
+            <li><strong>Q: Temporary ban vs Permanent ban?</strong><br>Temporary ban mein timer (jaise 1 hour / 24h) dikhta hai; uske baad official app se normal chalu ho jata hai.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="help">
+    <h3>Need More or Advanced Help?</h3>
+    <p>Agar aapki WhatsApp problem abhi bhi solve nahi hui, to pehle hamare AI assistant se madad lein — ya agar aapko advanced help chahiye, to humse seedha email par sampark karein.</p>
+    <a class="cta" href="mailto:backbencher112x@gmail.com?subject=WhatsApp%20Advanced%20Help%20-%20NexaSoft%20Works">Message via Email</a>
+  </div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try {
+  var m = localStorage.getItem("nexa_theme") || "dark";
+  var d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", m === "system" ? (d ? "dark" : "light") : m);
+} catch (e) {}
+
+function runSearch(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var s = document.getElementById("searchInput");
+  var cb = document.getElementById("clearBtn");
+  var st = document.getElementById("searchStatus");
+  var ar = document.getElementById("c-all");
+  var cs = document.querySelectorAll("details.gc");
+  var hs = document.querySelectorAll(".sec-h");
+  var q = (s.value || "").toLowerCase().trim(), f = 0;
+  if (q && ar) ar.checked = true;
+  if (cb) cb.style.display = q ? "inline-block" : "none";
+  for (var h = 0; h < hs.length; h++) hs[h].style.display = q ? "none" : "";
+  for (var i = 0; i < cs.length; i++) {
+    var ok = !q || cs[i].textContent.toLowerCase().indexOf(q) !== -1;
+    cs[i].style.display = ok ? "" : "none";
+    if (ok) f++;
+  }
+  if (st) st.textContent = !q ? "" : (f > 0 ? 'Found ' + f + ' guide(s) for "' + s.value.trim() + '"' : 'No guides found for "' + s.value.trim() + '"');
+}
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  runSearch();
+}
+function resetTab() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("clearBtn").style.display = "none";
+  document.getElementById("searchStatus").textContent = "";
+  var cs = document.querySelectorAll("details.gc");
+  var hs = document.querySelectorAll(".sec-h");
+  for (var i = 0; i < cs.length; i++) cs[i].style.display = "";
+  for (var h = 0; h < hs.length; h++) hs[h].style.display = "";
+}
+function askNotify() {
+  var btn = document.getElementById("notifyBtn");
+  if (window.OneSignalDeferred) {
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.Notifications.requestPermission();
+        if (Notification && Notification.permission === "granted" && btn) btn.textContent = "🔔 Alerts ON";
+      } catch (e) {}
+    });
+  } else if ("Notification" in window) {
+    Notification.requestPermission().then(function(p) {
+      if (p === "granted" && btn) btn.textContent = "🔔 Alerts ON";
+    }).catch(function(){});
+  }
+}
+try {
+  if ("Notification" in window && Notification.permission === "granted") {
+    var nb = document.getElementById("notifyBtn");
+    if (nb) nb.textContent = "🔔 Alerts ON";
+  }
+} catch (e) {}
+function googleTranslateElementInit() {
+  try {
+    new google.translate.TranslateElement({
+      pageLanguage:"en",
+      includedLanguages:"en,hi,bn,te,mr,ta,gu,ur,kn,or,ml,pa,as,mai,sa,gom,doi,ne,sd,mni-Mtei,bho",
+      autoDisplay:false
+    }, "google_translate_element");
+  } catch (e) {}
+}
+try {
+  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = document.getElementById("starfield");
+  if (cv && cv.getContext && !rm) {
+    var cx = cv.getContext("2d"), ss = [], isMob = window.innerWidth <= 768, last = 0, raf = 0;
+    function rs() {
+      isMob = window.innerWidth <= 768;
+      var cnt = isMob ? 24 : 56;
+      cv.width = window.innerWidth; cv.height = window.innerHeight; ss = [];
+      for (var i = 0; i < cnt; i++) ss.push({ x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*1.3+.4, a:Math.random(), sp:Math.random()*.014+.005, vy:Math.random()*.09+.03 });
+    }
+    function an(t) {
+      if (document.hidden) { raf = 0; return; }
+      raf = requestAnimationFrame(an);
+      if (isMob && t - last < 33) return;
+      last = t;
+      cx.clearRect(0, 0, cv.width, cv.height);
+      var l = document.documentElement.getAttribute("data-theme") === "light", rgb = l ? "56,130,246" : "255,255,255";
+      for (var i = 0; i < ss.length; i++) {
+        var s = ss[i]; s.a += s.sp; if (s.a > 1 || s.a < .2) s.sp *= -1;
+        s.y -= s.vy; if (s.y < 0) { s.y = cv.height; s.x = Math.random()*cv.width; }
+        cx.fillStyle = "rgba(" + rgb + "," + (l ? s.a*.5 : s.a) + ")";
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+      }
+    }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && !raf) raf = requestAnimationFrame(an); });
+    window.addEventListener("resize", rs, { passive: true }); rs(); raf = requestAnimationFrame(an);
+  }
+} catch (e) {}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
