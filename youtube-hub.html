@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YouTube Solutions Hub | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#ef4444;--a2:#f87171;--cy:#38bdf8;--cb:rgba(15,23,42,.9);--cb2:rgba(30,41,59,.92);--br:rgba(148,163,184,.26);--ov:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(4,18,42,.42));--fb:radial-gradient(circle at 50% 105%,#7f1d1d 0%,#1e1b4b 36%,#07142b 65%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#f8fafc;--t:#0f172a;--m:#334155;--f:#475569;--a:#dc2626;--a2:#b91c1c;--cy:#0284c7;--cb:rgba(255,255,255,.95);--cb2:rgba(241,245,249,.96);--br:rgba(239,68,68,.24);--ov:linear-gradient(160deg,rgba(254,242,242,.86),rgba(238,242,255,.82));--fb:linear-gradient(160deg,#fee2e2 0%,#e0e7ff 55%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.1) brightness(1.1);--op:.35}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.2%,-.8%)}100%{transform:scale(1.03) translate(1.2%,.8%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:920px;margin:0 auto;padding:.95rem 1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.86rem;font-weight:600}
+header{max-width:920px;margin:0 auto;padding:1.25rem 1rem .9rem;text-align:center}
+header h1{font-size:1.85rem;color:var(--a2);margin-bottom:.32rem}
+header p{color:var(--m);font-size:.92rem;max-width:600px;margin:0 auto}
+.controls{max-width:920px;margin:0 auto;padding:.2rem 1rem .9rem}
+.search{width:100%;padding:.78rem 1rem;border-radius:14px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.94rem;outline:none}
+.search:focus{border-color:var(--a)}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.72rem}
+.tab{padding:.42rem .82rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--m);font-size:.82rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--a);border-color:var(--a);color:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:.2rem 1rem 2.6rem}
+.cnt{font-size:.82rem;color:var(--f);margin:.25rem 0 .65rem}
+.list{display:flex;flex-direction:column;gap:.72rem}
+details.g{background:var(--cb);border:1px solid var(--br);border-radius:15px;contain:layout paint;overflow:hidden}
+details.g[open]{border-color:var(--a)}
+details.g summary{list-style:none;cursor:pointer;padding:1rem 1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-weight:700;font-size:.96rem;color:var(--t)}
+details.g summary::-webkit-details-marker{display:none}
+.chev{flex-shrink:0;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--cb2);color:var(--a2);font-size:1.1rem;font-weight:700;line-height:1}
+details.g[open] .chev{transform:rotate(45deg);background:var(--a);color:#fff}
+.gb{padding:0 1.05rem 1.05rem;border-top:1px solid var(--br)}
+.gd{font-size:.9rem;color:var(--m);margin:.78rem 0 .62rem}
+.gs{padding-left:1.25rem;display:flex;flex-direction:column;gap:.38rem;font-size:.9rem;color:var(--t)}
+.gs code{background:var(--cb2);padding:.08rem .35rem;border-radius:6px;font-size:.84rem;color:var(--cy)}
+.tip{margin-top:.82rem;padding:.65rem .82rem;border-radius:10px;background:var(--cb2);border-left:3px solid var(--a);font-size:.86rem;color:var(--m)}
+.tip strong{color:var(--a2)}
+.empty{display:none;text-align:center;padding:1.8rem 1rem;background:var(--cb);border:1px dashed var(--br);border-radius:14px;color:var(--m);font-size:.92rem}
+footer{text-align:center;padding:1.4rem 1rem 2.2rem;color:var(--f);font-size:.85rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.chev{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <h1>&#9654;&#65039; YouTube Solutions Hub</h1>
+  <p>18 detailed step-by-step Hinglish guides: setup, playback, buffering &amp; error fixes, privacy, Shorts control, security aur creator basics.</p>
+</header>
+
+<div class="controls">
+  <input id="q" class="search" type="search" placeholder="Search YouTube guide... (e.g. buffering, history, Shorts, hack)" aria-label="Search YouTube guides" />
+  <div class="tabs" id="tabs"><button type="button" class="tab active" data-filter="all">All (18)</button><button type="button" class="tab" data-filter="setup">Setup</button><button type="button" class="tab" data-filter="playback">Playback</button><button type="button" class="tab" data-filter="fixes">Fixes</button><button type="button" class="tab" data-filter="privacy">Privacy</button><button type="button" class="tab" data-filter="offline">Downloads & Focus</button><button type="button" class="tab" data-filter="security">Security & Creator</button></div>
+</div>
+
+<div class="wrap">
+  <div id="cnt" class="cnt">Showing 18 of 18 guides</div>
+  <div class="list" id="list">
+    <details class="g" data-cat="setup">
+      <summary><span>New YouTube Channel & @Handle Kaise Banayein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">YouTube par video upload karne, comment karne ya playlist save karne ke liye Google account se ek free channel banana zaroori hai.</p>
+        <ol class="gs"><li>YouTube app kholo &rarr; bottom-right <b>You</b> tab par tap karo.</li><li><b>Create a channel</b> par tap karo.</li><li>Apna <b>Name</b> aur unique <b>@Handle</b> choose karo (handle clean aur chhota rakho).</li><li>Profile picture lagakar <b>Create channel</b> press karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Agar future mein brand ya tech channel banana ho toh personal Gmail ki jagah ek dedicated Brand Account banao.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="setup">
+      <summary><span>Multiple Channels Manage & Switch Kaise Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Ek hi Gmail account par aap personal aur creator ke alag-alag YouTube channels rakh sakte hain.</p>
+        <ol class="gs"><li>YouTube app &rarr; <b>You</b> &rarr; <b>Switch account</b> par tap karo.</li><li>List se jo channel chahiye use select karo.</li><li>Naya Brand Channel banane ke liye browser mein <b>youtube.com/account</b> khol kar <b>Add or manage your channel(s)</b> par click karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Har channel ki watch history, subscriptions aur notifications alag rehti hain.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="setup">
+      <summary><span>Language, Location & Restricted Mode Set Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Galat feed recommendations ya adult content rokne ke liye regional aur safety settings sahi rakho.</p>
+        <ol class="gs"><li><b>You</b> &rarr; ⚙️ <b>Settings</b> &rarr; <b>General</b> kholo.</li><li><b>App language</b> (English/Hindi) aur <b>Location</b> (India) set karo.</li><li>Family ya kids phone par <b>Restricted Mode</b> ko ON kar do.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Restricted Mode ON karne se kuch comments aur age-sensitive videos hide ho jaate hain.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="playback">
+      <summary><span>Video Quality Always High (1080p) Ya Data Saver Kaise Rakhein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Har video par baar-baar resolution badalne ki zaroorat nahi — global default set kar sakte ho.</p>
+        <ol class="gs"><li><b>You</b> &rarr; ⚙️ <b>Settings</b> &rarr; <b>Video quality preferences</b> kholo.</li><li><b>On mobile networks</b> mein <b>Data saver</b> (480p/360p) ya <b>Higher picture quality</b> choose karo.</li><li><b>On Wi-Fi</b> mein <b>Higher picture quality</b> select karo taaki sharp 1080p/4K mile.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Phone screen chhota hai toh mobile data par 480p/720p kaafi clear dikhta hai aur data 60% tak bachta hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="playback">
+      <summary><span>Autoplay, Double-Tap Seek & Swipe Gestures Control</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Apni aadat ke hisaab se video skip timing aur next video autoplay band/chalu karo.</p>
+        <ol class="gs"><li><b>Settings</b> &rarr; <b>Autoplay</b> &rarr; <b>Mobile phone/tablet</b> OFF kar do agar next video khud nahi chalani.</li><li><b>Settings</b> &rarr; <b>General</b> &rarr; <b>Double-tap to seek</b> mein 5, 10, 15, 20, 30 ya 60 sec set karo.</li><li>Fullscreen mein swipe-up se brightness aur gesture controls smoothly kaam karte hain.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Padhai ya tutorials dekhte waqt <b>10 sec</b> ya <b>5 sec</b> seek sabse useful hota hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="playback">
+      <summary><span>Audio Track, Subtitles (CC) & Playback Speed Tips</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">English lectures ya multi-language videos ko easily samajhne ke liye captions aur speed ka use karo.</p>
+        <ol class="gs"><li>Video player par ⚙️ icon dabao &rarr; <b>Captions</b> &rarr; Auto-translate se <b>Hindi</b> ya <b>English</b> chuno.</li><li><b>Playback speed</b> mein <b>1.25x</b> ya <b>1.5x</b> lagao long tutorials jaldi cover karne ke liye.</li><li>Multi-audio videos mein ⚙️ &rarr; <b>Audio track</b> se Hindi/English switch karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Settings &rarr; <b>Captions</b> mein text size aur background opacity badha kar captions readable bana sakte ho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>Video Buffering Ya Slow Loading Kaise Fix Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Fast internet hone par bhi agar video atak raha hai toh cache ya DNS issue ho sakta hai.</p>
+        <ol class="gs"><li>Video quality ko <b>Auto</b> se <b>480p/720p</b> par manually test karo.</li><li>Phone Settings &rarr; Apps &rarr; <b>YouTube</b> &rarr; Storage &rarr; <b>Clear Cache</b> karo (Data mat udana warna downloads hat sakte hain).</li><li>Play Store se YouTube app update karo aur phone ek baar restart karo.</li><li>Mobile network par Airplane Mode 10 sec ON/OFF karke fresh tower signal lo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Agar sirf ek Wi-Fi par slow hai toh router restart karo ya 5 GHz band connect karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>YouTube App Crash, Black Screen Ya Freeze Issue</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Phone update ke baad ya low RAM hone par app hang ya black screen dikha sakta hai.</p>
+        <ol class="gs"><li>Background ke heavy apps close karo aur phone storage mein kam se kam <b>1.5 GB free</b> rakho.</li><li>Apps &rarr; YouTube &rarr; <b>Force Stop</b> &rarr; <b>Clear Cache</b> karo.</li><li>Problem na jaaye toh Play Store par <b>Uninstall Updates</b> karke dubara latest update install karo.</li><li><b>Android System WebView</b> ko bhi Play Store se update rakho.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Battery Saver ON hone par kuch phones mein 60fps videos stutter karte hain — heavy playback par use OFF rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>No Audio / Sound Nahi Aa Raha Ya Sync Problem</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Video chal raha hai par awaaz nahi aa rahi ya lip-sync late hai toh yeh check karo.</p>
+        <ol class="gs"><li>Phone ka <b>Media volume</b> check karo (ring volume alag hota hai).</li><li>Check karo ki Bluetooth earphones ya speaker kahin aur connected toh nahi.</li><li>Player mein audio track check karo (mute ya wrong language track na ho).</li><li>Bluetooth sync lag ke liye video pause/play karo ya Bluetooth disconnect & reconnect karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Mono audio ya volume low lage toh phone Settings &rarr; Accessibility &rarr; Audio balance center par rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>YouTube 'Something Went Wrong' Ya 'No Connection' Error</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Galat phone date/time ya corrupted Google sign-in se yeh error aata hai.</p>
+        <ol class="gs"><li>Phone Settings &rarr; Date & Time &rarr; <b>Set time automatically</b> ON karo.</li><li>Private DNS / VPN / Ad-blocker temporary OFF karke test karo.</li><li>Apps &rarr; YouTube &rarr; <b>Clear Cache</b> &amp; phone restart karo.</li><li>Phir bhi na chale toh Settings &rarr; Accounts se Google account check karo aur Wi-Fi/Mobile Data switch karke try karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> School/Office Wi-Fi par YouTube block ho sakta hai — mobile data par check karke confirm karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Watch History & Search History Pause Ya Delete Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar aap chahte ho ki dekhe gaye videos recommendations ko affect na karein ya privacy bani rahe.</p>
+        <ol class="gs"><li><b>You</b> &rarr; ⚙️ <b>Settings</b> &rarr; <b>Manage all history</b> kholo.</li><li><b>Saving your YouTube history</b> par tap karke pause kar sakte ho, ya <b>Auto-delete</b> (3, 18, 36 months) set karo.</li><li>Single video hatane ke liye <b>You</b> &rarr; History &rarr; video ke 3-dots &rarr; <b>Remove from watch history</b> karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Temporary search/watch ke liye <b>You</b> &rarr; <b>Turn on Incognito</b> best aur safest option hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Home Feed & Algorithm Reset (Better Recommendations)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar home feed bekaar ya repetitive videos se bhar gaya hai toh 2 minute mein clean karo.</p>
+        <ol class="gs"><li>Bekaar video ke 3-dots &rarr; <b>Not interested</b> ya <b>Don't recommend channel</b> dabao.</li><li>Complete fresh start ke liye <b>Manage all history</b> &rarr; <b>Delete</b> &rarr; <b>Delete all time</b> karo.</li><li>Uske baad sirf 5–10 apne kaam ke (study, tech, news) videos search karke poora dekho.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> History clear karne se subscribed channels delete nahi hote, sirf feed fresh ho jaati hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Notifications Spam Band Kaise Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Har channel ki faltu ping se pareshan ho toh selective notifications lagao.</p>
+        <ol class="gs"><li><b>Settings</b> &rarr; <b>Notifications</b> kholo.</li><li><b>Recommended videos</b>, <b>Shared content</b> aur <b>Activity on my channel</b> OFF kar do.</li><li><b>Scheduled digest</b> ON karo taaki din bhar ping ki jagah roz ek fixed time par summary aaye.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Channel page par bell icon ko <b>All</b> ki jagah <b>Personalized</b> ya <b>None</b> rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="offline">
+      <summary><span>Offline Downloads Save & SD Card / Space Fix</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Travel ya weak network ke liye videos offline save karo aur phone storage full hone se bachao.</p>
+        <ol class="gs"><li><b>Settings</b> &rarr; <b>Downloads</b> kholo.</li><li><b>Download quality</b> mein <b>Medium (360p)</b> ya <b>Low (144p)</b> chuno data &amp; space bachane ke liye.</li><li><b>Download over Wi-Fi only</b> ON rakho taaki mobile data galti se khatam na ho.</li><li>SD card hai toh <b>Use SD card</b> toggle ON kar do.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Agar download button grey/disabled dikhe toh creator ne us video par downloads allow nahi kiye hain.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="offline">
+      <summary><span>Shorts Addiction Control & Reminder Timer Lagayein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Doom-scrolling rokne aur padhai/kaam par focus rakhne ke liye built-in timer use karo.</p>
+        <ol class="gs"><li><b>Settings</b> &rarr; <b>General</b> &rarr; <b>Remind me to take a break</b> ON karke 30–60 min set karo.</li><li>Raat mein sone ke liye <b>Remind me when it's bedtime</b> ON karo.</li><li>Home feed se Shorts kam karne ke liye Shorts shelf ke 3-dots &rarr; <b>Show fewer Shorts</b> dabao.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Android Digital Wellbeing mein YouTube ke liye daily App Timer lagana aur bhi effective hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>YouTube Account Hack Hone Se Kaise Bachayein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Fake sponsorship mails, cracked apps aur phishing links se apna channel aur Gmail safe rakho.</p>
+        <ol class="gs"><li>Google Account &rarr; <b>Security</b> mein <b>2-Step Verification</b> aur <b>Passkey</b> ON karo.</li><li>Kisi bhi unknown link se APK (Mod/Vanced clones) install mat karo — Google login risk hota hai.</li><li>Sponsorship emails mein attachments (<code>.zip</code>, <code>.exe</code>, <code>.scr</code>) kabhi mat kholo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Brand contact email ke liye channel description mein hamesha alag secondary email do, main Gmail nahi.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>First Video Upload & Basic SEO Checklist</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar naya creator ban rahe ho toh views badhane ke liye upload ke waqt yeh 4 cheezein zaroor karo.</p>
+        <ol class="gs"><li>Clear, short <b>Title</b> likho jisme main keyword shuru mein ho (60 characters ke andar).</li><li>Custom <b>Thumbnail</b> (1280&times;720) banao jisme max 3–4 bold words aur clean face/object ho.</li><li>Description ke pehle 2 lines mein topic explain karo aur timestamp chapters (<code>00:00 Intro</code>) add karo.</li><li><b>Audience</b> setting (Made for Kids / Not Made for Kids) sahi choose karke publish karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Start mein perfection ke peeche mat bhaago — audio clear rakho aur consistent upload schedule follow karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>FAQ: Background Play, Mod Apps & Watch Time</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Users ke sabse common sawalon ke seedhe aur safe jawab.</p>
+        <ol class="gs"><li><b>Background play:</b> Official YouTube app mein yeh YouTube Premium feature hai. Free mein desktop mode browser workaround kabhi-kabhi kaam karta hai, par reliability aur safety ke liye official options hi best hain.</li><li><b>Deleted video recover:</b> Ek baar permanently delete kiya gaya YouTube video wapas nahi aata — upload karne se pehle backup rakho.</li><li><b>Copyright claim vs strike:</b> Claim sirf monetization/revenue share impact karta hai, par 3 active Copyright Strikes channel terminate kar sakti hain.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Hamesha YouTube Audio Library ka royalty-free music use karo taaki copyright claim ka tension na rahe.</div>
+      </div>
+    </details>
+  </div>
+  <div id="empty" class="empty">Koi matching guide nahi mila. Alag keyword try karo (jaise <b>buffering</b>, <b>data</b>, ya <b>privacy</b>).</div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+(function(){
+  var q=document.getElementById("q"),tabs=document.getElementById("tabs"),items=Array.prototype.slice.call(document.querySelectorAll("details.g")),cnt=document.getElementById("cnt"),empty=document.getElementById("empty"),cur="all",tm=0;
+  function run(){
+    var s=(q.value||"").trim().toLowerCase(),v=0;
+    for(var i=0;i<items.length;i++){
+      var el=items[i],ok=(cur==="all"||el.getAttribute("data-cat")===cur)&&(!s||el.textContent.toLowerCase().indexOf(s)!==-1);
+      el.style.display=ok?"":"none";
+      if(ok)v++;
+    }
+    cnt.textContent="Showing "+v+" of "+items.length+" guides";
+    empty.style.display=v?"none":"block";
+  }
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest(".tab");if(!b)return;
+    var all=tabs.querySelectorAll(".tab");
+    for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+    b.classList.add("active");cur=b.getAttribute("data-filter");run();
+  });
+  q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(run,120)});
+})();
+try{
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv=document.getElementById("starfield");
+  if(cv&&cv.getContext&&!rm){
+    var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,cnt=isMob?24:54,last=0,raf=0;
+    function rs(){
+      isMob=window.innerWidth<=768;cnt=isMob?24:54;
+      cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];
+      for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.09+.03});
+    }
+    function an(t){
+      if(document.hidden){raf=0;return}
+      raf=requestAnimationFrame(an);
+      if(isMob&&t-last<33)return;
+      last=t;
+      cx.clearRect(0,0,cv.width,cv.height);
+      var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"220,38,38":"255,255,255";
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;
+        s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}
+        cx.fillStyle="rgba("+rgb+","+(l?s.a*.38:s.a)+")";
+        cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+      }
+    }
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});
+    window.addEventListener("resize",rs,{passive:true});
+    rs();raf=requestAnimationFrame(an);
+  }
+}catch(e){}
+</script>
+</body>
+</html>
