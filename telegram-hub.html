@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Telegram Solutions Hub | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#0ea5e9;--a2:#38bdf8;--cy:#38bdf8;--cb:rgba(15,23,42,.9);--cb2:rgba(30,41,59,.92);--br:rgba(148,163,184,.26);--ov:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(4,18,42,.42));--fb:radial-gradient(circle at 50% 105%,#0c4a6e 0%,#1e1b4b 38%,#07142b 65%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#f8fafc;--t:#0f172a;--m:#334155;--f:#475569;--a:#0ea5e9;--a2:#0ea5e9;--cy:#0284c7;--cb:rgba(255,255,255,.95);--cb2:rgba(241,245,249,.96);--br:rgba(100,116,139,.25);--ov:linear-gradient(160deg,rgba(224,242,254,.86),rgba(238,242,255,.82));--fb:linear-gradient(160deg,#e0f2fe 0%,#e0e7ff 55%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.1) brightness(1.1);--op:.35}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.2%,-.8%)}100%{transform:scale(1.03) translate(1.2%,.8%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:920px;margin:0 auto;padding:.95rem 1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.86rem;font-weight:600}
+header{max-width:920px;margin:0 auto;padding:1.25rem 1rem .9rem;text-align:center}
+header h1{font-size:1.85rem;color:var(--a2);margin-bottom:.32rem}
+header p{color:var(--m);font-size:.92rem;max-width:600px;margin:0 auto}
+.controls{max-width:920px;margin:0 auto;padding:.2rem 1rem .9rem}
+.search{width:100%;padding:.78rem 1rem;border-radius:14px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.94rem;outline:none}
+.search:focus{border-color:var(--a)}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.72rem}
+.tab{padding:.42rem .82rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--m);font-size:.82rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--a);border-color:var(--a);color:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:.2rem 1rem 2.6rem}
+.cnt{font-size:.82rem;color:var(--f);margin:.25rem 0 .65rem}
+.list{display:flex;flex-direction:column;gap:.72rem}
+details.g{background:var(--cb);border:1px solid var(--br);border-radius:15px;contain:layout paint;overflow:hidden}
+details.g[open]{border-color:var(--a)}
+details.g summary{list-style:none;cursor:pointer;padding:1rem 1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-weight:700;font-size:.96rem;color:var(--t)}
+details.g summary::-webkit-details-marker{display:none}
+.chev{flex-shrink:0;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--cb2);color:var(--a2);font-size:1.1rem;font-weight:700;line-height:1}
+details.g[open] .chev{transform:rotate(45deg);background:var(--a);color:#fff}
+.gb{padding:0 1.05rem 1.05rem;border-top:1px solid var(--br)}
+.gd{font-size:.9rem;color:var(--m);margin:.78rem 0 .62rem}
+.gs{padding-left:1.25rem;display:flex;flex-direction:column;gap:.38rem;font-size:.9rem;color:var(--t)}
+.gs code{background:var(--cb2);padding:.08rem .35rem;border-radius:6px;font-size:.84rem;color:var(--cy)}
+.tip{margin-top:.82rem;padding:.65rem .82rem;border-radius:10px;background:var(--cb2);border-left:3px solid var(--a);font-size:.86rem;color:var(--m)}
+.tip strong{color:var(--a2)}
+.empty{display:none;text-align:center;padding:1.8rem 1rem;background:var(--cb);border:1px dashed var(--br);border-radius:14px;color:var(--m);font-size:.92rem}
+footer{text-align:center;padding:1.4rem 1rem 2.2rem;color:var(--f);font-size:.85rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.chev{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <h1>&#9992;&#65039; Telegram Solutions Hub</h1>
+  <p>15 detailed step-by-step Hinglish guides: hide phone number, 2-step security, storage clean, chat folders, bots safety, fixes aur FAQs.</p>
+</header>
+
+<div class="controls">
+  <input id="q" class="search" type="search" placeholder="Search Telegram guide... (e.g. storage, number, connecting, OTP)" aria-label="Search guides" />
+  <div class="tabs" id="tabs"><button type="button" class="tab active" data-filter="all">All (15)</button><button type="button" class="tab" data-filter="privacy">Privacy & Hide</button><button type="button" class="tab" data-filter="security">Security & Lock</button><button type="button" class="tab" data-filter="storage">Storage & Speed</button><button type="button" class="tab" data-filter="chats">Chats & Features</button><button type="button" class="tab" data-filter="fixes">Fixes & FAQs</button></div>
+</div>
+
+<div class="wrap">
+  <div id="cnt" class="cnt">Showing 15 of 15 guides</div>
+  <div class="list" id="list">
+    <details class="g" data-cat="privacy">
+      <summary><span>Phone Number, Last Seen & Profile Photo Sabse Kaise Chhupayein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram par aap bina apna mobile number dikhaye @Username se kisi se bhi chat kar sakte ho.</p>
+        <ol class="gs"><li>&#9776; Menu &rarr; <b>Settings</b> &rarr; <b>Privacy and Security</b> kholo.</li><li><b>Phone Number</b> &rarr; <b>Nobody</b> set karo (aur 'Who can find me by my number' mein <b>My Contacts</b>).</li><li><b>Last Seen &amp; Online</b> aur <b>Profile Photos</b> ko <b>My Contacts</b> ya <b>Nobody</b> par set karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Apna ek unique <b>@Username</b> set kar lo taaki logon ko sirf username dena pade, number nahi.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Unknown Group Invites & Forwarded Messages Link Band Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Ajeeb crypto/spam groups mein automatically add hone se bachne ke liye yeh setting zaroori hai.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Privacy and Security</b> &rarr; <b>Invites</b> (Groups &amp; Channels) &rarr; <b>My Contacts</b> karo.</li><li><b>Forwarded Messages</b> mein <b>Nobody</b> select karo taaki aapke forwarded messages par profile link na bane.</li><li><b>Calls</b> ko <b>My Contacts</b> ya <b>Nobody</b> par rakh kar spam calls roko.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Group mein agar koi spam kare toh turant message press karke <b>Report Spam</b> karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="privacy">
+      <summary><span>Secret Chat (End-to-End Encrypted + Self-Destruct Timer)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Normal cloud chat ke mukable Secret Chat phone-to-phone encrypted hoti hai aur server par store nahi hoti.</p>
+        <ol class="gs"><li>Kisi contact ki profile kholo &rarr; 3-dots (&#8942;) &rarr; <b>Start Secret Chat</b> tap karo.</li><li>Timer icon par tap karke <b>Auto-Delete</b> (1 sec se 1 week) set karo.</li><li>Secret Chat forward nahi ho sakti aur screenshot blocking/alert support karti hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Secret Chat sirf usi ek device par dikhti hai jisse start ki gayi thi — doosre phone ya PC par sync nahi hoti.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>2-Step Verification (Cloud Password) & Passcode Lock ON Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar koi aapka SMS OTP dekh bhi le toh bina Cloud Password ke account login nahi kar payega.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Privacy and Security</b> &rarr; <b>Two-Step Verification</b> ON karo.</li><li>Strong password banao aur apna <b>Recovery Email</b> zaroor verify karo.</li><li>Phone par privacy ke liye <b>Passcode Lock</b> ON karke Fingerprint/Auto-lock (1 min ya 5 min) lagao.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Recovery email skip mat karo — agar Cloud Password bhool gaye toh bina email ke reset mushkil hota hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>Active Sessions Check Karein (Hack/Unknown Device Hatayein)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Dekho ki aapka Telegram kin-kin phones ya laptops par login hai.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Devices</b> (Active Sessions) kholo.</li><li>Kisi bhi unknown device par tap karke <b>Terminate Session</b> dabao.</li><li><b>Automatically terminate old sessions</b> ko <b>1 month</b> ya <b>3 months</b> par set kar do.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Kisi cyber cafe ya dost ke PC par Telegram Web use karne ke baad hamesha Devices se logout check karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>Fake Bot, Crypto Scam & Malware APK Se Kaise Bachein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram par free recharge, earning bots aur fake <code>.apk</code> files sabse bada fraud risk hain.</p>
+        <ol class="gs"><li>Kisi bhi unknown channel se aaye <code>.apk</code>, <code>.zip</code> ya <code>.exe</code> file ko download/install mat karo.</li><li>Settings &rarr; <b>Data and Storage</b> mein <b>Auto-download media</b> mein files ko OFF rakho.</li><li>Jo bots OTP ya wallet seed phrase maange unhe turant <b>Block &amp; Report</b> karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Official Telegram notifications hamesha blue verified tick wale account se aati hain.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="storage">
+      <summary><span>Telegram Storage Full (10–30 GB) Kaise Khali Karein Safely</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram media cloud par rakhta hai — phone se cache clear karne par aapki chats delete <b>nahi</b> hotin.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Data and Storage</b> &rarr; <b>Storage Usage</b> kholo.</li><li><b>Clear Cache</b> dabao (sirf local copies hatengi, zaroorat par wapas download ho jayengi).</li><li><b>Maximum Cache Size</b> ko <b>2 GB</b> ya <b>5 GB</b> set kar do aur <b>Auto-remove cached media</b> ko <b>1 week / 1 month</b> rakho.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Is ek setting se phone ki storage hamesha clean aur fast rahegi.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="storage">
+      <summary><span>Mobile Data Bachane Ke Liye Auto-Download Band Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Bade channels ke videos background mein sara daily data khatam kar dete hain.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Data and Storage</b> &rarr; <b>Automatic media download</b> kholo.</li><li><b>When using mobile data</b> mein sirf small Photos ON rakho; Videos &amp; Files OFF kar do.</li><li><b>Autoplay media</b> mein GIFs aur Videos ko disable karke smooth scrolling aur battery dono bachao.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Isse Telegram app low-end Android phones par bhi kaafi smoothly chalta hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="storage">
+      <summary><span>Fast Download Speed & Large File Sharing (Up to 2 GB)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram par free account se bhi ek baar mein 2 GB tak ki file/video share ho sakti hai.</p>
+        <ol class="gs"><li>Photo ya video bina quality gire bhejne ke liye <b>Attach &#128206; &rarr; File</b> select karke bhejo.</li><li>Slow download hone par ek baar airplane toggle karo aur background mein app khula rakho.</li><li>Agar file size 2 GB se zyada ho toh split ZIP bana kar parts mein bhejo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Apni important notes aur PDFs <b>Saved Messages</b> mein forward karke personal cloud ki tarah use karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="chats">
+      <summary><span>Chat Folders Banayein (Study, Family, Channels Alag-Alag)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Sabhi groups aur channels mix ho jaate hain toh Chat Folders se inbox bilkul clean ho jata hai.</p>
+        <ol class="gs"><li>Settings &rarr; <b>Chat Folders</b> &rarr; <b>Create New Folder</b>.</li><li>Naam do jaise <b>Study</b>, <b>Work</b> ya <b>Channels</b> aur chats/types select karo.</li><li>Save karte hi upar swipe tabs ban jayenge.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> <b>Unread</b> naam ka ek folder bana lo jisme sirf unread messages dikhein.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="chats">
+      <summary><span>Silent Message, Schedule Send & Message Edit Features</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Raat mein kisi ko disturb kiye bina message bhejne ka smart tareeka.</p>
+        <ol class="gs"><li>Send arrow button (&#10148;) ko <b>long-press</b> karo.</li><li><b>Send without sound</b> (no ring/vibration) ya <b>Schedule message</b> (date &amp; time set karo) chuno.</li><li>Galti hone par message tap karke <b>Edit</b> kar sakte ho — delete karne ki zaroorat nahi.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Apne khud ke reminders ke liye <b>Saved Messages</b> mein message schedule karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="chats">
+      <summary><span>Pin Important Chats, Archive Mute & Translation Tips</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Roz kaam aane wale channels top par rakho aur bekaar chats mute karke chhupa do.</p>
+        <ol class="gs"><li>Important chat ko long-press &rarr; <b>Pin</b> karo (free mein 5 chats pin hoti hain).</li><li>Spam/noisy group ko left swipe karke <b>Archive</b> kar do aur mute rakho.</li><li>Foreign language messages ke liye Settings &rarr; <b>Language</b> &rarr; <b>Show Translate Button</b> ON karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Settings &rarr; <b>Power Saving</b> ON karne se purane Android phones mein Telegram lag bilkul kam ho jata hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>Telegram Connecting... / Slow Loading Problem Fix</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Agar upar 'Connecting...' ya 'Updating...' atka rehta hai toh network check karo.</p>
+        <ol class="gs"><li>Check karo ki VPN, Private DNS ya college/office Wi-Fi Telegram ko block toh nahi kar raha.</li><li>Mobile Data se Wi-Fi (ya ulta) switch karo aur Airplane Mode 10 sec ON/OFF karo.</li><li>Play Store se latest Telegram update install karo aur phone date/time <b>Automatic</b> rakho.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Wi-Fi par atke aur mobile data par chale toh router DNS issue hota hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>Login OTP / SMS Code Nahi Aa Raha (Fix)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram pehle aapke kisi doosre logged-in device par code bhejta hai.</p>
+        <ol class="gs"><li>Check karo ki Telegram kahin aur (PC/Purane phone/Tablet) par khula toh nahi — code wahin chat mein aata hai.</li><li>Agar koi device nahi hai toh countdown khatam hone par <b>Tap to get a code via SMS</b> ya email option use karo.</li><li>Number ke sath sahi country code (<code>+91</code>) check karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Baar-baar retry karne par 'Too many attempts' 24-hour block lag sakta hai — ek baar ruk kar try karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="fixes">
+      <summary><span>FAQ: Deleted Account Recover, Dual Account & Ban</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Telegram ke 3 sabse common sawalon ka clear jawab.</p>
+        <ol class="gs"><li><b>3 accounts in 1 app:</b> &#9776; Menu &rarr; apna naam tap karo &rarr; <b>Add Account</b> (alag numbers se free mein 3 accounts chala sakte ho).</li><li><b>Deleted messages / account:</b> Ek baar deleted account ya 'Delete for everyone' messages wapas nahi aate.</li><li><b>Account ban / SpamBot:</b> Agar galti se messaging limit lagi ho toh official <b>@SpamBot</b> ko message karke status check aur appeal karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Inactivity auto-delete (Settings &rarr; Privacy &rarr; If away for) ko <b>6 months ya 1 year</b> par set rakhna safe hai.</div>
+      </div>
+    </details>
+  </div>
+  <div id="empty" class="empty">Koi matching guide nahi mila. Alag keyword try karo (jaise <b>cache</b>, <b>privacy</b>, ya <b>secret</b>).</div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+(function(){
+  var q=document.getElementById("q"),tabs=document.getElementById("tabs"),items=Array.prototype.slice.call(document.querySelectorAll("details.g")),cnt=document.getElementById("cnt"),empty=document.getElementById("empty"),cur="all",tm=0;
+  function run(){
+    var s=(q.value||"").trim().toLowerCase(),v=0;
+    for(var i=0;i<items.length;i++){
+      var el=items[i],ok=(cur==="all"||el.getAttribute("data-cat")===cur)&&(!s||el.textContent.toLowerCase().indexOf(s)!==-1);
+      el.style.display=ok?"":"none";
+      if(ok)v++;
+    }
+    cnt.textContent="Showing "+v+" of "+items.length+" guides";
+    empty.style.display=v?"none":"block";
+  }
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest(".tab");if(!b)return;
+    var all=tabs.querySelectorAll(".tab");
+    for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+    b.classList.add("active");cur=b.getAttribute("data-filter");run();
+  });
+  q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(run,120)});
+})();
+try{
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv=document.getElementById("starfield");
+  if(cv&&cv.getContext&&!rm){
+    var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,cnt=isMob?24:54,last=0,raf=0;
+    function rs(){
+      isMob=window.innerWidth<=768;cnt=isMob?24:54;
+      cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];
+      for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.09+.03});
+    }
+    function an(t){
+      if(document.hidden){raf=0;return}
+      raf=requestAnimationFrame(an);
+      if(isMob&&t-last<33)return;
+      last=t;
+      cx.clearRect(0,0,cv.width,cv.height);
+      var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"14,165,233":"255,255,255";
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;
+        s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}
+        cx.fillStyle="rgba("+rgb+","+(l?s.a*.38:s.a)+")";
+        cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+      }
+    }
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});
+    window.addEventListener("resize",rs,{passive:true});
+    rs();raf=requestAnimationFrame(an);
+  }
+}catch(e){}
+</script>
+</body>
+</html>
