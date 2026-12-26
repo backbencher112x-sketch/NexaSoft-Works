@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UPI &amp; Payments Safety Hub | NexaSoft Works</title>
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#14b8a6;--a2:#2dd4bf;--cy:#38bdf8;--cb:rgba(15,23,42,.9);--cb2:rgba(30,41,59,.92);--br:rgba(148,163,184,.26);--ov:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(4,18,42,.42));--fb:radial-gradient(circle at 50% 105%,#115e59 0%,#1e1b4b 38%,#07142b 65%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#f8fafc;--t:#0f172a;--m:#334155;--f:#475569;--a:#0d9488;--a2:#0f766e;--cy:#0284c7;--cb:rgba(255,255,255,.95);--cb2:rgba(241,245,249,.96);--br:rgba(20,184,166,.26);--ov:linear-gradient(160deg,rgba(240,253,250,.86),rgba(238,242,255,.82));--fb:linear-gradient(160deg,#ccfbf1 0%,#e0e7ff 55%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.1) brightness(1.1);--op:.35}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.58;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.2%,-.8%)}100%{transform:scale(1.03) translate(1.2%,.8%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:920px;margin:0 auto;padding:.95rem 1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pill{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:999px;background:var(--cb);border:1px solid var(--br);color:var(--t);text-decoration:none;font-size:.86rem;font-weight:600}
+header{max-width:920px;margin:0 auto;padding:1.25rem 1rem .9rem;text-align:center}
+header h1{font-size:1.85rem;color:var(--a2);margin-bottom:.32rem}
+header p{color:var(--m);font-size:.92rem;max-width:620px;margin:0 auto}
+.alert{max-width:920px;margin:0 auto .8rem;padding:0 1rem}
+.alert-in{background:var(--cb);border:1px solid rgba(20,184,166,.45);border-left:4px solid var(--a);border-radius:12px;padding:.72rem .95rem;font-size:.87rem;color:var(--m)}
+.alert-in b{color:var(--a2)}
+.controls{max-width:920px;margin:0 auto;padding:.2rem 1rem .9rem}
+.search{width:100%;padding:.78rem 1rem;border-radius:14px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.94rem;outline:none}
+.search:focus{border-color:var(--a)}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.72rem}
+.tab{padding:.42rem .82rem;border-radius:999px;border:1px solid var(--br);background:var(--cb);color:var(--m);font-size:.82rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--a);border-color:var(--a);color:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:.2rem 1rem 2.6rem}
+.cnt{font-size:.82rem;color:var(--f);margin:.25rem 0 .65rem}
+.list{display:flex;flex-direction:column;gap:.72rem}
+details.g{background:var(--cb);border:1px solid var(--br);border-radius:15px;contain:layout paint;overflow:hidden}
+details.g[open]{border-color:var(--a)}
+details.g summary{list-style:none;cursor:pointer;padding:1rem 1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-weight:700;font-size:.96rem;color:var(--t)}
+details.g summary::-webkit-details-marker{display:none}
+.chev{flex-shrink:0;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--cb2);color:var(--a2);font-size:1.1rem;font-weight:700;line-height:1}
+details.g[open] .chev{transform:rotate(45deg);background:var(--a);color:#fff}
+.gb{padding:0 1.05rem 1.05rem;border-top:1px solid var(--br)}
+.gd{font-size:.9rem;color:var(--m);margin:.78rem 0 .62rem}
+.gs{padding-left:1.25rem;display:flex;flex-direction:column;gap:.38rem;font-size:.9rem;color:var(--t)}
+.gs code{background:var(--cb2);padding:.08rem .35rem;border-radius:6px;font-size:.84rem;color:var(--cy)}
+.tip{margin-top:.82rem;padding:.65rem .82rem;border-radius:10px;background:var(--cb2);border-left:3px solid var(--a);font-size:.86rem;color:var(--m)}
+.tip strong{color:var(--a2)}
+.empty{display:none;text-align:center;padding:1.8rem 1rem;background:var(--cb);border:1px dashed var(--br);border-radius:14px;color:var(--m);font-size:.92rem}
+footer{text-align:center;padding:1.4rem 1rem 2.2rem;color:var(--f);font-size:.85rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.chev{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="apps-hub.html" class="pill">&larr; Apps Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <h1>&#128179; UPI &amp; Payments Safety Hub</h1>
+  <p>12 detailed Hinglish guides for GPay, PhonePe, Paytm &amp; BHIM — failed refunds, RBI Dec 2026 rules, scam protection, AutoPay cancel &amp; PIN fixes.</p>
+</header>
+
+<div class="alert">
+  <div class="alert-in"><b>Quick Emergency:</b> Online fraud ya scam hone par turant <b>1930</b> dial karo ya <b>cybercrime.gov.in</b> par report karo. <b>RBI Dec 2026 Rule:</b> Failed P2P (T+1) / Merchant (T+5) delay par <b>&#8377;100/day</b> automatic compensation.</div>
+</div>
+
+<div class="controls">
+  <input id="q" class="search" type="search" placeholder="Search UPI guide... (e.g. refund, scam, 1930, PIN, AutoPay)" aria-label="Search guides" />
+  <div class="tabs" id="tabs"><button type="button" class="tab active" data-filter="all">All (12)</button><button type="button" class="tab" data-filter="failed">Failed & Refund</button><button type="button" class="tab" data-filter="scam">Scam & Fraud</button><button type="button" class="tab" data-filter="pin">PIN & Limits</button><button type="button" class="tab" data-filter="security">Safety & AutoPay</button></div>
+</div>
+
+<div class="wrap">
+  <div id="cnt" class="cnt">Showing 12 of 12 guides</div>
+  <div class="list" id="list">
+    <details class="g" data-cat="failed">
+      <summary><span>UPI Failed/Pending — Paise Kat Gaye Par Receiver Ko Nahi Mile</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Network glitch ki wajah se paisa bank se kat kar beech mein atak sakta hai. Yeh bilkul normal hai aur auto-refund hota hai.</p>
+        <ol class="gs"><li>Double payment <b>mat karo</b> jab tak transaction status clear na ho.</li><li>App mein <b>History</b> kholo aur <b>UTR / UPI Reference Number</b> screenshot lekar save karo.</li><li>RBI (Dec 2026 Directions) ke mutabik: <b>P2P transfer</b> (dost/family) mein <b>T+1 day</b> aur <b>Merchant payment</b> (QR/shop) mein <b>T+5 days</b> ke andar auto-reversal zaroori hai.</li><li>Timeline cross hone par bank ko bina complaint ke <b>&#8377;100/day automatic compensation</b> dena hota hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Agar T+1 / T+5 ke baad bhi refund na aaye toh app ke Help section mein UTR ke sath complaint raise karo aur bank helpline par call karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="failed">
+      <summary><span>Galat Number Ya Wrong Account Par Paise Chale Gaye</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Galti se wrong UPI ID ya number par successful payment chala jaaye toh jaldi action lo.</p>
+        <ol class="gs"><li>Receiver agar trusted/known hai toh politely call karke screenshot dikha kar refund maango.</li><li>App ke Help / Report Issue mein transaction select karke dispute raise karo.</li><li>Turant apne bank ki customer care/branch ko <b>UTR Number</b> ke sath written complaint do (bank receiver bank se reversal request bhejta hai).</li><li>Agar bank resolve na kare toh <b>NPCI</b> portal par UPI dispute complaint register karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Note: Bank bina receiver ki consent ke zabardasti paisa wapas nahi nikal sakta, isliye <b>Send</b> se pehle receiver ka verified bank name hamesha padho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="failed">
+      <summary><span>Merchant QR Scan Failed Par Bill Pending Dikha Raha Hai</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Shop ya online website par payment cut gaya par order failed dikh raha hai.</p>
+        <ol class="gs"><li>Shopkeeper ko turant apna <b>Pending</b> screen dikhao aur payment SMS check karo.</li><li>Online shopping apps (Amazon/Flipkart) aksar 15–30 min mein status update kar dete hain.</li><li>Agar order cancel hi ho jaaye toh UPI merchant reversal rule ke hisaab se <b>T+5 calendar days</b> mein refund bank mein aata hai.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Chhoti shop par dobara pay karne se pehle bank SMS/passbook zaroor check karo taaki double debit na ho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="scam">
+      <summary><span>QR Code & Collect Request Scam (Rule #1 Yaad Rakho)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Sabse common UPI fraud: OLX/Facebook buyer ya fake courier bolta hai ki QR scan karke paise RECEIVE karo.</p>
+        <ol class="gs"><li><b>GOLDEN RULE:</b> Paise <b>receive</b> karne ke liye kabhi bhi <b>UPI PIN nahi</b> lagta.</li><li>UPI PIN sirf tab lagta hai jab aapke account se paisa <b>JAATA (debit)</b> hai.</li><li>Unknown logon ki <b>Collect Request</b> (Pay button) ko turant <b>Decline</b> aur <b>Block</b> karo.</li><li>Fake bank SMS ya WhatsApp edited payment screenshot par kabhi bharosa mat karo — apna bank app khol kar balance check karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Family aur elders ko yeh ek line zaroor batao: <i>'PIN daala matlab paisa gaya.'</i></div>
+      </div>
+    </details>
+    <details class="g" data-cat="scam">
+      <summary><span>Emergency: UPI Fraud / Online Scam Ho Jaaye Toh Kya Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Paisa nikalte hi pehle 1–2 ghante (Golden Hour) sabse critical hote hain — turant block karwao.</p>
+        <ol class="gs"><li>Sabse pehle National Cyber Crime Helpline <b>1930</b> par turant call karo.</li><li>Official portal <b>cybercrime.gov.in</b> par UTR number, scammer UPI ID, phone number aur screenshots ke sath complaint darj karo.</li><li>Apne bank ke toll-free number par call karke <b>UPI/Account freeze</b> aur fraud dispute report karo.</li><li>Suspicious fraud calls/SMS/WhatsApp ko <b>sancharsaathi.gov.in/sfc</b> par report karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Kisi bhi fake 'cyber refund agent' ko paise mat do — police/cyber cell kabhi fee nahi maangti.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="scam">
+      <summary><span>Fake Customer Care, Screen-Sharing App & 'Digital Arrest' Scam</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Scammers Google par fake helpline numbers daal kar ya police bankar video call par darate hain.</p>
+        <ol class="gs"><li>Customer care number sirf <b>official app</b> ya bank ki <b>official website</b> se hi lo — Google search Ads se kabhi nahi.</li><li>AnyDesk, TeamViewer, ya RustDesk jaisi screen-sharing apps kisi stranger ke kehne par kabhi install mat karo.</li><li>Koi bhi asli police/CBI/RBI officer WhatsApp video call par <b>'Digital Arrest'</b> ya account verification ke naam par paisa transfer nahi karwata.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Aisi call aaye toh seedha cut karo aur <b>1930</b> par report karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="pin">
+      <summary><span>UPI PIN Bhool Gaye / Galat PIN Attempts Exceeded Fix</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">3 baar galat UPI PIN daalne par 24 hours ke liye temporary lock lag jata hai.</p>
+        <ol class="gs"><li>24 hours wait karo (baar-baar try karne se lock badh sakta hai).</li><li>Reset ke liye GPay/PhonePe/Paytm &rarr; <b>Bank Account</b> &rarr; <b>Forgot UPI PIN</b> dabao.</li><li>Apne <b>Debit Card</b> ke last 6 digits + Expiry date (ya supported banks mein <b>Aadhaar OTP</b>) verify karke naya PIN banao.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Apna UPI PIN kabhi bhi birthday, <code>1234</code>, ya <code>0000</code> mat rakho aur kisi se share mat karo.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="pin">
+      <summary><span>Daily UPI Limit Crossed / 'Exceeds Bank Limit' Error</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Naye account/SIM change ya high amount ki wajah se payment fail ho jata hai.</p>
+        <ol class="gs"><li>Normal banks mein daily UPI limit aksar <b>&#8377;1,00,000</b> hoti hai (kuch banks ya new users ke liye <b>&#8377;5,000–&#8377;25,000</b> pehle 24 ghante).</li><li>Agar naya phone/SIM laga hai toh 24 hours ka cooldown hota hai — uske baad limit normal ho jaati hai.</li><li>Bade amount ke liye <b>NEFT / RTGS / IMPS</b> netbanking use karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Bank apps mein khud daily spending limit set/check karne ka option milta hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="pin">
+      <summary><span>Bank Server Down / Technical Decline Kaise Fix Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Rush hours mein SBI/HDFC/ICICI ya NPCI gateway temporarily busy ho sakta hai.</p>
+        <ol class="gs"><li>Agar ek app (jaise PhonePe) fail ho toh doosra bank account (agar linked ho) try karo.</li><li>15–30 minutes wait karke dubara payment karo — lagataar 4–5 retries mat karo.</li><li>Mobile network weak ho toh Wi-Fi ya strong 4G/5G par switch karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Backup ke liye ek chhota secondary account ya <b>UPI Lite</b> wallet (small daily payments bina server lag ke) rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>UPI AutoPay / Recurring Subscription Kaise Cancel Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Free trial ke baad har mahine account se apne aap paisa katna rokne ke liye AutoPay band karo.</p>
+        <ol class="gs"><li>GPay: Profile &rarr; <b>Autopay</b> | PhonePe: Profile &rarr; <b>Autopay</b> | Paytm: Profile &rarr; <b>UPI &amp; Payment Settings &rarr; Automatic Payments</b>.</li><li>Active subscription list mein app (OTT/App/Storage) select karo.</li><li><b>Cancel / Revoke / Delete Autopay</b> dabao aur UPI PIN se confirm karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Sirf app uninstall karne se AutoPay band <b>nahi</b> hota — hamesha UPI app se revoke karna padta hai.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>Phone Kho Jaaye Ya Chori Ho Jaaye Toh UPI Turant Block Karein</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Missing phone par koi aapke UPI app se misuse na kar sake iske liye 3 fast steps.</p>
+        <ol class="gs"><li>Apne telecom operator (Jio/Airtel/Vi) ko call karke <b>SIM block</b> karwao.</li><li>Apne bank ke toll-free number se <b>UPI / Debit Card / NetBanking temporary freeze</b> karwao.</li><li>Doosre phone se <b>Google Find My Device</b> se phone lock/erase karo aur <b>ceir.gov.in</b> / <b>sancharsaathi.gov.in</b> par IMEI block karo.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> Phone par hamesha strong Screen Lock + UPI App Fingerprint Lock (separate) ON rakho.</div>
+      </div>
+    </details>
+    <details class="g" data-cat="security">
+      <summary><span>UPI App Safety Checklist (Must-Enable Settings)</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="gb">
+        <p class="gd">Apne GPay/PhonePe/Paytm ko rock-solid safe rakhne ke 4 quick rules.</p>
+        <ol class="gs"><li>Sirf official Google Play Store se app download aur update karo.</li><li>Har UPI app mein <b>App Lock / Biometric</b> enable rakho (sirf phone unlock hone par app na khule).</li><li>Bank account ka alag strong <b>UPI PIN</b> rakho jo screen lock PIN se different ho.</li><li>Har mahine 1 baar bank statement check karo ki koi unknown debit toh nahi hua.</li></ol>
+        <div class="tip"><strong>Pro Tip:</strong> SMS app mein bina verification kisi unknown link ko click karke bank details kabhi mat dalo.</div>
+      </div>
+    </details>
+  </div>
+  <div id="empty" class="empty">Koi matching guide nahi mila. Alag keyword try karo (jaise <b>failed</b>, <b>scam</b>, ya <b>PIN</b>).</div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+(function(){
+  var q=document.getElementById("q"),tabs=document.getElementById("tabs"),items=Array.prototype.slice.call(document.querySelectorAll("details.g")),cnt=document.getElementById("cnt"),empty=document.getElementById("empty"),cur="all",tm=0;
+  function run(){
+    var s=(q.value||"").trim().toLowerCase(),v=0;
+    for(var i=0;i<items.length;i++){
+      var el=items[i],ok=(cur==="all"||el.getAttribute("data-cat")===cur)&&(!s||el.textContent.toLowerCase().indexOf(s)!==-1);
+      el.style.display=ok?"":"none";
+      if(ok)v++;
+    }
+    cnt.textContent="Showing "+v+" of "+items.length+" guides";
+    empty.style.display=v?"none":"block";
+  }
+  tabs.addEventListener("click",function(e){
+    var b=e.target.closest(".tab");if(!b)return;
+    var all=tabs.querySelectorAll(".tab");
+    for(var i=0;i<all.length;i++)all[i].classList.remove("active");
+    b.classList.add("active");cur=b.getAttribute("data-filter");run();
+  });
+  q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(run,120)});
+})();
+try{
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv=document.getElementById("starfield");
+  if(cv&&cv.getContext&&!rm){
+    var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,cnt=isMob?24:54,last=0,raf=0;
+    function rs(){
+      isMob=window.innerWidth<=768;cnt=isMob?24:54;
+      cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];
+      for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.09+.03});
+    }
+    function an(t){
+      if(document.hidden){raf=0;return}
+      raf=requestAnimationFrame(an);
+      if(isMob&&t-last<33)return;
+      last=t;
+      cx.clearRect(0,0,cv.width,cv.height);
+      var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"13,148,136":"255,255,255";
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;
+        s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}
+        cx.fillStyle="rgba("+rgb+","+(l?s.a*.38:s.a)+")";
+        cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+      }
+    }
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});
+    window.addEventListener("resize",rs,{passive:true});
+    rs();raf=requestAnimationFrame(an);
+  }
+}catch(e){}
+</script>
+</body>
+</html>
