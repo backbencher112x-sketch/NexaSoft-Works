@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redmi / HyperOS Settings Hub — Page 1 (Connectivity) | NexaSoft Works</title>
+<meta name="description" content="Complete Redmi & Xiaomi HyperOS Settings Guide Page 1: Wi-Fi, Mobile Networks, Bluetooth, Hotspot, Private DNS, NFC & Connection Sharing." />
+<link rel="canonical" href="https://backbencher112x-sketch.github.io/NexaSoft-Works/redmi-hub.html" />
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--bt:#020617;--cb:rgba(15,23,42,.88);--br:rgba(203,213,225,.32);--ib:rgba(30,41,59,.92);--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.4));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#6366f1;--bt:#fff;--cb:rgba(255,255,255,.94);--br:rgba(100,116,139,.35);--ib:rgba(241,245,249,.96);--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.56;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.2%,-1%)}100%{transform:scale(1.03) translate(1.2%,1%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:920px;margin:0 auto;padding:1rem 1.05rem 0;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.pill{display:inline-flex;align-items:center;padding:.48rem .95rem;border-radius:999px;background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 48%,#475569 52%,#64748b 100%);border:1px solid #f8fafc;color:#020617;text-decoration:none;font-size:.86rem;font-weight:800;box-shadow:0 4px 0 #0f172a,0 6px 12px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 #0f172a}
+html[data-theme="light"] .pill{background:linear-gradient(180deg,#fff 0%,#e2e8f0 48%,#cbd5e1 52%,#e2e8f0 100%);border-color:#94a3b8;color:#0f172a;box-shadow:0 4px 0 #64748b}
+header{max-width:920px;margin:0 auto;padding:1.2rem 1.05rem .75rem;text-align:center}
+header h1{font-size:1.78rem;color:var(--a);margin-bottom:.3rem}
+header p{color:var(--m);font-size:.89rem;max-width:600px;margin:0 auto}
+.wrap{max-width:920px;margin:0 auto;padding:.45rem 1.05rem 2.2rem}
+.pnav{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.95rem}
+.pbtn{text-align:center;padding:.56rem .35rem;border-radius:12px;text-decoration:none;font-size:.8rem;font-weight:800;color:var(--t);background:linear-gradient(180deg,#334155 0%,#0f172a 50%,#1e293b 100%);border:1px solid var(--br);box-shadow:0 4px 0 #020617,inset 0 1px 0 rgba(255,255,255,.24)}
+.pbtn.act{background:linear-gradient(180deg,#7dd3fc 0%,#0ea5e9 48%,#0369a1 52%,#0284c7 100%);color:#fff;border-color:#bae6fd;box-shadow:0 4px 0 #0c4a6e,inset 0 1px 0 #fff}
+.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #020617}
+html[data-theme="light"] .pbtn:not(.act){background:linear-gradient(180deg,#fff 0%,#e2e8f0 50%,#cbd5e1 100%);box-shadow:0 4px 0 #64748b}
+.sform{display:flex;gap:.45rem;margin-bottom:.5rem}
+.sbox{flex:1;min-width:0;padding:.68rem .88rem;border-radius:12px;border:1px solid var(--br);background:var(--cb);color:var(--t);font-size:.9rem;outline:none}
+.sbox:focus{border-color:var(--a)}
+.sbtn{padding:.68rem .95rem;border-radius:12px;border:1px solid #bae6fd;background:linear-gradient(180deg,#7dd3fc 0%,#0ea5e9 48%,#0369a1 52%,#0284c7 100%);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #0c4a6e}
+.sbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0c4a6e}
+.cbtn{display:none;padding:.68rem .78rem;border-radius:12px;border:1px solid var(--br);background:var(--cb);color:var(--m);font-weight:700;cursor:pointer}
+.sstat{font-size:.82rem;color:var(--a);margin-bottom:.6rem;min-height:1rem;font-weight:600}
+.list{display:flex;flex-direction:column;gap:.82rem}
+details.gc{background:linear-gradient(155deg,#334155 0%,#0f172a 48%,#1e293b 52%,#0b1224 100%);border:1px solid var(--br);border-radius:16px;overflow:hidden;contain:layout paint;box-shadow:0 6px 0 #020617,0 10px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24)}
+html[data-theme="light"] details.gc{background:linear-gradient(155deg,#fff 0%,#e2e8f0 50%,#f1f5f9 100%);box-shadow:0 6px 0 #64748b}
+details.gc[open]{border-color:var(--a)}
+summary{list-style:none;padding:.95rem 1rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+summary::-webkit-details-marker{display:none}
+.sl{display:flex;align-items:center;gap:.65rem}
+.ic{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.15rem;background:linear-gradient(180deg,#475569,#0f172a);border:1px solid rgba(226,232,240,.45);box-shadow:0 3px 0 #020617,inset 0 1px 0 rgba(255,255,255,.3)}
+.st{font-size:.96rem;font-weight:700;color:var(--a);display:block}
+.ss{font-size:.78rem;color:var(--m);display:block}
+.ar{color:var(--a);transition:transform .2s}
+details[open] .ar{transform:rotate(180deg)}
+.gb{padding:0 1rem 1rem;border-top:1px solid rgba(148,163,184,.22)}
+.sb{margin-top:.72rem;padding:.78rem .88rem;border-radius:11px;background:var(--ib);border:1px solid rgba(148,163,184,.24)}
+.sb h3{font-size:.89rem;color:var(--a);margin-bottom:.38rem}
+.sb ul{padding-left:1.12rem;color:var(--m);font-size:.85rem}
+.sb li{margin-bottom:.32rem}
+.sb strong{color:var(--t)}
+.tip{margin-top:.5rem;padding:.52rem .72rem;border-radius:8px;background:rgba(56,189,248,.12);border-left:3px solid var(--a);font-size:.82rem;color:var(--m)}
+.pfoot{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.3rem}
+footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.85rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.ar{transition:none}}
+@media(max-width:480px){.pnav{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="mobile-apps.html" class="pill">&larr; Mobile Hub</a>
+  <a href="index.html" class="pill">Home</a>
+</div>
+
+<header>
+  <h1>Redmi / HyperOS Settings Hub</h1>
+  <p>Page 1 of 4 — Connectivity &amp; Network (Wi-Fi, Mobile Networks, Bluetooth &amp; Connection Sharing).</p>
+</header>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="HyperOS Pages">
+    <a href="redmi-hub.html" class="pbtn act">1. Network</a>
+    <a href="redmi-page2.html" class="pbtn">2. Display &amp; Sound</a>
+    <a href="redmi-page3.html" class="pbtn">3. Battery &amp; Security</a>
+    <a href="redmi-page4.html" class="pbtn">4. Pro &amp; Hidden</a>
+  </nav>
+
+  <form class="sform" onsubmit="runSearch(event)">
+    <input type="text" id="searchInput" class="sbox" oninput="debouncedSearch()" placeholder="Search Page 1 (wifi, dns, bluetooth, hotspot, 5g, cast)..." />
+    <button type="button" id="clearBtn" class="cbtn" onclick="clearSearch()">&times;</button>
+    <button type="submit" class="sbtn">Search</button>
+  </form>
+  <div class="sstat" id="searchStatus"></div>
+
+  <div class="list">
+    <details class="gc" open>
+      <summary><div class="sl"><span class="ic">📶</span><div><span class="st">1. Wi-Fi &amp; Advanced Network Options</span><span class="ss">Wi-Fi Assistant, Dual-band 5GHz, MAC privacy &amp; QR share</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Important Wi-Fi Settings (Settings &rarr; Wi-Fi)</h3>
+          <ul>
+            <li><strong>Wi-Fi Assistant:</strong> Signal kamzor hone par automatic mobile data par switch ya best Wi-Fi chunne ke liye use karein.</li>
+            <li><strong>Dual-Band Acceleration / 5 GHz:</strong> Fast download aur low ping ke liye router ka 5 GHz band chunein.</li>
+            <li><strong>Tap to Share Password (QR):</strong> Connected Wi-Fi par tap karein aur bina password type kiye QR code se share karein.</li>
+            <li><strong>Randomized MAC Address:</strong> Public Wi-Fi par tracking rokne ke liye <em>Privacy &rarr; Use randomized MAC</em> ON rakhein.</li>
+            <li><strong>Wi-Fi Calling (VoWiFi):</strong> Network kam hone par clear calls ke liye <em>SIM card &rarr; Make calls using Wi-Fi</em> ON karein.</li>
+          </ul>
+          <div class="tip"><strong>Fix:</strong> Agar Wi-Fi connect hokar "No Internet" dikhaye to Date &amp; Time automatic par set karein aur Private DNS temporarily Off karke check karein.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc">
+      <summary><div class="sl"><span class="ic">📡</span><div><span class="st">2. Mobile Networks, SIM &amp; 5G Settings</span><span class="ss">Preferred network type, Data roaming, APN &amp; Data limit</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>SIM Card &amp; Mobile Networks</h3>
+          <ul>
+            <li><strong>Preferred Network Type:</strong> Stable battery ke liye <em>Prefer 5G</em> (strong 5G area) ya <em>Prefer LTE</em> (weak signal area) chunein.</li>
+            <li><strong>VoLTE / 5G Standalone (SA):</strong> HD calling aur smooth Jio/Airtel 5G ke liye VoLTE ON rakhein.</li>
+            <li><strong>Data Warning &amp; Limit:</strong> Daily/Monthly limit set karein taaki extra data khatam na ho.</li>
+            <li><strong>Reset Access Point Names (APN):</strong> Slow internet ya net na chalne par <em>SIM &rarr; APN &rarr; Reset</em> tap karein.</li>
+            <li><strong>Default Calling / Data SIM:</strong> Dual SIM phone mein ek tap se primary call aur internet SIM lock karein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc">
+      <summary><div class="sl"><span class="ic">🎧</span><div><span class="st">3. Bluetooth &amp; Audio Codec Controls</span><span class="ss">Earbuds lag fix, HD audio (AAC/LDAC), Rename &amp; Pair</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Bluetooth Settings</h3>
+          <ul>
+            <li><strong>Device Name:</strong> Apna clean device name set karein taaki File Share/Nearby mein turant dikhe.</li>
+            <li><strong>Additional Bluetooth Settings:</strong> Headphones ke saath volume sync (<em>Absolute Volume</em>) ya AAC/LDAC codec check karein.</li>
+            <li><strong>Block Unknown Pairing Requests:</strong> Crowd areas mein spam pairing pop-ups rokne ke liye ON rakhein.</li>
+            <li><strong>Unpair &amp; Re-pair:</strong> Ek side earbuds ka sound band ho to Bluetooth se device <em>Unpair</em> karke dobara connect karein.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc">
+      <summary><div class="sl"><span class="ic">🔗</span><div><span class="st">4. Connection &amp; Sharing (Hidden Power Tools)</span><span class="ss">Private DNS, Portable Hotspot, Cast, NFC &amp; Quick Share</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Settings &rarr; Connection &amp; sharing</h3>
+          <ul>
+            <li><strong>Private DNS (Ad &amp; Tracking Filter):</strong> <em>Private DNS &rarr; Designated Private DNS</em> mein <code>dns.adguard.com</code> ya <code>one.one.one.one</code> (Cloudflare) dal kar privacy &amp; speed badhayein.</li>
+            <li><strong>Portable Hotspot:</strong> <em>Set up portable hotspot</em> mein 5 GHz band aur <em>One-time data limit</em> (jaise 500 MB) set karein.</li>
+            <li><strong>Quick Share / Xiaomi Share:</strong> Bina internet high-speed photos/videos bhejne ke liye use karein.</li>
+            <li><strong>Cast / Wireless Display:</strong> Phone ki screen Smart TV par bina cable mirror karne ke liye.</li>
+            <li><strong>Data Usage Reset &amp; Reset Wi-Fi/BT:</strong> Network glitch hone par <em>Reset Wi-Fi, mobile networks, and Bluetooth</em> safe fix hai (data delete nahi hota).</li>
+          </ul>
+          <div class="tip"><strong>Pro Tip:</strong> Agar kisi banking app ya Wi-Fi login page par Captive Portal na khule, to Private DNS ko kuch minute ke liye <em>Off</em> ya <em>Automatic</em> kar dein.</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="pfoot">
+    <a href="mobile-apps.html" class="pill">&larr; Mobile Hub</a>
+    <a href="redmi-page2.html" class="pill">Next: Page 2 &rarr;</a>
+  </div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+var stTimer=0;
+function debouncedSearch(){clearTimeout(stTimer);stTimer=setTimeout(runSearch,120)}
+function runSearch(e){if(e&&e.preventDefault)e.preventDefault();var s=document.getElementById("searchInput"),cb=document.getElementById("clearBtn"),st=document.getElementById("searchStatus"),cs=document.querySelectorAll("details.gc"),q=(s.value||"").toLowerCase().trim(),f=0;if(cb)cb.style.display=q?"inline-block":"none";for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)!==-1;cs[i].style.display=ok?"":"none";if(ok)f++}if(st)st.textContent=!q?"":(f>0?'Found '+f+' section(s) for "'+s.value.trim()+'"':'No results for "'+s.value.trim()+'"')}
+function clearSearch(){document.getElementById("searchInput").value="";runSearch()}
+try{
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv=document.getElementById("starfield");
+  if(cv&&cv.getContext&&!rm){
+    var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,last=0,raf=0;
+    function rs(){isMob=window.innerWidth<=768;var cnt=isMob?24:54;cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.1+.03})}
+    function an(t){if(document.hidden){raf=0;return}raf=requestAnimationFrame(an);if(isMob&&t-last<33)return;last=t;cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var s=ss[i];s.a+=s.sp;if(s.a>1||s.a<.2)s.sp*=-1;s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?s.a*.5:s.a)+")";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}}
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});
+    window.addEventListener("resize",rs,{passive:true});rs();raf=requestAnimationFrame(an);
+  }
+}catch(e){}
+</script>
+</body>
+</html>
