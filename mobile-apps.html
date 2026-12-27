@@ -33,7 +33,7 @@ header p{color:var(--m);font-size:.9rem;max-width:600px;margin:0 auto}
 #c-all:checked~.tabs label[for="c-all"],#c-yt:checked~.tabs label[for="c-yt"],#c-net:checked~.tabs label[for="c-net"],#c-spd:checked~.tabs label[for="c-spd"],#c-wa:checked~.tabs label[for="c-wa"],#c-sec:checked~.tabs label[for="c-sec"]{background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);border-color:transparent}
 #c-yt:checked~.list details:not(.cat-yt),#c-net:checked~.list details:not(.cat-net),#c-spd:checked~.list details:not(.cat-spd),#c-wa:checked~.list details:not(.cat-wa),#c-sec:checked~.list details:not(.cat-sec){display:none}
 .list{display:flex;flex-direction:column;gap:.82rem}
-details.gc{background:var(--cb);backdrop-filter:blur(10px);border:1px solid var(--br);border-radius:15px;overflow:hidden}
+details.gc{background:var(--cb);border:1px solid var(--br);border-radius:15px;overflow:hidden;contain:layout paint}
 details.gc[open]{border-color:var(--a)}
 summary{list-style:none;padding:1rem 1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.7rem}
 summary::-webkit-details-marker{display:none}
@@ -61,6 +61,8 @@ code{background:rgba(56,189,248,.16);color:var(--a);padding:.08rem .35rem;border
 .help p{color:var(--m);font-size:.88rem;margin-bottom:.8rem}
 .cta{display:inline-block;padding:.62rem 1.3rem;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bt);text-decoration:none;font-weight:700;font-size:.88rem}
 footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.86rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.ar{transition:none}}
 </style>
 </head>
 <body>
@@ -81,7 +83,7 @@ footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.86re
 
 <div class="wrap">
   <form class="sform" onsubmit="runSearch(event)">
-    <input type="text" id="searchInput" class="sbox" oninput="runSearch()" placeholder="Search guides (youtube, 1080p, 5g, storage, battery, upi, ads)..." />
+    <input type="text" id="searchInput" class="sbox" oninput="debouncedSearch()" placeholder="Search guides (youtube, 1080p, 5g, storage, battery, upi, ads)..." />
     <button type="button" id="clearBtn" class="cbtn" onclick="clearSearch()">&times;</button>
     <button type="submit" class="sbtn">Search</button>
   </form>
@@ -242,4 +244,117 @@ footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--f);font-size:.86re
             <li><strong>15% Free Space Rule:</strong> Internal storage hamesha kam se kam <strong>10–15% khali</strong> rakhein, warna Android system hang hone lagta hai.</li>
             <li><strong>Unused Heavy Apps Hatayein:</strong> Battery &amp; RAM khane wale unused games/cleaner apps uninstall karein (RAM booster apps install na karein).</li>
             <li><strong>0.5x Animation Trick (Pro):</strong> Developer Options &rarr; Window, Transition aur Animator scale ko <code>1x</code> se <code>0.5x</code> karein — phone 2x fast feel hoga.</li>
-            <li><strong>
+            <li><strong>Weekly Restart:</strong> Hafte me 1 baar phone restart zaroor karein taaki stuck background processes clear hon.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-spd">
+      <summary><div class="sl"><span class="ic">🔋</span><div><span class="st">9. Fast Battery Drain &amp; Overnight Drop Fix</span><span class="ss">5G drain, Always-On Display, Restricted background</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Battery Backup 30–40% Badhayein</h3>
+          <ol>
+            <li><strong>Battery Usage Check:</strong> Settings &rarr; Battery &rarr; <strong>Battery usage</strong> dekhein; jo faltu app top par ho uski background battery ko <strong>Restricted</strong> karein.</li>
+            <li><strong>Display &amp; Refresh Rate:</strong> Screen brightness Auto rakhein, AMOLED phone me <strong>Dark Mode</strong> ON karein, aur zaroorat na ho to 120Hz ke bajaye <strong>60Hz / Standard</strong> use karein.</li>
+            <li><strong>Healthy Charging (20%–85%):</strong> Battery ko baar-baar 0% par na girayein aur raat bhar 100% par lagakar na chhodein; settings me <strong>Protect Battery (80–85% limit)</strong> ON karein.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-spd">
+      <summary><div class="sl"><span class="ic">🌡️</span><div><span class="st">10. Phone Overheating (Garam Hona) Fix</span><span class="ss">Charging heat, camera/gaming heat &amp; safety</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Heating Control Karein Safely</h3>
+          <ol>
+            <li><strong>Fast Charging ke Waqt:</strong> Mota back cover nikal kar charge karein aur charging par heavy gaming ya video call na karein.</li>
+            <li><strong>Direct Sunlight / Bed:</strong> Dhoop me ya takiye/bistar ke neeche phone rakh kar charge na karein.</li>
+            <li><strong>Background GPS/5G:</strong> Agar bina use kiye phone garam ho raha hai, to Location/Hotspot band karein aur 2 minute phone ko <strong>Power Off</strong> karke thanda hone dein (kabhi fridge me na rakhein!).</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-sec">
+      <summary><div class="sl"><span class="ic">🚫</span><div><span class="st">11. Phone Ads &amp; Browser Pop-ups Block (Bina App ke)</span><span class="ss">Private DNS trick &amp; Chrome notification spam block</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Official Private DNS Ad-Block</h3>
+          <ol>
+            <li>Phone Settings &rarr; Network &amp; internet (ya Connection &amp; sharing) &rarr; <strong>Private DNS</strong> kholein.</li>
+            <li><strong>Private DNS provider hostname</strong> chunein aur type karein: <code>dns.adguard-dns.com</code> &rarr; Save karein (agar koi website na khule to <code>dns.google</code> ya Automatic par wapas kar dein).</li>
+            <li><strong>Chrome Pop-up Spam Fix:</strong> Chrome Settings &rarr; <strong>Site settings &rarr; Notifications</strong> me anjaan websites ko <strong>Block / Remove</strong> karein.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-sec">
+      <summary><div class="sl"><span class="ic">💸</span><div><span class="st">12. UPI Payment Pending / Failed Money Recovery</span><span class="ss">Bank auto-refund rules &amp; official NPCI complaint</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Paise Kat Gaye par Receiver ko Nahi Mile?</h3>
+          <ol>
+            <li><strong>Wait &amp; Check:</strong> Failed ya Pending UPI payment aksar <strong>24 se 48 ghante (ya max 3–5 working days)</strong> me bank me auto-refund ho jati hai; dubara turant payment karne se pehle status check karein.</li>
+            <li><strong>App Support Ticket:</strong> GPay / PhonePe / Paytm me transaction kholkar <strong>Raise Dispute / Have an issue</strong> par tap karein aur <strong>UTR / UPI Ref No.</strong> save rakhein.</li>
+            <li><strong>Official NPCI Portal:</strong> Agar 5 din me refund na aaye to <a class="lnk" href="https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism" target="_blank" rel="noopener">NPCI UPI Dispute Portal</a> ya apne bank ke customer care me UTR number ke saath complaint darj karein.</li>
+          </ol>
+          <div class="tip"><strong>Scam Alert:</strong> Kabhi bhi refund lene ke liye kisi anjaan link par click na karein aur na hi apna <strong>UPI PIN</strong> dalein — refund apne aap aata hai!</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="gc cat-sec">
+      <summary><div class="sl"><span class="ic">📱</span><div><span class="st">13. Lost or Stolen Phone Block &amp; Track (Official Govt)</span><span class="ss">Find My Device, IMEI block (CEIR) &amp; SIM lock</span></div></div><span class="ar">&#9662;</span></summary>
+      <div class="gb">
+        <div class="sb">
+          <h3>Phone Chori/Kho Jane par Turant Karein</h3>
+          <ol>
+            <li><strong>Track / Ring / Erase:</strong> Turant <a class="lnk" href="https://www.google.com/android/find/" target="_blank" rel="noopener">Google Find My Device</a> par apni Gmail se login karke phone ki last location dekhein ya data erase karein.</li>
+            <li><strong>SIM &amp; Bank Block:</strong> Sabse pehle apne telecom operator ko call karke SIM band karwayein taaki UPI/OTP misuse na ho.</li>
+            <li><strong>IMEI Block (Govt Portal):</strong> Police e-FIR / complaint ke baad <a class="lnk" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">Sanchar Saathi (CEIR)</a> par jaakar phone ka IMEI block karein.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    <div style="margin-top:.5rem;background:linear-gradient(155deg,#334155 0%,#0f172a 48%,#1e293b 52%,#0b1224 100%);border:1px solid rgba(56,189,248,.5);border-radius:16px;padding:1rem;box-shadow:0 6px 0 #020617,inset 0 1px 0 rgba(255,255,255,.28)">
+      <div style="margin-bottom:.7rem"><strong style="color:#38bdf8;display:block;font-size:.98rem">📱 Redmi / HyperOS Settings Hub (4 Pages)</strong><span style="color:var(--m);font-size:.82rem">Complete categorized settings — Network, Display/Sound, Battery/Security &amp; Hidden Pro Options.</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.45rem">
+        <a href="redmi-hub.html" style="padding:.46rem .88rem;border-radius:999px;background:linear-gradient(180deg,#7dd3fc 0%,#0ea5e9 48%,#0369a1 52%,#0284c7 100%);color:#fff;text-decoration:none;font-weight:800;font-size:.8rem;box-shadow:0 3px 0 #0c4a6e">Page 1: Network</a>
+        <a href="redmi-page2.html" style="padding:.46rem .88rem;border-radius:999px;background:linear-gradient(180deg,#475569,#1e293b);color:#f8fafc;border:1px solid rgba(203,213,225,.4);text-decoration:none;font-weight:700;font-size:.8rem;box-shadow:0 3px 0 #020617">Page 2: Display &amp; Sound</a>
+        <a href="redmi-page3.html" style="padding:.46rem .88rem;border-radius:999px;background:linear-gradient(180deg,#475569,#1e293b);color:#f8fafc;border:1px solid rgba(203,213,225,.4);text-decoration:none;font-weight:700;font-size:.8rem;box-shadow:0 3px 0 #020617">Page 3: Battery &amp; Security</a>
+        <a href="redmi-page4.html" style="padding:.46rem .88rem;border-radius:999px;background:linear-gradient(180deg,#475569,#1e293b);color:#f8fafc;border:1px solid rgba(203,213,225,.4);text-decoration:none;font-weight:700;font-size:.8rem;box-shadow:0 3px 0 #020617">Page 4: Pro &amp; Hidden</a>
+      </div>
+    </div>
+
+    <div style="margin-top:.5rem;background:var(--cb);border:1px solid rgba(34,197,94,.45);border-radius:14px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">
+      <div><strong style="color:#4ade80;display:block;font-size:.95rem">WhatsApp Guides Moved!</strong><span style="color:var(--m);font-size:.82rem">Saare WhatsApp guides ab dedicated hub mein shift ho gaye hain.</span></div>
+      <a href="whatsapp-hub.html" style="padding:.5rem 1rem;border-radius:999px;background:#22c55e;color:#020617;text-decoration:none;font-weight:800;font-size:.82rem;white-space:nowrap">Open WhatsApp Hub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="help">
+    <h3>Need More or Advanced Help?</h3>
+    <p>Agar aapki problem abhi bhi solve nahi hui, to pehle hamare AI assistant se madad lein — ya agar aapko advanced technical help chahiye, to website creator se seedha email par sampark karein.</p>
+    <a class="cta" href="mailto:backbencher112x@gmail.com?subject=Advanced%20Help%20-%20NexaSoft%20Works">Message Website Creator (Email)</a>
+  </div>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+try{var m=localStorage.getItem("nexa_theme")||"dark",d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",m==="system"?(d?"dark":"light"):m)}catch(e){}
+var _st=0;function debouncedSearch(){clearTimeout(_st);_st=setTimeout(runSearch,120)}
+function runSearch(e){if(e&&e.preventDefault)e.preventDefault();var s=document.getElementById("searchInput"),cb=document.getElementById("clearBtn"),st=document.getElementById("searchStatus"),ar=document.getElementById("c-all"),cs=document.querySelectorAll("details.gc"),q=(s.value||"").toLowerCase().trim(),f=0;if(q&&ar)ar.checked=true;if(cb)cb.style.display=q?"inline-block":"none";for(var i=0;i<cs.length;i++){var ok=!q||cs[i].textContent.toLowerCase().indexOf(q)!==-1;cs[i].style.display=ok?"":"none";if(ok)f++}if(st)st.textContent=!q?"":(f>0?'Found '+f+' guide(s) for "'+s.value.trim()+'"':'No guides found for "'+s.value.trim()+'"')}
+function clearSearch(){document.getElementById("searchInput").value="";runSearch()}
+function resetTab(){document.getElementById("searchInput").value="";document.getElementById("clearBtn").style.display="none";document.getElementById("searchStatus").textContent="";var cs=document.querySelectorAll("details.gc");for(var i=0;i<cs.length;i++)cs[i].style.display=""}
+function googleTranslateElementInit(){try{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi,bn,te,mr,ta,gu,ur,kn,or,ml,pa,as,mai,sa,gom,doi,ne,sd,mni-Mtei,bho",autoDisplay:false},"google_translate_element")}catch(e){}}
+try{var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,cv=document.getElementById("starfield");if(cv&&cv.getContext&&!rm){var cx=cv.getContext("2d"),ss=[],isMob=window.innerWidth<=768,last=0,raf=0;function rs(){isMob=window.innerWidth<=768;var cnt=isMob?26:58;cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<cnt;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.4,a:Math.random(),sp:Math.random()*.014+.005,vy:Math.random()*.1+.03})}function an(t){if(document.hidden){raf=0;return}raf=requestAnimationFrame(an);if(isMob&&t-last<33)return;last=t;cx.clearRect(0,0,cv.width,cv.height);var l=document.documentElement.getAttribute("data-theme")==="light",rgb=l?"56,130,246":"255,255,255";for(var i=0;i<ss.length;i++){var p=ss[i];p.a+=p.sp;if(p.a>1||p.a<.2)p.sp*=-1;p.y-=p.vy;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}cx.fillStyle="rgba("+rgb+","+(l?p.a*.5:p.a)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}document.addEventListener("visibilitychange",function(){if(!document.hidden&&!raf)raf=requestAnimationFrame(an)});window.addEventListener("resize",rs,{passive:true});rs();raf=requestAnimationFrame(an)}}catch(e){}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
