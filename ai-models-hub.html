@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Models &amp; Limits Guide 2026 | NexaSoft Works</title>
+<meta name="description" content="Complete beginner-friendly guide to Gemini, ChatGPT, Claude, Grok, Perplexity and DeepSeek models — Free vs Paid plans, context windows and usage limits (Dec 2026)." />
+<style>
+:root{--bg:#020617;--t:#f8fafc;--m:#cbd5e1;--f:#94a3b8;--a:#38bdf8;--a2:#818cf8;--ok:#34d399;--warn:#fbbf24;--p:#c084fc;--ov:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(4,18,42,.38));--fb:radial-gradient(circle at 50% 105%,#1d4ed8 0%,#581c87 28%,#07142b 60%,#000 100%);--fl:none;--op:1}
+html[data-theme="light"]{--bg:#eef6ff;--t:#0f172a;--m:#334155;--f:#475569;--a:#0284c7;--a2:#4f46e5;--ok:#059669;--warn:#b45309;--p:#9333ea;--ov:linear-gradient(160deg,rgba(224,242,254,.84),rgba(237,233,254,.8));--fb:linear-gradient(160deg,#dbeafe 0%,#ede9fe 52%,#f8fafc 100%);--fl:invert(.92) hue-rotate(180deg) saturate(1.25) brightness(1.1);--op:.45}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+html,body{overflow-x:hidden;width:100%}
+body{color:var(--t);line-height:1.55;min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+.live-bg{position:fixed;inset:-5%;z-index:-2;background-image:var(--ov),url('bg.jpg'),var(--fb);background-size:cover;background-position:center;filter:var(--fl);opacity:var(--op);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1.04) translate(1.5%,1%)}}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top{max-width:1040px;margin:0 auto;padding:1rem 1.1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.nav-r{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.52rem 1.05rem;border-radius:999px;background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 48%,#475569 52%,#64748b 100%);border:1px solid #f8fafc;color:#020617;text-decoration:none;font-size:.86rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #0f172a,0 8px 16px rgba(0,0,0,.45),inset 0 1px 0 #fff;transition:transform .12s ease,box-shadow .12s ease}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 #0f172a,0 3px 8px rgba(0,0,0,.4)}
+html[data-theme="light"] .pill{background:linear-gradient(180deg,#fff 0%,#e2e8f0 48%,#cbd5e1 52%,#e2e8f0 100%);border-color:#94a3b8;color:#0f172a;box-shadow:0 4px 0 #64748b,0 6px 12px rgba(15,23,42,.18),inset 0 1px 0 #fff}
+.metal-box{background:linear-gradient(155deg,#334155 0%,#0f172a 48%,#1e293b 52%,#0b1224 100%);border:1px solid rgba(203,213,225,.38);border-radius:18px;box-shadow:0 7px 0 #020617,0 14px 24px rgba(0,0,0,.52),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.45);contain:layout paint}
+html[data-theme="light"] .metal-box{background:linear-gradient(155deg,#ffffff 0%,#e2e8f0 48%,#f1f5f9 52%,#cbd5e1 100%);border-color:#94a3b8;box-shadow:0 7px 0 #64748b,0 12px 20px rgba(15,23,42,.18),inset 0 2px 0 #fff,inset 0 -2px 0 rgba(100,116,139,.25)}
+.wrap{max-width:1040px;margin:0 auto;padding:.9rem 1.1rem 2.6rem}
+.hero{padding:1.45rem 1.25rem;text-align:center;margin-bottom:1.15rem}
+.h-badge{display:inline-block;padding:.28rem .8rem;border-radius:999px;font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--a);background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(56,189,248,.5);box-shadow:0 2px 0 #020617,inset 0 1px 0 rgba(255,255,255,.22);margin-bottom:.65rem}
+html[data-theme="light"] .h-badge{background:rgba(241,245,249,.95)}
+.hero h1{font-size:clamp(1.45rem,4vw,2rem);color:var(--a);margin-bottom:.4rem;line-height:1.2}
+.hero p{color:var(--m);font-size:.93rem;max-width:690px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:1.1rem}
+.stat{background:rgba(2,6,23,.52);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:.62rem .4rem;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+html[data-theme="light"] .stat{background:rgba(255,255,255,.78);border-color:#94a3b8;box-shadow:inset 0 1px 3px rgba(15,23,42,.12)}
+.stat strong{display:block;font-size:1.08rem;color:var(--a)}
+.stat span{font-size:.73rem;color:var(--m)}
+.sec{font-size:1.02rem;font-weight:800;color:var(--t);margin:1.25rem .1rem .65rem}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.85rem;margin-bottom:1.15rem}
+.tip{padding:.95rem 1rem}
+.tip>strong{display:block;font-size:.9rem;color:var(--a);margin-bottom:.25rem}
+.tip p{font-size:.82rem;color:var(--m)}
+.tbl-wrap{padding:.85rem;margin-bottom:1.15rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:590px;font-size:.83rem}
+th,td{padding:.6rem .65rem;text-align:left;border-bottom:1px solid rgba(148,163,184,.22);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--a)}
+tr:last-child td{border-bottom:none}
+.ctrl{padding:.95rem;margin-bottom:1.15rem;display:flex;flex-direction:column;gap:.75rem}
+.s-in{width:100%;padding:.72rem .95rem;border-radius:12px;font-size:.93rem;color:var(--t);background:rgba(2,6,23,.68);border:1px solid rgba(148,163,184,.42);outline:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+html[data-theme="light"] .s-in{background:#fff;border-color:#94a3b8;color:#0f172a;box-shadow:inset 0 2px 4px rgba(15,23,42,.1)}
+.s-in:focus{border-color:var(--a)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tab{padding:.42rem .92rem;border-radius:999px;font-size:.79rem;font-weight:800;cursor:pointer;color:var(--m);background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);border:1px solid rgba(148,163,184,.38);box-shadow:0 3px 0 #020617,inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="light"] .tab{background:linear-gradient(180deg,#fff 0%,#e2e8f0 100%);border-color:#94a3b8;color:#334155;box-shadow:0 3px 0 #64748b,inset 0 1px 0 #fff}
+.tab.active{background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 48%,#475569 52%,#64748b 100%);border-color:#f8fafc;color:#020617;box-shadow:0 3px 0 #0f172a,inset 0 1px 0 #fff}
+html[data-theme="light"] .tab.active{background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);border-color:#0369a1;color:#fff;box-shadow:0 3px 0 #0c4a6e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.75rem;padding:1.2rem 1.15rem;border-top:3px solid var(--acc,var(--a));transition:transform .14s ease,border-color .18s ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px)}}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.card h2{font-size:1.14rem;line-height:1.2;color:var(--t)}
+.c-sub{font-size:.79rem;color:var(--m);margin-top:.15rem}
+.c-tag{font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.26rem .68rem;border-radius:999px;border:1px solid rgba(56,189,248,.5);color:var(--a);background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);box-shadow:0 2px 0 #020617,inset 0 1px 0 rgba(255,255,255,.22);white-space:nowrap}
+html[data-theme="light"] .c-tag{background:rgba(241,245,249,.95)}
+.c-tag.ok{color:var(--ok);border-color:rgba(52,211,153,.55)}
+.c-tag.warn{color:var(--warn);border-color:rgba(251,191,36,.55)}
+.best{font-size:.82rem;color:var(--t);background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.28);border-radius:10px;padding:.55rem .7rem}
+html[data-theme="light"] .best{background:rgba(255,255,255,.78);border-color:#94a3b8}
+.models{display:flex;flex-direction:column;gap:.45rem}
+.m-row{background:rgba(2,6,23,.42);border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:.52rem .68rem}
+html[data-theme="light"] .m-row{background:rgba(255,255,255,.72);border-color:#cbd5e1}
+.m-hd{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.m-nm{font-size:.86rem;font-weight:800;color:var(--t)}
+.m-ds{font-size:.78rem;color:var(--m);margin-top:.12rem}
+.mini{font-size:.66rem;font-weight:800;padding:.15rem .48rem;border-radius:6px;border:1px solid rgba(129,140,248,.45);color:var(--a2);background:rgba(15,23,42,.7)}
+.mini.ok{color:var(--ok);border-color:rgba(52,211,153,.45)}
+.mini.warn{color:var(--warn);border-color:rgba(251,191,36,.45)}
+html[data-theme="light"] .mini{background:#f1f5f9}
+details.lim{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.32);border-radius:11px;overflow:hidden;contain:layout paint}
+html[data-theme="light"] details.lim{background:rgba(255,255,255,.82);border-color:#94a3b8}
+details.lim summary{list-style:none;cursor:pointer;padding:.62rem .75rem;font-size:.83rem;font-weight:800;color:var(--a);display:flex;align-items:center;justify-content:space-between}
+details.lim summary::-webkit-details-marker{display:none}
+details.lim summary::after{content:"+";font-size:1.05rem}
+details.lim[open] summary::after{content:"\2212"}
+.l-body{padding:0 .75rem .78rem;font-size:.8rem;display:flex;flex-direction:column;gap:.42rem;color:var(--m)}
+.l-body strong{color:var(--t)}
+.catch{font-size:.77rem;color:var(--t);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);border-radius:8px;padding:.45rem .6rem;margin-top:.12rem}
+.empty{display:none;text-align:center;padding:1.6rem 1rem;color:var(--m)}
+.note{margin-top:1.15rem;padding:.85rem 1rem;font-size:.79rem;color:var(--m);text-align:center}
+footer{text-align:center;padding:1.5rem 1rem 2.2rem;color:var(--f);font-size:.86rem}
+@media(max-width:768px){.live-bg{animation:none;inset:0}.grid{grid-template-columns:1fr}.stats{gap:.45rem}}
+@media(prefers-reduced-motion:reduce){.live-bg{animation:none}.card,.pill{transition:none}}
+</style>
+</head>
+<body>
+<div class="live-bg"></div>
+<canvas id="starfield"></canvas>
+
+<div class="top">
+  <a href="index.html" class="pill">&larr; Home</a>
+  <div class="nav-r">
+    <a href="apps-hub.html" class="pill">Apps Hub</a>
+    <button type="button" class="pill" id="themeBtn">&#9728; Theme</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="metal-box hero">
+    <span class="h-badge">Updated Dec 2026 &bull; Easy Guide</span>
+    <h1>AI Models &amp; Limits Guide</h1>
+    <p>Kaunse AI ke paas kitne models hain, wo kya kar sakte hain, Free me kya milta hai aur Paid plan ki exact limit kya hai — Gemini, ChatGPT, Claude, Grok, Perplexity &amp; DeepSeek simple Hinglish me.</p>
+    <div class="stats">
+      <div class="stat"><strong>6 AIs</strong><span>Top Platforms</span></div>
+      <div class="stat"><strong>18+</strong><span>Main Models</span></div>
+      <div class="stat"><strong>Free &amp; Paid</strong><span>Real Limits</span></div>
+    </div>
+  </section>
+
+  <h2 class="sec">Pehle Ye 3 Words Samjho (Beginners Ke Liye)</h2>
+  <section class="tips">
+    <div class="metal-box tip">
+      <strong>Context Window</strong>
+      <p>AI ek baar me kitna lamba text/PDF padh sakta hai. <strong>32K</strong> &#8776; ~48 pages, <strong>1M tokens</strong> &#8776; ~1,500 pages.</p>
+    </div>
+    <div class="metal-box tip">
+      <strong>5-Hour / Weekly Limit</strong>
+      <p>Fixed message count ki jagah ab rolling <strong>usage pool</strong> milta hai. Bade files aur heavy models jaldi quota use karte hain.</p>
+    </div>
+    <div class="metal-box tip">
+      <strong>Auto Routing</strong>
+      <p>Free plan me AI khud fast ya smart model choose karta hai. Paid plans me aap manual model select kar sakte ho.</p>
+    </div>
+  </section>
+
+  <h2 class="sec">Ek Nazar Me Sabhi 6 AIs Ka Comparison</h2>
+  <div class="metal-box tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>AI Platform</th>
+          <th>Free Plan</th>
+          <th>Paid Base</th>
+          <th>Limit Reset Style</th>
+          <th>Video Gen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Google Gemini</strong></td><td>32K ctx, Auto route</td><td>Plus $4.99–$7.99 / Pro $19.99</td><td>5-Hour + Weekly</td><td>Paid only (Plus+)</td></tr>
+        <tr><td><strong>OpenAI ChatGPT</strong></td><td>Unlimited text + tool caps</td><td>Go / Plus / Pro</td><td>Safeguards + Rolling</td><td>Paid tiers</td></tr>
+        <tr><td><strong>Anthropic Claude</strong></td><td>Up to 1M ctx, limited</td><td>Pro $20 ($17/mo yr)</td><td>5-Hour + Weekly</td><td>No</td></tr>
+        <tr><td><strong>xAI Grok</strong></td><td>Limited Chat &amp; Imagine</td><td>Plus $8 / Premium $30</td><td>Single Weekly Pool</td><td>Premium+ ($30)</td></tr>
+        <tr><td><strong>Perplexity AI</strong></td><td>Basic unlimited, ltd Pro</td><td>Pro $17/mo (yearly)</td><td>Daily / Weekly / Monthly</td><td>Paid (Pro+)</td></tr>
+        <tr><td><strong>DeepSeek</strong></td><td>Daily cap (Nov 2026 se)</td><td>API pay-per-token</td><td>Daily Reset</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="metal-box ctrl">
+    <input type="search" id="searchInput" class="s-in" placeholder="Search AI ya model name (Helium, Opus, Luna, Coding, Video)..." aria-label="Search AI models" />
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-filter="all">All (6)</button>
+      <button type="button" class="tab" data-filter="free">Free Available</button>
+      <button type="button" class="tab" data-filter="coding">Coding</button>
+      <button type="button" class="tab" data-filter="research">Research</button>
+      <button type="button" class="tab" data-filter="media">Image / Video</button>
+    </div>
+  </div>
+
+  <div class="grid" id="cardsGrid">
+    <article class="metal-box card" style="--acc:#38bdf8" data-tags="all free coding research media" data-search="google gemini helium neon deeper analysis argon carbon nano banana veo lyria flow credits">
+      <div class="c-top">
+        <div><h2>Google Gemini</h2><div class="c-sub">4 Main Models &bull; Fast + Deep Analysis</div></div>
+        <span class="c-tag ok">Free + Paid</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Daily help, PDFs, Deep Research, image/music aur Ultra pe heavy coding.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Gemini Helium</span><span class="mini ok">Free (Auto) / Plus+</span></div><div class="m-ds">Fast everyday chat aur agentic tasks (Hydrogen ki jagah Dec 2026 update).</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Gemini Neon (Deeper Analysis)</span><span class="mini">Pro / Ultra</span></div><div class="m-ds">Deep analysis, tough questions aur complex multi-step workflows.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Gemini Argon</span><span class="mini warn">Pro / Ultra</span></div><div class="m-ds">Complex tasks ke liye (API Dec 15, 2026 se Carbon pe route ho rahi hai).</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Gemini Carbon</span><span class="mini">Ultra Only</span></div><div class="m-ds">Sabse powerful model — heavy coding aur long hard problems ke liye.</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free ($0/mo):</strong> 5-hour + weekly compute limit, Auto routing, <strong>32K context</strong> (~48–50 pages), ~5 Deep Research/mo, 100 images/day (Nano Banana 3), 30s music (Lyria 3), 20 Audio Overviews/day, 15 GB storage.</p>
+          <p><strong>AI Plus ($4.99–$7.99/mo):</strong> 2&#215; Free limits, <strong>128K context</strong>, manual Helium, Veo 3.1 video gen, 200 Flow Credits, 3-min Lyria 3 Pro, 200–400 GB storage.</p>
+          <p><strong>AI Pro ($19.99/mo):</strong> 4&#215; Free limits, <strong>1M context</strong> (~1,500 pages), Neon/Argon, 20 Deep Research/day, 1,000 images/day, 1,000 Flow Credits, Workspace apps, 5–10 TB storage.</p>
+          <p><strong>AI Ultra ($99.99–$250/mo):</strong> 5&#215;–20&#215; Pro limits, Carbon model, 200 visual Deep Research/day, 10,000–25,000 Flow Credits, 20+ TB storage.</p>
+          <div class="catch"><strong>Catch:</strong> Free plan me manual Helium choice aur video generation nahi milta.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="metal-box card" style="--acc:#34d399" data-tags="all free coding research media" data-search="openai chatgpt gpt 5.6 luna 6.2 sol 6.1 terra 6.3 astra codex custom gpt">
+      <div class="c-top">
+        <div><h2>OpenAI ChatGPT</h2><div class="c-sub">4 Main Models &bull; Chat + Work + Codex</div></div>
+        <span class="c-tag ok">Free + Paid</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Everyday writing, coding (Sol/Astra), aur screen/computer-use tasks.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">GPT-5.6 Luna</span><span class="mini ok">Free &amp; Go</span></div><div class="m-ds">Default everyday chat model with Think / Think harder mode.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">GPT-6.2 Sol</span><span class="mini">Plus+</span></div><div class="m-ds">Fast, smart model for work, writing, coding aur multi-step tasks.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">GPT-6.1 Terra</span><span class="mini warn">Plus+ Work/Codex</span></div><div class="m-ds">Images/screen samajhne aur computer operate karne ke liye.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">GPT-6.3 Astra</span><span class="mini">Plus+ / Pro Chat</span></div><div class="m-ds">Flagship model — hardest coding aur template-to-deck projects.</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free ($0/mo):</strong> GPT-5.6 Luna pe unlimited everyday text (abuse safeguards ke saath), separate image/file tool caps, aur <strong>512 MB Library storage</strong>. Kuch countries me ads aa sakte hain.</p>
+          <p><strong>Go Plan:</strong> Entry paid tier, zyada limits Luna ke saath.</p>
+          <p><strong>Plus / Pro:</strong> Regular chat me Sol milta hai; Terra aur Astra Work &amp; Codex me Plus+ pe aate hain. Regular chat me GPT-6 Astra Pro / Business / Enterprise pe milta hai.</p>
+          <div class="catch"><strong>Important:</strong> Personal accounts (Free/Go/Plus/Pro) pe <strong>Dec 11, 2026</strong> se naye custom GPTs banana band ho chuka hai.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="metal-box card" style="--acc:#c084fc" data-tags="all free coding research" data-search="anthropic claude haiku 5.5 sonnet 5.6 opus 5.6 fable 5.2 claude code artifacts">
+      <div class="c-top">
+        <div><h2>Anthropic Claude</h2><div class="c-sub">4 Main Models &bull; Writing &amp; Coding Pro</div></div>
+        <span class="c-tag ok">Free + Paid</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Clean coding, long documents, writing aur Artifacts / Claude Code.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Claude Haiku 5.5</span><span class="mini ok">All Plans (Free)</span></div><div class="m-ds">Sabse fast, lightweight routing, extraction aur quick replies.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Claude Sonnet 5.6</span><span class="mini ok">Free Default</span></div><div class="m-ds">Everyday balance — speed + smartness, chat, writing aur coding.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Claude Opus 5.6</span><span class="mini">Pro+</span></div><div class="m-ds">Long-running agentic coding, deep research aur knowledge work.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Claude Fable 5.2</span><span class="mini warn">Credits / Max+</span></div><div class="m-ds">Hardest long-horizon reasoning aur frontier coding projects.</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free ($0/mo):</strong> 5-hour + weekly limited usage, web search, Artifacts, 5 Projects, file creation, up to <strong>1M context</strong> (model pe depend). Claude Code aur Fable nahi milte.</p>
+          <p><strong>Pro ($20/mo, $17/mo yearly):</strong> 1&#215; baseline limit (5-hr + weekly), Opus 5.6, <strong>Claude Code</strong>, Research, scheduled tasks. Fable usage credits se.</p>
+          <p><strong>Max ($100/mo):</strong> 5&#215; Pro usage (5-hr &amp; weekly), Fable included (50% weekly cap tak), <strong>$100/mo API credits</strong>.</p>
+          <p><strong>Ultra ($200/mo):</strong> Verified accounts pe <strong>no 5-hour cap</strong>, 10&#215; Pro weekly limit, <strong>$200/mo API credits</strong>.</p>
+          <div class="catch"><strong>Tip:</strong> Lambi chat aur bade files quota jaldi khate hain — naya topic aaye to new chat kholo.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="metal-box card" style="--acc:#f59e0b" data-tags="all free coding media" data-search="xai grok 4.7 4.6 4.3 build 0.1 imagine voice grok bot video">
+      <div class="c-top">
+        <div><h2>xAI Grok</h2><div class="c-sub">Flagship + Build Lineup &bull; X Live Search</div></div>
+        <span class="c-tag warn">Weekly Pool</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Real-time X/web news, image/video (Imagine) aur Grok Build coding.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Grok 4.7</span><span class="mini">Current Flagship</span></div><div class="m-ds">Reasoning, vision, coding, web/X search (500K token context).</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Grok 4.6 / 4.3</span><span class="mini">Legacy / 1M Ctx</span></div><div class="m-ds">Stable older models; Grok 4.3 me 1M context window milta hai.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Grok Build 0.1</span><span class="mini ok">Coding Agent</span></div><div class="m-ds">Fast, low-cost coding agent model (256K token context).</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free ($0/mo):</strong> Limited Chat, Imagine, Voice aur Grok Build (no video, no Grok Bot; exact message count published nahi hai).</p>
+          <p><strong>Plus ($8/mo):</strong> 1&#215; base <strong>single weekly pool</strong> (Chat + Imagine + Voice + Grok Build share karte hain) + API access (alag billing). No video.</p>
+          <p><strong>Premium ($30/mo):</strong> 4&#215; Plus pool, <strong>Video Gen ON</strong> (720p cap khatam hone pe 480p fallback), Grok Bot, cloud automations.</p>
+          <p><strong>Super ($100) / Ultra ($200):</strong> 15&#215; aur 50&#215; Plus pool + priority speed. File upload: 150 MB max (Web ~100, Android 20 files/msg).</p>
+          <div class="catch"><strong>Fallback:</strong> Weekly pool khatam hone pe hard stop nahi lagta — Free tier limits pe Chat/Voice chalti rehti hai.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="metal-box card" style="--acc:#818cf8" data-tags="all free research media" data-search="perplexity ai search citations multi model chatgpt gemini claude nemotron model council comet">
+      <div class="c-top">
+        <div><h2>Perplexity AI</h2><div class="c-sub">Multi-Model Orchestrator &bull; Live Citations</div></div>
+        <span class="c-tag ok">Free + Paid</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Fast fact-check, source links ke saath study aur Deep Research.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Auto Model Engine</span><span class="mini ok">Free &amp; Paid</span></div><div class="m-ds">Apna model nahi banata — har sawal ke liye best model khud chunta hai.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">ChatGPT + Gemini + Claude + Nemotron</span><span class="mini">Pro / Max Picker</span></div><div class="m-ds">Pro+ me aap khud select kar sakte ho ki kaunse AI se answer chahiye.</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">Model Council &amp; Computer</span><span class="mini warn">Pro / Max</span></div><div class="m-ds">Multi-model verification, file/app creation aur Brain project memory.</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free ($0/mo):</strong> Lagbhag unlimited basic searches (inline citations ke saath), bohot limited Pro Searches, basic file uploads. Manual model choice aur image gen nahi.</p>
+          <p><strong>Pro ($17/mo yearly):</strong> Extended Pro Searches, Deep Research, manual model picker, image/video gen, limited Create files &amp; apps (30 days), Computer + <strong>$40 bonus credits</strong>.</p>
+          <p><strong>Max ($167/mo yearly):</strong> Highest limits, <strong>10,000 monthly credits</strong> + $350 bonus credits, Model Council aur max video/research.</p>
+          <div class="catch"><strong>Note:</strong> Enterprise Pro me 400 Pro Searches/week &amp; 50 Research/mo; Enterprise Max me 4,000/week &amp; 500/mo reference ke liye.</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="metal-box card" style="--acc:#22d3ee" data-tags="all free coding" data-search="deepseek v4.1 flash v4 pro thinking mode free daily cap api">
+      <div class="c-top">
+        <div><h2>DeepSeek</h2><div class="c-sub">2 Main Models &bull; 1M Context + Cheap API</div></div>
+        <span class="c-tag warn">Daily Cap</span>
+      </div>
+      <div class="best"><strong>Kiske liye best:</strong> Logic, math, everyday coding aur developers ke liye low-cost API.</div>
+      <div class="models">
+        <div class="m-row"><div class="m-hd"><span class="m-nm">DeepSeek-V4.1-Flash</span><span class="mini ok">Free (Capped) / API</span></div><div class="m-ds">Super fast chat with thinking &amp; non-thinking switch (1M context).</div></div>
+        <div class="m-row"><div class="m-hd"><span class="m-nm">DeepSeek-V4-Pro</span><span class="mini">Free (Capped) / API</span></div><div class="m-ds">Stronger reasoning aur complex coding tasks (1M context).</div></div>
+      </div>
+      <details class="lim">
+        <summary>Free vs Paid &amp; Exact Limits Dekho</summary>
+        <div class="l-body">
+          <p><strong>Free Web/App:</strong> Abhi bhi free hai, par <strong>Nov 15–16, 2026</strong> se compute shortage ki wajah se <strong>daily usage cap</strong> lag gaya hai. Exact message count publicly disclosed nahi hai; reset timer app me dikhta hai.</p>
+          <p><strong>User-Reported Caps:</strong> Single prompt lagbhag <strong>~40,000 characters</strong> tak, aur lambe idle chats <strong>7 din</strong> (kuch ke liye 72 hrs) baad resume nahi hote.</p>
+          <p><strong>Paid API (Pay-per-token):</strong> No consumer monthly plan — direct token billing with peak (01:00–04:00 &amp; 06:00–10:00 UTC Mon–Fri) vs cheaper off-peak hours.</p>
+          <div class="catch"><strong>Tip:</strong> Bade code ya notes ko 40K chars se chhote chunks me bhejo aur important chats save kar lo.</div>
+        </div>
+      </details>
+    </article>
+  </div>
+
+  <div class="metal-box empty" id="emptyState">Koi matching AI ya model nahi mila. Dusra keyword try karo (jaise <strong>Helium</strong>, <strong>Claude</strong>, ya <strong>Video</strong>).</div>
+
+  <p class="metal-box note"><strong>Accuracy Note:</strong> Updated December 2026. AI companies apni compute capacity aur rolling windows ke hisaab se limits time-to-time change karti rehti hain. DeepSeek ke ~40K input aur 7-day idle rules user-reported hain (official press release nahi).</p>
+</div>
+
+<footer>&copy; 2026 NexaSoft Works</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('themeBtn');
+  function applyTheme(t){
+    html.setAttribute('data-theme',t==='light'?'light':'dark');
+    btn.textContent=t==='light'?'\u263E Dark':'\u2600 Light';
+  }
+  try{applyTheme(localStorage.getItem('nexa_theme')||'dark');}catch(e){applyTheme('dark');}
+  btn.addEventListener('click',function(){
+    var next=html.getAttribute('data-theme')==='light'?'dark':'light';
+    applyTheme(next);
+    try{localStorage.setItem('nexa_theme',next);}catch(e){}
+  });
+
+  var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.card'),
+      search=document.getElementById('searchInput'),empty=document.getElementById('emptyState'),
+      active='all',timer=null;
+  function filterCards(){
+    var q=(search.value||'').trim().toLowerCase(),shown=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i],tags=c.getAttribute('data-tags')||'',
+          hay=(c.getAttribute('data-search')+' '+c.textContent).toLowerCase();
+      var show=(active==='all'||tags.indexOf(active)!==-1)&&(!q||hay.indexOf(q)!==-1);
+      c.style.display=show?'flex':'none';
+      if(show)shown++;
+    }
+    empty.style.display=shown?'none':'block';
+  }
+  for(var t=0;t<tabs.length;t++){
+    tabs[t].addEventListener('click',function(){
+      for(var k=0;k<tabs.length;k++)tabs[k].classList.remove('active');
+      this.classList.add('active');
+      active=this.getAttribute('data-filter');
+      filterCards();
+    });
+  }
+  search.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(filterCards,120);});
+
+  var cv=document.getElementById('starfield');
+  if(cv&&cv.getContext){
+    var ctx=cv.getContext('2d'),isMob=window.innerWidth<=768,
+        reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches,
+        stars=[],count=isMob?24:46,w=0,h=0,last=0;
+    function resize(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}
+    resize();
+    for(var s=0;s<count;s++){
+      stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.5,a:Math.random()*.6+.25,v:Math.random()*.012+.004});
+    }
+    function draw(now){
+      if(document.hidden){requestAnimationFrame(draw);return;}
+      if(now-last<(isMob?34:18)){requestAnimationFrame(draw);return;}
+      last=now;
+      ctx.clearRect(0,0,w,h);
+      var light=html.getAttribute('data-theme')==='light';
+      for(var i=0;i<stars.length;i++){
+        var st=stars[i];
+        st.a+=st.v;if(st.a>0.9||st.a<0.2)st.v=-st.v;
+        ctx.fillStyle=(light?'rgba(56,189,248,':'rgba(186,230,253,')+st.a.toFixed(2)+')';
+        ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill();
+      }
+      if(!reduce)requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    window.addEventListener('resize',resize);
+  }
+})();
+</script>
+</body>
+</html>
