@@ -216,4 +216,26 @@ function runSearch(e){if(e&&e.preventDefault)e.preventDefault();var s=document.g
 function clearSearch(){document.getElementById("searchInput").value="";runSearch()}
 function resetTab(){document.getElementById("searchInput").value="";document.getElementById("clearBtn").style.display="none";document.getElementById("searchStatus").textContent="";var cs=document.querySelectorAll("details.gc");for(var i=0;i<cs.length;i++)cs[i].style.display=""}
 function googleTranslateElementInit(){try{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi,bn,te,mr,ta,gu,ur,kn,or,ml,pa,as,mai,sa,gom,doi,ne,sd,mni-Mtei,bho",autoDisplay:false},"google_translate_element")}catch(e){}}
-try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<75;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}function an(){c
+try{var cv=document.getElementById("starfield");if(cv&&cv.getContext){var cx=cv.getContext("2d"),ss=[];function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;ss=[];for(var i=0;i<75;i++)ss.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,a:Math.random(),sp:Math.random()*.015+.005,vy:Math.random()*.1+.03})}
+function an(){
+  if(document.hidden){requestAnimationFrame(an);return}
+  cx.clearRect(0,0,cv.width,cv.height);
+  var l=document.documentElement.getAttribute("data-theme")==="light";
+  for(var i=0;i<ss.length;i++){
+    var s=ss[i];
+    s.a+=s.sp;if(s.a>1||s.a<0)s.sp*=-1;
+    s.y-=s.vy;if(s.y<0){s.y=cv.height;s.x=Math.random()*cv.width}
+    cx.fillStyle=l?"rgba(2,132,199,"+(s.a*.4)+")":"rgba(186,230,253,"+s.a+")";
+    cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();
+  }
+  requestAnimationFrame(an);
+}
+window.addEventListener("resize",rs,{passive:true});
+rs();an();
+}}catch(e){}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="nexa-year.js" defer></script>
+</body>
+</html>
+
